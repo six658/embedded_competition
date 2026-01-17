@@ -1,0 +1,276 @@
+<svg width="1200" height="1600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="1200" height="1600" fill="#f8f9fa" stroke="none"/>
+  
+  <!-- 标题 -->
+  <text x="600" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#2c3e50">闪联智圃环境监测系统架构图</text>
+  
+  <!-- 第一层：前端展示层 -->
+  <g id="frontend-layer">
+    <rect x="50" y="80" width="1100" height="280" fill="#e3f2fd" stroke="#1976d2" stroke-width="2" rx="10"/>
+    <text x="70" y="110" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1976d2">前端展示层 (Frontend Layer)</text>
+    
+    <!-- 第一行模块 -->
+    <rect x="80" y="130" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="180" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">首页监控</text>
+    <text x="180" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(index)</text>
+    
+    <rect x="300" y="130" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="400" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">数据图表</text>
+    <text x="400" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(Charts)</text>
+    
+    <rect x="520" y="130" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="620" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">设备控制</text>
+    <text x="620" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(NodeManage)</text>
+    
+    <rect x="740" y="130" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="840" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">用户管理</text>
+    <text x="840" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(profile)</text>
+    
+    <!-- 第二行模块 -->
+    <rect x="80" y="210" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="180" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">数据管理</text>
+    <text x="180" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(DataManage)</text>
+    
+    <rect x="300" y="210" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="400" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">AI助手</text>
+    <text x="400" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(aichart)</text>
+    
+    <rect x="520" y="210" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="620" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">历史数据</text>
+    <text x="620" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(DataHistory)</text>
+    
+    <rect x="740" y="210" width="200" height="60" fill="#bbdefb" stroke="#1565c0" stroke-width="1" rx="5"/>
+    <text x="840" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0d47a1">数据编辑</text>
+    <text x="840" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1565c0">(DataEdit)</text>
+    
+    <!-- 技术栈标注 -->
+    <text x="970" y="320" font-family="Arial, sans-serif" font-size="12" fill="#666">技术栈: uni-app, Vue 2, qiun-data-charts</text>
+  </g>
+  
+  <!-- 第二层：业务逻辑层 -->
+  <g id="business-layer">
+    <rect x="50" y="380" width="1100" height="200" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
+    <text x="70" y="410" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#2e7d32">业务逻辑层 (Business Logic Layer)</text>
+    
+    <rect x="130" y="430" width="200" height="60" fill="#c8e6c9" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="230" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">数据处理</text>
+    <text x="230" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2e7d32">模块</text>
+    
+    <rect x="350" y="430" width="200" height="60" fill="#c8e6c9" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="450" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">设备控制</text>
+    <text x="450" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2e7d32">模块</text>
+    
+    <rect x="570" y="430" width="200" height="60" fill="#c8e6c9" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="670" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">用户认证</text>
+    <text x="670" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2e7d32">模块</text>
+    
+    <rect x="790" y="430" width="200" height="60" fill="#c8e6c9" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="890" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">AI分析</text>
+    <text x="890" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2e7d32">模块</text>
+    
+    <!-- 核心功能标注 -->
+    <text x="130" y="520" font-family="Arial, sans-serif" font-size="12" fill="#666">核心功能: 数据验证、格式转换、业务规则处理</text>
+    <text x="570" y="540" font-family="Arial, sans-serif" font-size="12" fill="#666">安全机制: JWT认证、权限控制、数据加密</text>
+  </g>
+  
+  <!-- 第三层：云服务层 -->
+  <g id="cloud-layer">
+    <rect x="50" y="600" width="1100" height="200" fill="#fff3e0" stroke="#ff9800" stroke-width="2" rx="10"/>
+    <text x="70" y="630" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#e65100">云服务层 (Cloud Service Layer)</text>
+    
+    <rect x="130" y="650" width="200" height="60" fill="#ffe0b2" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="230" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#bf360c">uniCloud</text>
+    <text x="230" y="695" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">服务</text>
+    
+    <rect x="350" y="650" width="200" height="60" fill="#ffe0b2" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="450" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#bf360c">云数据库</text>
+    <text x="450" y="695" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">存储</text>
+    
+    <rect x="570" y="650" width="200" height="60" fill="#ffe0b2" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="670" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#bf360c">云函数</text>
+    <text x="670" y="695" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">计算</text>
+    
+    <rect x="790" y="650" width="200" height="60" fill="#ffe0b2" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="890" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#bf360c">第三方API</text>
+    <text x="890" y="695" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">集成</text>
+    
+    <!-- 云函数列表 -->
+    <text x="130" y="740" font-family="Arial, sans-serif" font-size="11" fill="#666">云函数: getDeviceData, userLogin, addData, updateData, deleteData</text>
+    <text x="570" y="760" font-family="Arial, sans-serif" font-size="11" fill="#666">第三方: 华为云IoT, DeepSeek AI, 阿里云服务</text>
+  </g>
+  
+  <!-- 第四层：硬件设备层 -->
+  <g id="hardware-layer">
+    <rect x="50" y="820" width="1100" height="200" fill="#fce4ec" stroke="#e91e63" stroke-width="2" rx="10"/>
+    <text x="70" y="850" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ad1457">硬件设备层 (Hardware Device Layer)</text>
+    
+    <rect x="130" y="870" width="200" height="60" fill="#f8bbd9" stroke="#c2185b" stroke-width="1" rx="5"/>
+    <text x="230" y="895" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#880e4f">传感器</text>
+    <text x="230" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ad1457">采集</text>
+    
+    <rect x="350" y="870" width="200" height="60" fill="#f8bbd9" stroke="#c2185b" stroke-width="1" rx="5"/>
+    <text x="450" y="895" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#880e4f">控制器</text>
+    <text x="450" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ad1457">执行</text>
+    
+    <rect x="570" y="870" width="200" height="60" fill="#f8bbd9" stroke="#c2185b" stroke-width="1" rx="5"/>
+    <text x="670" y="895" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#880e4f">通信模块</text>
+    <text x="670" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ad1457">传输</text>
+    
+    <rect x="790" y="870" width="200" height="60" fill="#f8bbd9" stroke="#c2185b" stroke-width="1" rx="5"/>
+    <text x="890" y="895" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#880e4f">IoT平台</text>
+    <text x="890" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ad1457">管理</text>
+    
+    <!-- 设备详情 -->
+    <text x="130" y="960" font-family="Arial, sans-serif" font-size="11" fill="#666">传感器: 温度、湿度、CO2、紫外线、土壤湿度、雨水、光照</text>
+    <text x="570" y="980" font-family="Arial, sans-serif" font-size="11" fill="#666">控制设备: LED灯、风扇、水泵、数据采集开关</text>
+  </g>
+  
+  <!-- 数据流箭头 -->
+  <g id="data-flow">
+    <!-- 前端到业务层 -->
+    <path d="M 600 360 L 600 380" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="610" y="375" font-family="Arial, sans-serif" font-size="10" fill="#333">API调用</text>
+    
+    <!-- 业务层到云服务层 -->
+    <path d="M 600 580 L 600 600" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="610" y="595" font-family="Arial, sans-serif" font-size="10" fill="#333">云函数</text>
+    
+    <!-- 云服务层到硬件层 -->
+    <path d="M 600 800 L 600 820" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="610" y="815" font-family="Arial, sans-serif" font-size="10" fill="#333">IoT协议</text>
+    
+    <!-- 反向数据流 -->
+    <path d="M 580 820 L 580 800" stroke="#666" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrowhead-small)"/>
+    <path d="M 580 600 L 580 580" stroke="#666" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrowhead-small)"/>
+    <path d="M 580 380 L 580 360" stroke="#666" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrowhead-small)"/>
+    <text x="520" y="815" font-family="Arial, sans-serif" font-size="10" fill="#666">数据上报</text>
+  </g>
+  
+  <!-- 核心函数流程图 -->
+  <g id="function-flow">
+    <text x="600" y="1080" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2c3e50">核心函数流程图</text>
+    
+    <!-- getDeviceData函数流程 -->
+    <g id="getDeviceData-flow">
+      <text x="150" y="1120" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976d2">getDeviceData 数据采集流程</text>
+      
+      <rect x="50" y="1140" width="120" height="40" fill="#e3f2fd" stroke="#1976d2" stroke-width="1" rx="5"/>
+      <text x="110" y="1165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0d47a1">Token验证</text>
+      
+      <path d="M 170 1160 L 190 1160" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="200" y="1140" width="120" height="40" fill="#e3f2fd" stroke="#1976d2" stroke-width="1" rx="5"/>
+      <text x="260" y="1165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0d47a1">HTTP请求</text>
+      
+      <path d="M 320 1160 L 340 1160" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="350" y="1140" width="120" height="40" fill="#e3f2fd" stroke="#1976d2" stroke-width="1" rx="5"/>
+      <text x="410" y="1165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0d47a1">数据解析</text>
+      
+      <path d="M 470 1160 L 490 1160" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="500" y="1140" width="120" height="40" fill="#e3f2fd" stroke="#1976d2" stroke-width="1" rx="5"/>
+      <text x="560" y="1165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0d47a1">数据标准化</text>
+      
+      <!-- 输入输出标注 -->
+      <text x="110" y="1200" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#666">输入: token</text>
+      <text x="560" y="1200" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#666">输出: 传感器数据</text>
+    </g>
+    
+    <!-- userLogin函数流程 -->
+    <g id="userLogin-flow">
+      <text x="150" y="1260" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#4caf50">userLogin 用户认证流程</text>
+      
+      <rect x="50" y="1280" width="120" height="40" fill="#e8f5e8" stroke="#4caf50" stroke-width="1" rx="5"/>
+      <text x="110" y="1305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1b5e20">参数验证</text>
+      
+      <path d="M 170 1300 L 190 1300" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="200" y="1280" width="120" height="40" fill="#e8f5e8" stroke="#4caf50" stroke-width="1" rx="5"/>
+      <text x="260" y="1305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1b5e20">密码加密</text>
+      
+      <path d="M 320 1300 L 340 1300" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="350" y="1280" width="120" height="40" fill="#e8f5e8" stroke="#4caf50" stroke-width="1" rx="5"/>
+      <text x="410" y="1305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1b5e20">数据库查询</text>
+      
+      <path d="M 470 1300 L 490 1300" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="500" y="1280" width="120" height="40" fill="#e8f5e8" stroke="#4caf50" stroke-width="1" rx="5"/>
+      <text x="560" y="1305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1b5e20">JWT生成</text>
+      
+      <!-- 输入输出标注 -->
+      <text x="110" y="1340" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#666">输入: 用户名/密码</text>
+      <text x="560" y="1340" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#666">输出: JWT Token</text>
+    </g>
+    
+    <!-- AI分析函数流程 -->
+    <g id="aiAnalysis-flow">
+      <text x="800" y="1120" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ff9800">aiAnalysis AI分析流程</text>
+      
+      <rect x="700" y="1140" width="120" height="40" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="5"/>
+      <text x="760" y="1165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">数据收集</text>
+      
+      <path d="M 820 1160 L 840 1160" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="850" y="1140" width="120" height="40" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="5"/>
+      <text x="910" y="1165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">数据验证</text>
+      
+      <rect x="700" y="1200" width="120" height="40" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="5"/>
+      <text x="760" y="1225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">提示词构建</text>
+      
+      <path d="M 820 1220 L 840 1220" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <rect x="850" y="1200" width="120" height="40" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="5"/>
+      <text x="910" y="1225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e65100">AI接口调用</text>
+      
+      <!-- 连接线 -->
+      <path d="M 910 1180 L 910 1200" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      <path d="M 760 1180 L 760 1200" stroke="#333" stroke-width="1" marker-end="url(#arrowhead-small)"/>
+      
+      <!-- 输入输出标注 -->
+      <text x="760" y="1260" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#666">输入: 传感器数据</text>
+      <text x="910" y="1260" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#666">输出: AI建议</text>
+    </g>
+  </g>
+  
+  <!-- 关键变量说明 -->
+  <g id="variables">
+    <text x="600" y="1400" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#2c3e50">关键输入输出变量</text>
+    
+    <rect x="50" y="1420" width="350" height="120" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+    <text x="70" y="1445" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#495057">数据采集模块变量</text>
+    <text x="70" y="1465" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">输入: token (华为云认证令牌)</text>
+    <text x="70" y="1485" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">输出: {temperature, humidity, ph, uv, soil, rain, light}</text>
+    <text x="70" y="1505" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">异常: {code: -1, message: 错误信息}</text>
+    <text x="70" y="1525" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">控制: {led, fan, water, stat}</text>
+    
+    <rect x="420" y="1420" width="350" height="120" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+    <text x="440" y="1445" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#495057">用户认证模块变量</text>
+    <text x="440" y="1465" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">输入: {username, password, role}</text>
+    <text x="440" y="1485" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">加密: SHA256(password + salt)</text>
+    <text x="440" y="1505" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">输出: JWT{userId, username, role, exp}</text>
+    <text x="440" y="1525" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">权限: {admin, user, guest}</text>
+    
+    <rect x="790" y="1420" width="350" height="120" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+    <text x="810" y="1445" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#495057">AI分析模块变量</text>
+    <text x="810" y="1465" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">输入: {sensorData, userQuery, context}</text>
+    <text x="810" y="1485" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">验证: validateDataCompleteness(data)</text>
+    <text x="810" y="1505" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">API: DeepSeek({model, messages, stream})</text>
+    <text x="810" y="1525" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">输出: {analysis, recommendations, warnings}</text>
+  </g>
+  
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+    <marker id="arrowhead-small" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <polygon points="0 0, 8 2.5, 0 5" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- 版权信息 -->
+  <text x="600" y="1580" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">闪联智圃环境监测系统 - 系统架构设计图 v1.0</text>
+</svg>

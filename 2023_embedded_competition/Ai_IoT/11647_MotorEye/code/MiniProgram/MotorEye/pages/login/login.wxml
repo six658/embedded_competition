@@ -1,0 +1,95 @@
+<!--index.wxml-->
+
+<view class="container_1" style="width: 676rpx; height: 260rpx; display: block; box-sizing: border-box; position: relative; left: 38rpx; top: 44rpx"></view>
+
+<view class="container" style="width: 750rpx; height: 336rpx; display: flex; box-sizing: border-box">
+
+  <view class="userinfo" style="position: relative; left: -234rpx; top: -368rpx">
+    <block wx:if="{{canIUseOpenData}}">
+      <view class="userinfo-avatar" bindtap="bindViewTap">
+        <open-data type="userAvatarUrl"></open-data>
+      </view>
+      
+    </block>
+    <block wx:elif="{{!hasUserInfo}}">
+      <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
+      <button wx:elif="{{canIUse}}" open-type="getUserInfo" bindgetuserinfo="getUserInfo"> 获取头像昵称 </button>
+      <view wx:else> 请使用1.4.4及以上版本基础库 </view>
+    </block>
+    <block wx:else>
+      <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+      <text class="userinfo-nickname">{{userInfo.nickName}}</text>
+    </block>
+  </view>
+  <!-- <view class="usermotto">
+    <text class="user-motto">{{motto}}</text>
+  </view> -->
+  <!-- <view class="usermotto">
+    <text class="user-text">{{test_text}}</text>
+  </view> -->
+</view>
+
+<view class="divLine" style="position: relative; left: 244rpx; top: -580rpx; width: 2rpx; height: 188rpx; display: block; box-sizing: border-box"></view>
+<text class="user_name" style="position: relative; left: 296rpx; top: -714rpx">Hi,云深不知处</text>
+<view class="container_1" style="width: 676rpx; height: 260rpx; display: block; box-sizing: border-box; position: relative; left: 36rpx; top: -590rpx">
+
+<block class ='set1'>
+  <switch style="position: relative; left: 446rpx; top: -90rpx"></switch>
+  <view class="divLine" style="position: relative; left: 100rpx; top: -80rpx"></view>
+</block>
+<text style="position: relative; left: 2rpx; top: -152rpx">省电模式</text>
+<block class ='set2'>
+  <switch color="#26a2ff" style="position: relative; left: 318rpx; top: -68rpx" 
+  data-item="highviberatemode" checked="{{stateReported.highviberatemode}}" bindchange="switchChange_highviberate" ></switch>
+  <view class="divLine" style="position: relative; left: 100rpx; top: -58rpx"></view>
+</block>
+
+<text style="position: relative; left: 2rpx; top: -130rpx">强震动模式</text>
+
+
+<block class ='set2'>
+  <switch style="position: relative; left: 286rpx; top: -48rpx" checked="{{auto_refresh}}" bindchange="switchChange_autorefresh"></switch>
+  <view class="divLine" style="position: relative; left: 100rpx; top: -38rpx"></view>
+</block>
+
+<text style="position: relative; left: 2rpx; top: -110rpx">自动刷新</text>
+<block class ='set2'>
+  
+  
+</block>
+</view>
+
+
+<view class="container_1" style="width: 676rpx; height: 138rpx; display: block; box-sizing: border-box; position: relative; left: 38rpx; top: -564rpx">
+
+<block class ='set1'>
+  
+</block>
+<text style="position: relative; left: -15rpx; top: -113rpx">更多设置</text>
+
+<image mode="{{item.mode}}" src="/image/tab/Mine-active.png" style="position: relative; left: -206rpx; top: -376rpx; width: 64rpx; height: 64rpx; display: inline-block; box-sizing: border-box"></image>
+
+<image mode="{{item.mode}}" src="/image/choose.png" style="position: relative; left: 290rpx; top: -92rpx; width: 64rpx; height: 64rpx; display: inline-block; box-sizing: border-box"></image>
+
+<button  bindtap="bindViewTap_2" class = 'bot'  style="position: relative; left: -100rpx; top: -174rpx; width: 676rpx; height: 86rpx; display: block; box-sizing: border-box"> </button>
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

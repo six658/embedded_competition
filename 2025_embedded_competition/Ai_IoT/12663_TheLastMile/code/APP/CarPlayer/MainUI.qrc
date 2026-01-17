@@ -1,0 +1,33 @@
+<RCC>
+    <qresource prefix="/Sharder">
+        <file>Resource/Shader/fragment.glsl</file>
+        <file>Resource/Shader/vertex.glsl</file>
+    </qresource>
+    <qresource prefix="/Pic"/>
+    <qresource prefix="/">
+        <file>Resource/Pic/icon.png</file>
+        <file>Resource/Pic/Km_background.png</file>
+        <file>Resource/Pic/Point.png</file>
+        <file>Resource/Pic/pointhover.png</file>
+        <file>Resource/Pic/down_dark.png</file>
+        <file>Resource/Pic/down_light.png</file>
+        <file>Resource/Pic/left_dark.png</file>
+        <file>Resource/Pic/left_light.png</file>
+        <file>Resource/Pic/right_dark.png</file>
+        <file>Resource/Pic/right_light.png</file>
+        <file>Resource/Pic/up_dark.png</file>
+        <file>Resource/Pic/up_light.png</file>
+        <file>Resource/Pic/no_record.png</file>
+        <file>Resource/Pic/record.png</file>
+        <file>Resource/Pic/detect_off.png</file>
+        <file>Resource/Pic/detect_on.png</file>
+        <file>Resource/Pic/leftlight_off.png</file>
+        <file>Resource/Pic/leftlight_on.png</file>
+        <file>Resource/Pic/rightlight_off.png</file>
+        <file>Resource/Pic/rightlight_on.png</file>
+        <file>Resource/Pic/sound_off.png</file>
+        <file>Resource/Pic/sound_on.png</file>
+        <file>Resource/Pic/record_off.png</file>
+        <file>Resource/Pic/record_on.png</file>
+    </qresource>
+</RCC>

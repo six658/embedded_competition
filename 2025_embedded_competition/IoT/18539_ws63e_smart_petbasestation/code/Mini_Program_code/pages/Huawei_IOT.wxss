@@ -1,0 +1,80 @@
+.container {
+  padding: 32rpx;
+  background-color: #f2f3f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.data-section, .control-section {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 60rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.section-header {
+  margin-bottom: 20rpx;
+}
+
+.title-data, .title-control {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+  margin-top: -20rpx;
+}
+
+.section-content {
+  margin-top: 50rpx;
+}
+
+.grid-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24rpx 0;
+  box-sizing: border-box;
+}
+
+.grid-card, .grid-btn {
+  width: calc(50% - 12rpx);
+  background-color: #ffffff;
+  padding: 28rpx;
+  border-radius: 20rpx;
+  text-align: center;
+  box-sizing: border-box;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.value {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #007aff;
+}
+
+.grid-btn {
+  font-size: 35rpx;
+  color: #333;
+  font-weight: 600;
+  line-height: 60rpx;
+  user-select: none;
+  cursor: pointer;
+}
+
+.grid-btn:active {
+  background-color: #e6f7ff;
+  transform: scale(0.97);
+}

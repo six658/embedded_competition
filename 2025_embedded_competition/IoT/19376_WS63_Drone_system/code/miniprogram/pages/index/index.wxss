@@ -1,0 +1,78 @@
+/* 继承全局样式并添加特定样式 */
+.container {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-switcher {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+}
+
+.page-switcher .button {
+  flex: 1;
+  margin: 0 10rpx;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+}
+
+/* 新增数据行样式 */
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 24rpx;
+  font-size: 28rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.data-label {
+  color: #666;
+}
+
+.data-value {
+  color: #333;
+  font-weight: bold;
+}
+
+/* 按钮组样式 */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+
+.tech-button.small {
+  flex: 1;
+  margin: 0 15rpx;
+  font-size: 26rpx;
+  padding: 12rpx;
+}
+
+/* 状态消息样式 */
+.status-message {
+  margin-top: 25rpx;
+  padding: 15rpx;
+  text-align: center;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.status-message.info {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.status-message.success {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.status-message.error {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+/* 其他样式保持不变... */

@@ -1,0 +1,48 @@
+/* pages/machanical/machanical.wxss */
+/* 页面整体样式重置，可根据需求调整 */
+.page {
+  padding: 16px;
+  box-sizing: border-box;
+  /* 让页面容器占满屏幕高度 */
+  min-height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  /* 让按钮组在垂直方向均匀分布 */
+  justify-content: space-around; 
+}
+
+/* 按钮组布局，让按钮排版整齐 */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center; /* 让按钮在水平方向居中 */
+}
+
+/* 按钮样式 */
+.btn-group button {
+  background: linear-gradient(to right, #67c23a, #409eff);
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 150px; /* 统一设置按钮宽度，可按需调整 */
+  height: 50px; /* 统一设置按钮高度，可按需调整 */
+  line-height: 50px; /* 让文字垂直居中，与高度匹配 */
+}
+
+/* 按钮点击反馈 */
+.btn-group button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 如果有状态提示文本，可加样式 */
+.tip-text {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 12px;
+}

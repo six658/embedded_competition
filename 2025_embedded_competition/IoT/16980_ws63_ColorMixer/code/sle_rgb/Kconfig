@@ -1,0 +1,29 @@
+#===============================================================================
+# @brief    Kconfig file.
+# Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+#===============================================================================
+config SAMPLE_SUPPORT_SLE_SERVER_RGB
+    bool
+    prompt "Support SLE_SERVER_RGB Sample."
+    default n
+    depends on SAMPLE_SUPPORT_SLE_RGB
+    help
+        This option means support SLE_SERVER_RGB Sample.
+
+config LARGE_RGB_SERVER
+    bool "server large rgb."
+    default y
+    depends on SAMPLE_SUPPORT_SLE_SERVER_RGB
+
+config SAMPLE_SUPPORT_SLE_CLIENT_RGB
+    bool
+    prompt "Support SLE_CLIENT_RGB Sample."
+    default n
+    depends on SAMPLE_SUPPORT_SLE_RGB
+    help
+        This option means support SLE_CLIENT_RGB Sample.
+
+config LARGE_RGB_CLIENT
+    bool "client large rgb."
+    default y
+    depends on SAMPLE_SUPPORT_SLE_CLIENT_RGB

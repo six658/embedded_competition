@@ -1,0 +1,23 @@
+config SAMPLE_SUPPORT_WS63E_01_MAIN
+    bool
+    prompt "Support WS63E_01_MAIN Sample."
+    default n
+    depends on ENABLE_FARSIGHT_SAMPLE
+    help
+        This option means support WS63E_01_MAIN Sample.
+
+config SAMPLE_SUPPORT_WS63E_02_MPU6050
+    bool
+    prompt "Support WS63E_02_MPU6050 Sample."
+    default n
+    depends on ENABLE_FARSIGHT_SAMPLE
+    help
+        This option means support WS63E_02_MPU6050 Sample.
+
+config SAMPLE_SUPPORT_WS63E_03_MAX
+    bool
+    prompt "Support WS63E_03_MAX Sample."
+    default n
+    depends on ENABLE_FARSIGHT_SAMPLE
+    help
+        This option means support WS63E_03_MAX Sample.

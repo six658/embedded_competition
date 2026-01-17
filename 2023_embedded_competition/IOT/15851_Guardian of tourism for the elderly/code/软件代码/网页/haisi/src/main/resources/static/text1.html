@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>模拟人走路实时轨迹定位</title>
+    <style>
+        #map {
+            width: 100%;
+            height: 400px;
+        }
+    </style>
+    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=C6UVfVUFrjyZIcAnBoj90fdVtOCS7nC7"></script>
+</head>
+<body>
+<div id="map"></div>
+
+<script type="text/javascript">
+    var map = new BMap.Map("map");  // 创建地图对象
+    map.centerAndZoom(new BMap.Point(116.404, 39.915), 16);  // 设置地图中心点和缩放级别
+
+    var polyline = new BMap.Polyline([], {  // 创建空的轨迹线对象
+        strokeColor: "blue",
+        strokeWeight: 3,
+        strokeOpacity: 0.5
+    });
+
+    map.addOverlay(polyline);  // 将轨迹线添加到地图上
+
+    // 模拟实时轨迹定位
+    function simulateWalking() {
+        var startPoint = new BMap.Point(116.404, 39.915);  // 起始点的经纬度
+        var endPoint = new BMap.Point(116.405, 39.916);  // 终点的经纬度
+        var numPoints = 20;  // 轨迹点的数量
+        var interval = 2000;  // 两点之间的时间间隔（单位：毫秒）
+
+        var lngStep = (endPoint.lng - startPoint.lng) / numPoints;  // 经度每步的增量
+        var latStep = (endPoint.lat - startPoint.lat) / numPoints;  // 纬度每步的增量
+
+        var currentLng = startPoint.lng;  // 当前经度
+        var currentLat = startPoint.lat;  // 当前纬度
+
+        var index = 0;
+        var timer = setInterval(function() {
+            if (index >= numPoints) {
+                clearInterval(timer);
+                return;
+            }
+
+            currentLng += lngStep;
+            currentLat += latStep;
+
+            var point = new BMap.Point(currentLng, currentLat);
+            polyline.getPath().push(point);
+            map.panTo(point);
+            map.addOverlay(polyline);
+
+            index++;
+        }, interval);
+    }
+
+    simulateWalking();
+</script>
+</body>
+</html>

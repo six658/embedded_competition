@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33627.172
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Iot2023", "Iot2023.vcxproj", "{95CD2448-92A8-36D3-8528-3D73A63B13B5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{95CD2448-92A8-36D3-8528-3D73A63B13B5}.Debug|x64.ActiveCfg = Debug|x64
+		{95CD2448-92A8-36D3-8528-3D73A63B13B5}.Debug|x64.Build.0 = Debug|x64
+		{95CD2448-92A8-36D3-8528-3D73A63B13B5}.Release|x64.ActiveCfg = Release|x64
+		{95CD2448-92A8-36D3-8528-3D73A63B13B5}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {324C158E-D600-48A6-8811-B0CAF89BD395}
+	EndGlobalSection
+EndGlobal

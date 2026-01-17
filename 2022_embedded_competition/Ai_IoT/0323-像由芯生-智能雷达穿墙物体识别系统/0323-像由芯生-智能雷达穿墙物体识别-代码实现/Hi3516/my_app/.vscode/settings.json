@@ -1,0 +1,14 @@
+{
+    "files.associations": {
+        "iostream": "cpp",
+        "ai_infer_process.h": "c",
+        "sample_comm.h": "c",
+        "cnn_trash_classify.h": "c",
+        "posix_help.h": "c",
+        "sdk.h": "c",
+        "iniparser.h": "c",
+        "sample_svp_nnie_software.h": "c",
+        "sample_comm_svp.h": "c",
+        "sample_media_ai.h": "c"
+    }
+}

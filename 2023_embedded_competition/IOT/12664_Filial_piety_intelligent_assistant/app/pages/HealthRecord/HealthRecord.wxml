@@ -1,0 +1,47 @@
+<van-nav-bar
+  left-text="点歌台"
+  left-arrow
+  bind:click-left="onClickLeft"
+  fixed="true"
+/>
+
+<button style="height:70px"></button>
+
+<van-cell-group inset>
+  <block wx:for="{{cellList}}" wx:key="index">
+    <van-cell title="{{item.title}}" />
+  </block>
+</van-cell-group>
+
+<button bindtap="showDialog">夏天</button>
+
+<van-dialog id="dialog" show="{{showDialog}}" title="添加单元格" bind:confirm="addMusic">
+
+  <van-field
+    name="cellTitle"
+    label="标题"
+    placeholder="请输入标题"
+    bind:input="onTitleInput"
+    value="{{inputTitle}}"
+  />
+</van-dialog>
+
+<view class="cu-chat">
+  <block wx:for="{{chatList}}" wx:key="index">
+    <view class="cu-item self">
+    <view class="main">
+    <view class="content shadow">
+    <text>{{item.content}}</text>
+    </view>
+    </view>
+    <view class="cu-avatar radius" style="background-image:url({{item.avatar}});"></view>
+    <view class="date">{{item.date}}</view>  
+    </view>
+  </block>
+</view>
+
+<view class="cu-bar foot input {{InputBottom != 0 ? 'cur' : ''}}" style="bottom:{{InputBottom}}px">
+  <input class="solid-bottom" bindfocus="InputFocus" bindblur="InputBlur" adjust-position="{{false}}" focus="{{false}}" maxlength="300" cursor-spacing="10" value="{{inputValue}}" bindinput="inputChange"></input>
+  <button class="cu-btn bg-green shadow" bindtap="sendMessage">发送</button>
+</view>
+<van-dialog id="van-dialog" />

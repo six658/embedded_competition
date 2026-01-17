@@ -1,0 +1,92 @@
+<view class="container">
+  <view class="tech-title">华为云物联网控制台</view>
+  
+  <!-- 命令下发卡片1 -->
+  <view class="tech-card" style="position: relative; left: 0rpx; top: 14rpx">
+    <view class="command-title">遥控器控制</view>
+    <view class="command-subtitle">启用遥控器控制模式</view>
+    <button class="tech-button" bindtap="sendCommand" data-command="启动设备">
+      <image src="/images/icon-rocket.png" mode="aspectFit" class="button-icon"></image>
+      下发指令
+    </button>
+  </view>
+  
+  <!-- 命令下发卡片2 -->
+  <view class="tech-card">
+    <view class="command-title">自动控制</view>
+    <view class="command-subtitle">启用自动控制指令</view>
+    <button class="tech-button" bindtap="sendCommand" data-command="配置参数">
+      <image src="/images/icon-settings.png" mode="aspectFit" class="button-icon"></image>
+      下发指令
+    </button>
+  </view>
+  
+  <!-- 命令下发卡片3 -->
+  <view class="tech-card">
+    <view class="command-title">小程序控制</view>
+    <view class="command-subtitle">启动小程序控制指令</view>
+    <button class="tech-button" bindtap="sendCommand" data-command="系统重启">
+      <image src="/images/icon-refresh.png" mode="aspectFit" class="button-icon"></image>
+      下发指令
+    </button>
+  </view>
+  
+  <!-- Token管理区域 -->
+  <view class="tech-card">
+    <view class="command-title">Token管理</view>
+    <view class="tech-token-display" bindtap="toggleTokenDisplay">
+  <image src="/images/icon-key.png" class="token-icon"></image>
+  {{showFullToken ? token : displayToken}}
+</view>
+    <button class="tech-button" bindtap="getToken">
+      <image src="/images/icon-download.png" mode="aspectFit" class="button-icon"></image>
+      获取Token
+    </button>
+  </view>
+  
+  <!-- 新增数据展示卡片 -->
+  <view class="tech-card">
+    <view class="command-title">设备实时数据</view>
+    <view class="data-row">
+      <text class="data-label">X轴加速度:</text>
+      <text class="data-value">{{gx !== null ? gx : 'N/A'}}</text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">Y轴加速度:</text>
+      <text class="data-value">{{gy !== null ? gy : 'N/A'}}</text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">Z轴加速度:</text>
+      <text class="data-value">{{gz !== null ? gz : 'N/A'}}</text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">高度:</text>
+      <text class="data-value">{{height !== null ? height : 'N/A'}}</text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">距离:</text>
+      <text class="data-value">{{distance !== null ? distance : 'N/A'}}</text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">更新时间:</text>
+      <text class="data-value">{{lastUpdateTime || 'N/A'}}</text>
+    </view>
+    
+    <view class="button-group">
+      <button class="tech-button small" bindtap="getShadow">
+        <image src="/images/icon-refresh.png" mode="aspectFit" class="button-icon"></image>
+        刷新数据
+      </button>
+      <button class="tech-button small" bindtap="toggleAutoRefresh">
+        <image src="/images/icon-{{autoRefresh ? 'pause' : 'play'}}.png" mode="aspectFit" class="button-icon"></image>
+        {{autoRefresh ? '停止刷新' : '自动刷新'}}
+      </button>
+    </view>
+    
+    
+
+    <view class="status-message {{messageType}}">
+      {{statusMessage}}
+    </view>
+  </view>
+</view>

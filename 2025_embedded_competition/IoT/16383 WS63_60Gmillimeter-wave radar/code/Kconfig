@@ -1,0 +1,42 @@
+config ENABLE_SLE
+    bool
+    prompt "Enable sle."
+    default n
+    depends on ENABLE_PROJECT
+    help
+        This option means enable the project of sle.
+
+if ENABLE_SLE
+menu "sle config"
+osource "application/samples/test/project/sle/Kconfig"
+endmenu
+endif
+
+
+config ENABLE_CLOUD
+    bool
+    prompt "Enable cloud."
+    default n
+    depends on ENABLE_PROJECT
+    help
+        This option means enable the project of cloud.
+
+if ENABLE_CLOUD
+menu "cloud config"
+osource "application/samples/test/project/huawei_iot_cloud/Kconfig"
+endmenu
+endif
+
+config ENABLE_LD6002
+    bool
+    prompt "Enable ld6002."
+    default n
+    depends on ENABLE_PROJECT
+    help
+        This option means enable the project of ld6002.
+
+if ENABLE_CLOUD
+menu "cloud config"
+osource "application/samples/test/project/ld6002/Kconfig"
+endmenu
+endif

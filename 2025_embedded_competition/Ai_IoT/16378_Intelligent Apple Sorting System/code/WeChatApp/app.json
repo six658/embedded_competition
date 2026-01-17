@@ -1,0 +1,24 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/type/type",
+    "pages/msgSendRead/msgSendRead",
+    "pages/TencentCloud/TencentCloud",
+    "pages/logs/logs",
+    "pages/sta/sta",
+    "pages/database/data"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#149e87",
+    "navigationBarTitleText": "523の苹果之家",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "wifi列表需要获取您的授权信息"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

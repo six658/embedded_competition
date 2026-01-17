@@ -1,0 +1,87 @@
+<!-- 弹窗组件 -->
+<!-- NFC配网设置 -->
+<van-action-sheet 
+  show="{{ nfc_show }}" 
+  title="NFC配网设置"
+  bind:close="bind_wifi_nfc_button"
+  bind:select="bind_wifi_nfc_button">
+  <!-- 嵌套弹窗的布局 -->
+  <view class="nfc-root">
+    <view class="nfc-left-wrapper">
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi名称:</text> 
+        <input bindinput="bind_wifi_ssid_Input" placeholder="请输入WiFi名称"/>
+      </view>
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi密码:</text>
+        <input bindinput="bind_wifi_passwd_Input" placeholder="请输入WiFi密码"/>
+      </view>
+    </view>
+    <view class="nfc-right-wrapper">
+      <button style="width: 120px;" bindtap="bind_wifi_start_set_button" >开始配置</button>
+    </view>
+  </view>
+</van-action-sheet>
+
+<!-- 主体组件 -->
+<view class="root">
+  <view class="title-wrapper">
+    <!-- 提示条幅 -->
+    <van-notice-bar 
+      scrollable text="提示：没有连接附近WiFi时，请先进行NFC配网" />
+    <!-- 标题和NFC配网按钮 自定义NFC弹窗-->
+    <text>设备网络连接状态：{{ status.device_online }}</text>
+    <button type="primary" bindtap="bind_wifi_nfc_button" >NFC配网</button>
+  </view>
+
+  <view class="body-wrapper">
+    <view class="body-status-wrapper">
+      <image style="height: 200px; width: 200px;" wx:if="{{ status.baojing }}" src="../image/baojing_on.png"></image>
+      <image style="height: 200px; width: 200px;" wx:else src="../image/baojing_off.png"></image>
+    </view>
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">人体</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 10px;"  wx:if="{{ status.body }}" src="../image/body_on.png"></image>
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 10px;"  wx:else="{{ status.body }}" src="../image/body_off.png"></image>
+
+        </view>
+      </view>
+      
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">自动</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_auto_control_change" style="margin-top:12px; margin-right: 5px;" checked="{{ status.auto }}"></switch>
+        </view>
+      </view>
+        
+    </view>
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">蜂鸣器</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_buzzer_control_change" style="margin-top:12px; margin-right: 5px;" checked="{{ status.buzzer }}"></switch>
+        </view>
+      </view>
+      <view class="body-timer-style">
+      </view>
+    </view>
+
+  </view>
+</view>
+

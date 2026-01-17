@@ -1,0 +1,121 @@
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(to bottom,#aae0f8 0%, #2438ee 100%);
+  padding: 30rpx;
+}
+
+.record-list {
+  padding: 20rpx;
+}
+
+.record-item {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgb(192, 93, 238);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.record-item-hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.12);
+}
+
+.record-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 16rpx;
+}
+
+.record-date, .record-duration {
+  font-size: 26rpx;
+  color: #7f8c8d;
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+
+.record-duration::before {
+  content: "⏱";
+  margin-right: 8rpx;
+  opacity: 0.8;
+}
+
+.head {
+  font-size: 48rpx;
+  color: #ffffff;
+  margin: 40rpx 20rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.twobutton {
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.delete-btn,
+.rename-btn {
+  padding: 6rpx 20rpx;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+  min-width: 90rpx;
+  min-height: 44rpx;
+  margin: 0;
+  z-index: 2;
+  border: none;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.delete-btn {
+  background: linear-gradient(90deg, #f87b7d, #fac6bd);
+  color: #fff;
+}
+
+.delete-btn:active {
+  background: #c0392b;
+}
+
+.rename-btn {
+  background: linear-gradient(90deg, #f8a02d, #f1d391);
+  color: #fff;
+}
+
+.rename-btn:active {
+  background: #2980b9;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40rpx 20rpx;
+}
+
+.get-files-btn {
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  color: #fff;
+  font-size: 28rpx;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  border: none;
+  margin: 0;
+  height: auto;
+  line-height: 1.5;
+}
+
+.get-files-btn:active {
+  opacity: 0.8;
+}

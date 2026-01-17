@@ -1,0 +1,16 @@
+<view class="container">
+      <!-- 按键环形布局示例 -->
+    <div class="attitude-ring">
+      <button bindtap="climb" class="top" style="position: relative; left: -199rpx; top: 731rpx">⬆️ 上升</button>
+      <button bindtap="left_shift" class="left" style="position: relative; left: -222rpx; top: 354rpx">⬅️ 左侧横移</button>
+      <button bindtap="emergency_halt" class="center" style="position: relative; left: 199rpx; top: 729rpx">✋ 紧急制动</button>
+      <button bindtap="right_shift" class="right" style="position: relative; left: 272rpx; top: 200rpx">➡️ 右侧横移</button>
+      <button bindtap="descent" class="bottom" style="position: relative; left: -222rpx; top: 575rpx">⬇️ 下降</button>
+      <!-- 扩展键位于四角 -->
+      <button bindtap="rotate" class="top-left" style="position: relative; left: -1rpx; top: -56rpx">前倾</button>
+      <button bindtap="spiral" class="top-right" style="position: relative; left: -1rpx; top: 104rpx">后倾</button>
+      <button bindtap="hover" class="bottom-right" style="position: relative; left: 199rpx; top: 193rpx">📐 悬停</button>
+      <button bindtap="start_control" class="bottom-right" style="position: relative; left: -2rpx; top: 454rpx">连接设备</button>
+      <button bindtap="mp4" class="bottom-right" style="position: relative; left: -2rpx; top: 454rpx">开启摄像头</button>
+    </div>
+</view>

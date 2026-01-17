@@ -1,0 +1,16 @@
+static_library("project") {
+    sources = [
+        "control_Main.c",
+        "control_TraceFollow.c",
+        "control_UltrasonicRanging.c",
+        "wifi_connecter.c"
+    ]
+
+    include_dirs = [
+        "./ssd1306",
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+    ]
+    deps = [ "ssd1306:oled_ssd1306" ]
+}

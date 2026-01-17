@@ -1,0 +1,44 @@
+<view>
+<block>
+<bottom  class='bt_2' style="width: 711rpx; height: 378rpx; display: flex; box-sizing: border-box; position: relative; left: 20rpx; top: -11rpx">
+</bottom>
+<image style="width: 399rpx; height: 404rpx; display: inline-block; box-sizing: border-box; position: relative; left: 19rpx; top: -352rpx" mode="{{item.mode}}" src="/image/tab/Home-active.png"></image>
+<bottom  class='bt_3' style="width: 225rpx; height: 225rpx; display: flex; box-sizing: border-box; position: relative; left: 449rpx; top: -764rpx">
+{{batterylife}}
+</bottom>
+</block>
+<text class= "textbattery" style="position: relative; left: 460rpx; top: -806rpx">%battery</text>
+<bottom  class='bt_2' bindtap="goToPage_mine" style="width: 360rpx; height: 328rpx; display: flex; box-sizing: border-box; position: relative; left: 16rpx; top: -755rpx">
+</bottom>
+
+<image style="width: 225rpx; height: 225rpx; display: inline-block; box-sizing: border-box; position: relative; left: 87rpx; top: -1055rpx" mode="{{item.mode}}" src="/image/tab/Mine-active.png"></image>
+<text class= "textbattery" style="position: relative; left: -73rpx; top: -1015rpx">Mine</text>
+<bottom  class='bt_2' style="width: 330rpx; height: 329rpx; display: flex; box-sizing: border-box; position: relative; left: 398rpx; top: -1356rpx">
+</bottom>
+
+<image style="width: 225rpx; height: 251rpx; display: inline-block; box-sizing: border-box; position: relative; left: 448rpx; top: -1681rpx" bindtap="callPhone" mode="{{item.mode}}" src="/image/police.png"></image>
+<text class= "textbattery" style="position: relative; left: 295rpx; top: -1643rpx">Help</text>
+
+
+<bottom  class='bt_4' bindtap="goToPage_main" style="width: 711rpx; height: 251rpx; display: flex; box-sizing: border-box; position: relative; left: 20rpx; top: -1642rpx" style="width: 710rpx; height: 328rpx; display: flex; box-sizing: border-box; left: 18rpx; top: -1640rpx; position: relative">
+  START
+</bottom>
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

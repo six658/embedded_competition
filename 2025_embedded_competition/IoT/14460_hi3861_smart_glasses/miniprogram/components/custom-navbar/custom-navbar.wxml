@@ -1,0 +1,19 @@
+<!--components/custom-navbar/custom-navbar.wxml-->
+<!-- 自定义导航栏容器 -->
+<view class="navbar" style="background: {{backgroundColor}};">
+  <!-- 导航项循环 -->
+  <view 
+    wx:for="{{navList}}" 
+    wx:key="index"
+    class="nav-item {{activeIndex === index ? 'active' : ''}}"
+    bindtap="handleNavClick"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+  >
+    <!-- 图标+文字 -->
+    <text class="iconfont {{item.icon}}"></text>
+    <text class="nav-text">{{item.text}}</text>
+    <!-- 选中下划线 -->
+    <view class="underline" wx:if="{{activeIndex === index}}"></view>
+  </view>
+</view>

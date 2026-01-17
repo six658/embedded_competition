@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课堂注意力分析系统 - 登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #4a5568;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .role-selector {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f7fafc;
+        }
+
+        .role-option {
+            flex: 1;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+        }
+
+        .role-option.active {
+            background: #4299e1;
+            color: white;
+        }
+
+        .role-option:hover:not(.active) {
+            background: #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(66, 153, 225, 0.3);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .demo-accounts {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .demo-accounts h3 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .demo-account {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .demo-account:hover {
+            background: #e2e8f0;
+        }
+
+        .demo-account span {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            background: #fed7d7;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+        }
+
+        .loading.show {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🎓 欢迎登录</h1>
+            <p>课堂注意力分析与反馈系统</p>
+        </div>
+
+        <div class="role-selector">
+            <button class="role-option active" data-role="student">👨‍🎓 学生</button>
+            <button class="role-option" data-role="teacher">👩‍🏫 教师</button>
+        </div>
+
+        <form id="loginForm">
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span class="loading" id="loading"></span>
+                <span id="loginText">登录/注册</span>
+            </button>
+        </form>
+
+        <div class="demo-accounts">
+            <h3>演示账户（点击快速填入）</h3>
+            <div class="demo-account" data-username="teacher" data-password="teacher123" data-role="teacher">
+                <span><strong>教师账户:</strong> teacher</span>
+                <span>密码: teacher123</span>
+            </div>
+            <div class="demo-account" data-username="zhangsan" data-password="student123" data-role="student">
+                <span><strong>学生账户:</strong> zhangsan (张三)</span>
+                <span>密码: student123</span>
+            </div>
+            <div class="demo-account" data-username="lisi" data-password="student123" data-role="student">
+                <span><strong>学生账户:</strong> lisi (李四)</span>
+                <span>密码: student123</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let selectedRole = 'student';
+        const API_BASE = window.location.origin;
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLoginPage();
+        });
+
+        function initializeLoginPage() {
+            // 角色选择器事件
+            document.querySelectorAll('.role-option').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.role-option').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedRole = this.dataset.role;
+                });
+            });
+
+            // 演示账户点击事件
+            document.querySelectorAll('.demo-account').forEach(account => {
+                account.addEventListener('click', function() {
+                    const username = this.dataset.username;
+                    const password = this.dataset.password;
+                    const role = this.dataset.role;
+                    
+                    // 填入表单
+                    document.getElementById('username').value = username;
+                    document.getElementById('password').value = password;
+                    
+                    // 选择角色
+                    document.querySelectorAll('.role-option').forEach(btn => btn.classList.remove('active'));
+                    document.querySelector(`[data-role="${role}"]`).classList.add('active');
+                    selectedRole = role;
+                });
+            });
+
+            // 登录表单提交
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (!username || !password) {
+                showError('请输入用户名和密码');
+                return;
+            }
+
+            setLoading(true);
+            hideError();
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        role: selectedRole
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    // 保存登录信息
+                    sessionStorage.setItem('sessionId', data.session_id);
+                    sessionStorage.setItem('userInfo', JSON.stringify(data.user));
+                    
+                    // 根据角色跳转
+                    if (data.user.role === 'teacher') {
+                        window.location.href = '/teacher_dashboard.html';
+                    } else {
+                        window.location.href = '/student_dashboard.html';
+                    }
+                } else {
+                    showError(data.message || '登录失败，请检查用户名和密码');
+                }
+            } catch (error) {
+                console.error('登录错误:', error);
+                showError('网络连接失败，请稍后重试');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function setLoading(loading) {
+            const btn = document.getElementById('loginBtn');
+            const loadingIcon = document.getElementById('loading');
+            const loginText = document.getElementById('loginText');
+            
+            btn.disabled = loading;
+            
+            if (loading) {
+                loadingIcon.classList.add('show');
+                loginText.textContent = '登录中...';
+            } else {
+                loadingIcon.classList.remove('show');
+                loginText.textContent = '登录';
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError() {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.style.display = 'none';
+        }
+
+        // 检查是否已登录
+        function checkExistingLogin() {
+            const sessionId = sessionStorage.getItem('sessionId');
+            const userInfo = sessionStorage.getItem('userInfo');
+            
+            if (sessionId && userInfo) {
+                try {
+                    const user = JSON.parse(userInfo);
+                    // 验证会话有效性（可选）
+                    if (user.role === 'teacher') {
+                        window.location.href = '/teacher_dashboard.html';
+                    } else {
+                        window.location.href = '/student_dashboard.html';
+                    }
+                } catch (error) {
+                    // 清除无效的会话信息
+                    sessionStorage.removeItem('sessionId');
+                    sessionStorage.removeItem('userInfo');
+                }
+            }
+        }
+
+        // 页面加载时检查登录状态
+        checkExistingLogin();
+    </script>
+</body>
+</html> 

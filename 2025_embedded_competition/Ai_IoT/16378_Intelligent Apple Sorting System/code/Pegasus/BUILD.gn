@@ -1,0 +1,60 @@
+# Copyright (c) 2022 HiSilicon (Shanghai) Technologies CO., LIMITED.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+#  "led/oled_demo.c",
+#  "led/oled_ssd1306.c",
+#   "adc/adc_demo.c",
+#   "adc/hal_iot_adc.c",
+static_library("SUT327_demo") {
+  sources = [
+    "uart/uart_ex.c",
+    "gpio/hal_iot_gpio_ex.c",
+    "tencent_cloud/app_demo_iot.c",
+    "tencent_cloud/cjson_init.c",
+    "tencent_cloud/iot_hmac.c",
+    "tencent_cloud/iot_log.c",
+    "tencent_cloud/iot_main.c",
+    "tencent_cloud/iot_profile.c",
+    "tencent_cloud/iot_sta.c",
+    "oled/oled_demo.c",
+    "oled/oled_ssd1306.c",
+    "robot_demo/robot/robot_sg90.c",
+    "robot_demo/robot/robot_action.c",
+    "lwip_demo/demo_entry_cmsis.c",
+    "lwip_demo/lwip_tcp_ex_server.c",
+    "lwip_demo/wifi_connecter.c",
+
+
+
+  ]
+  include_dirs = [
+    "//utils/native/lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//kernel/liteos_m/components/cmsis/2.0",
+    "//base/iot_hardware/interfaces/kits/wifiiot_lite",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/lwip_sack/include/lwip",
+    "//third_party/cJSON",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/mbedtls/include/mbedtls",
+    "//foundation/communication/wifi_lite/interfaces/wifiservice",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/paho.mqtt.c/include/mqtt",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/libcoap/include/coap2",
+    "uart",
+    "gpio",
+    "tencent_cloud",
+    "oled",
+    "robot_demo/robot",
+    "lwip_demo",
+
+  ]
+}

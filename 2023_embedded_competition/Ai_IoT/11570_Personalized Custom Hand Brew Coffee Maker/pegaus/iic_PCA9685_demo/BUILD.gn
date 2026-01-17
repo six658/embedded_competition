@@ -1,0 +1,38 @@
+static_library("PCA9685_control") {
+  sources = [
+    "hal_iot_gpio_ex.c",
+    "hardware_PWM.c",
+    "uart2.c",
+    "uart1.c",
+    "PCA9685_control.c",
+    "spi_HX711.c",
+    "Bujin_PWM.c",
+    "make_coffee_handle.c",
+
+    
+  ]
+
+  include_dirs = [
+    "//utils/native/lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//third_party/ssd1306"
+  ]
+}
+
+#     "software_PWM.c",
+# "oled_ssd1306.c",
+#     "//third_party/ssd1306/ssd1306_fonts.c"
+#    "PCA9685_control.c",
+#    "uart2.c",
+#"spi_HX711.c"
+# "uart_weight_trans.c",
+
+#     "make_coffee_handle.c"
+
+# hardware_PWM          GPIO10
+# PCA9685_control       GPIO13 GPIO14
+# uart1                 GPIO0  GPIO1
+# uart2                 GPIO11 GPIO12
+# spi_HX711             GPIO2  GPIO9
+# Bujin_PWM             GPIO6

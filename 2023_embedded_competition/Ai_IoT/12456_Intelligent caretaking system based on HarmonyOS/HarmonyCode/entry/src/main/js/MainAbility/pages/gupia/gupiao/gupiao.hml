@@ -1,0 +1,19 @@
+<div class="container">
+   <div>
+       <input type="text" class="row1-css" placeholder="股指代码" ></input>
+       <input type="text" class="row1-css" placeholder="股指名称" ></input>
+       <input type="button" class="row1-css" value="添加股指" ></input>
+   </div>
+    <div style="flex-wrap: wrap;">
+        <toggle  class="toggle-css" for="{{guZhis}}" value="{{$item.name}}" checked="{{$item.checked}}"></toggle>
+    </div>
+    <div>
+       <input type="text" class="row1-css" placeholder="股票代码" ></input>
+       <input type="text" class="row1-css" placeholder="股票名称" ></input>
+       <input type="button" class="row1-css" value="添加股票" ></input>
+   </div>
+    <div style="flex-wrap: wrap;">
+        <toggle  class="toggle-css" for="{{guPiaos}}" value="{{$item.name}}" checked="{{$item.checked}}"></toggle>
+    </div>
+    <button style="width: 100%;" type="capsule" value="确定"></button>
+</div>

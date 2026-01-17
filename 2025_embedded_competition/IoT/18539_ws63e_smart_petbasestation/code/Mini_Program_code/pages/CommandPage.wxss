@@ -1,0 +1,73 @@
+.container {
+  padding: 32rpx 24rpx;
+  background-color: #fafafa;
+  min-height: 95vh;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.btn {
+  background-color: #fff;
+  border: 1rpx solid #ddd;
+  border-radius: 14rpx;
+  padding: 0 28rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 24rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn:hover,
+.btn:active {
+  background-color: #e6f7ff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 183, 255, 0.3);
+}
+
+.status-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 28rpx;
+  background-color: #ccc;
+  flex-shrink: 0;
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  flex-grow: 1;
+  user-select: none;
+}
+
+.goBack {
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #666;
+  text-align: center;
+}
+
+.input-box {
+  margin: 16rpx 0;
+  padding: 0 20rpx;
+  height: 80rpx;
+  border: 2rpx solid #007aff;
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  background-color: #fff;
+  box-sizing: border-box;
+}

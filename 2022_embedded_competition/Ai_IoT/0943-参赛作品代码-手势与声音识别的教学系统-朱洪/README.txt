@@ -1,0 +1,1 @@
+手势与声音识别的教学系统是对ai_sample中的手势识别进行的改进，修改了hand_classify.c以及hisignalling.h，实现了识别以及串口数据的发送。在pc端通过python运行gesture_identify_uart_20220703.py生成一个串口识别以及电脑控制的pc软件，实现了对电脑控制的操作。

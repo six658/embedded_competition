@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!--如果界面有位置才显示，不然就出现在菜单按钮的三个点中-->
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_home"
+        android:title="首页"
+        app:showAsAction="ifRoom"
+        />
+
+    <item
+        android:id="@+id/studyFragment"
+        android:icon="@drawable/ic_course"
+        android:title="设备"
+        app:showAsAction="ifRoom"
+        />
+
+    <item
+        android:id="@+id/courseFragment"
+        android:icon="@drawable/ic_study"
+        android:title="农场"
+        app:showAsAction="ifRoom"
+        />
+
+    <item
+        android:id="@+id/mineFragment"
+        android:icon="@drawable/ic_mine"
+        android:title="我的"
+        app:showAsAction="ifRoom"
+        />
+
+</menu>

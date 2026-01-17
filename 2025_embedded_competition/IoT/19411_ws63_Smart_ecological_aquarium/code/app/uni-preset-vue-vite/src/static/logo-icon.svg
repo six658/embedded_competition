@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 缸体 - 简化为梯形 -->
+    <path d="M60 60 L140 60 L160 160 L40 160 Z" fill="#42B983"/>
+    
+    <!-- 水面 - 简单的线条 -->
+    <path d="M45 90 L155 90" stroke="#fff" stroke-width="4"/>
+    
+    <!-- 植物 - 简化为三条线 -->
+    <path d="M80 160 L80 100 M100 160 L100 90 M120 160 L120 100" stroke="#fff" stroke-width="4"/>
+</svg> 

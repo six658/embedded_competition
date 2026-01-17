@@ -1,0 +1,16 @@
+<view class="can1">
+<canvas canvas-id="ringCanvas" class="cann1"></canvas>
+</view>
+<view class="can2">
+<canvas canvas-id="lineCanvas"></canvas>
+</view>
+<view class="can3">
+<text decode="true">15:21:&emsp;&emsp;&emsp;Right-handed call</text>
+<text>\n</text>
+<text decode="true">15:29:&emsp;&emsp;&emsp;Turn up the radio</text>
+</view>
+<view class="can4">
+
+</view>
+
+

@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="header">
+    <text class="title">机器人控制中心</text>
+  </view>
+
+  <view class="control-panel">
+    <view class="direction-control">
+      <view class="section-title">方向控制</view>
+      <view class="direction-buttons">
+        <button class="direction-btn" bindtap="setCommand1">前进</button>
+        <button class="direction-btn" bindtap="setCommand2">后退</button>
+        <button class="direction-btn" bindtap="setCommand3">向左</button>
+        <button class="direction-btn" bindtap="setCommand4">向右</button>
+        <button class="stop-btn" bindtap="setCommand5">停止</button>
+      </view>
+    </view>
+
+    <view class="rotation-control">
+      <view class="section-title">传送轴控制</view>
+      <view class="rotation-buttons">
+        <button class="rotation-btn" bindtap="setCommand6">传送轴启动</button>
+        <button class="rotation-btn" bindtap="setCommand7">传送轴停止</button>
+      </view>
+    </view>
+  </view>
+</view>

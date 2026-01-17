@@ -1,0 +1,22 @@
+<van-nav-bar safe-area-inset-top="false"
+    title="智能孝心助手"
+/>
+<view class="page-container">   
+<view class="logo-container">
+    <image class="logo" mode="heightFix" src="/images/elderlycare.png"></image>
+  </view>
+    <view class="divider-container">
+    <van-divider  borderColor="#9b9994"/>
+        </view>
+    <view class="grid-container" >    
+        <van-grid column-num="2" gutter="{{ 10 }}" clickable="ture">
+            <van-grid-item icon="/images/电话呼叫_phone-call.png" text="温暖留言" bind:tap="recorder"/>
+            <van-grid-item icon="/images/医疗箱.png" text="智能药箱" bind:tap="medicineBox"/>
+            <van-grid-item icon="/images/心跳_heartbeat.png" text="健康状况" bind:tap="oximeter" />
+            <van-grid-item icon="/images/演出_performance.png" text="健康档案" bind:tap="HealthRecord" />
+        </van-grid>
+    </view>
+</view>
+
+<van-dialog id="van-dialog" />
+<van-notify id="van-notify" />

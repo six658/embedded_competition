@@ -1,0 +1,22 @@
+<!-- pages/index/index.wxml -->
+<view class="index-container">
+  <view class="header">
+    <image src="/images/car-icon.png" class="car-icon"></image>
+    <text class="title">停车规范性检测系统</text>
+    <text class="subtitle">基于海思HI3516DV300</text>
+  </view>
+  
+  <view class="content">
+    <text class="description">点击下方按钮开始检测车辆位置</text>
+    <button 
+      class="start-button" 
+      bindtap="goToCameraPage"
+    >
+      停车规范性检测
+    </button>
+  </view>
+  
+  <view class="footer">
+    <text class="copyright">© 2025 嵌入式大赛</text>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+static_library("hwyw_control") {
+  sources = [
+    "hal_iot_gpio_ex.c",
+    "hwyw_control.c",
+    "oled_ssd1306.c",
+    "hal_iot_adc.c",
+    "//third_party/ssd1306/ssd1306_fonts.c",
+    "app_demo_iot.c",
+    "cjson_init.c",
+    "iot_main.c",
+    "iot_profile.c",
+    "pca9555.c",
+    "wifi_connecter.c",
+  ]
+
+  include_dirs = [
+    "./",
+    "//utils/native/lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//third_party/ssd1306",
+    "//device/soc/hisilicon/hi3861v100/sdk_liteos/include/base",
+    "//device/soc/hisilicon/hi3861v100/sdk_liteos/third_party/lwip_sack/include/lwip",
+    "//third_party/cJSON",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/mbedtls/include/mbedtls",
+    "//foundation/communication/wifi_lite/interfaces/wifiservice",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/paho.mqtt.c/include/mqtt",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/libcoap/include/coap2",
+    "//kernel/liteos_m/kal/libmemory:libmemory",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos:libmem",
+    "//base/iot_hardware/peripheral/interfaces/kits:mem",
+    ]
+}

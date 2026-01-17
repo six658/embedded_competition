@@ -1,0 +1,129 @@
+<view style="display:flex; flex-direction:column; align-items:center;">
+  <image style="width:200px; height:60px;" src="../../image/HiSpark.png" mode="cover"></image>
+</view>
+
+<view class="body">
+  <view style="font-weight: bold;">
+    设备信息
+  </view>
+  <text>\n</text>
+  <view class="box">
+    <view class="cell">
+      <view class="status-left">产品ID</view>
+      <view class="status-right">{{productId}}</view>
+    </view>
+    <view class="cell">
+      <view class="status-left">设备名称</view>
+      <view class="status-right">{{deviceName}}</view>
+    </view>
+  </view>
+
+  <text>\n</text>
+
+  <form bindsubmit="">
+    <view style="display:flex; flex-direction:row; justify-content: space-between;">
+      <view style="font-weight: bold;">
+        获取云端数据
+      </view>
+      <view>
+        <button type="primary" size="mini" bindtap="update">刷新</button>
+      </view>
+    </view>
+    <view class="box">
+      <view class="cell">
+        <view>设备开关</view>
+        <view>
+          <switch name="light" data-item="light" checked="{{stateReported.light}}" bindchange="switchChange"/>
+        </view>
+      </view>
+      <view class="cell">
+        <view>AI视觉</view>
+        <view>
+          <switch name="openaii" data-item="openaii" checked="{{stateReported.openaii}}" bindchange="switchChange"/>
+        </view>
+      </view>
+      <view class="cell">
+        <view>清理电机</view>
+          <view>
+          <switch name="cleann" data-item="cleann" checked="{{stateReported.cleann}}" bindchange="switchChange"/>
+        </view>
+      </view>
+      <view class="cell">
+        <view class="left">环境温度</view>
+        <view class="right">
+          {{stateReported.temperature}}
+        </view>
+        <view class="unit">℃</view>
+      </view>
+      <view class="cell">
+        <view class="left">已采集缺陷信息</view>
+        <view class="right">
+          {{stateReported.badmessage}}
+        </view>
+        <view class="unit">个</view>
+      </view>
+      <view class="cell">
+        <view class="left">上次记录的缺陷种类</view>
+        <view class="right">
+          {{stateReported.badzonglie}}
+        </view>
+      </view>
+      <view class="cell">
+        <view class="left">缺陷与管口距离</view>
+        <view class="right">
+          {{stateReported.positionnn}}
+        </view>
+        <view class="unit">cm</view>
+      </view>
+      <view class="cell">
+        <view class="left">当前状态</view>
+        <view class="right">
+          {{stateReported.humidity}}
+        </view>
+      </view>
+
+      <view class="cell">
+        <view class="left">已行驶距离</view>
+        <view class="right">{{stateReported.light_intensity}}</view>
+        <view class="unit">cm</view>
+      </view>
+      <view class="cell">
+        <view class="left">GPS信息</view>
+        <view class="right">
+          {{stateReported.latitude}}
+        </view>
+        <view class="unit">N</view>
+      </view>
+      <view class="cell">
+        <view class="left"> </view>
+        <view class="right">
+          {{stateReported.longitude}}
+        </view>
+        <view class="unit">E</view>
+      </view>
+     
+      <view class="cell">
+        <view class="left42 btn" bindtap="buttonTap" data-item="bigg">扩大管径</view>
+
+        <view class="mid42 btn" bindtap="buttonTap" data-item="smalll">缩小管径</view>
+        <view class="right42 btn" bindtap="buttonTap" data-item="stopfour">停</view>
+      </view>
+      <view class="car-control">
+        <view class="row">
+        <view class="btn tforward" bindtap="buttonTap" data-item="forwardd">前进</view>
+       </view>
+      <view class="row">
+        <view class="btn tleft" bindtap="buttonTap" data-item="lefft">左转</view>
+        <view class="btn tright" bindtap="buttonTap" data-item="rightt">右转</view>
+      </view>
+      <view class="cell">
+        <view class="btn tbackward2" bindtap="buttonTap" data-item="reset">复位</view>
+        <view class="btn tbackward" bindtap="buttonTap" data-item="behindd">后退</view>
+        <view class="btn tbackward1" bindtap="buttonTap" data-item="stopcar">停止</view>
+        
+      </view>
+      
+     </view>
+    </view>
+  </form>
+</view>

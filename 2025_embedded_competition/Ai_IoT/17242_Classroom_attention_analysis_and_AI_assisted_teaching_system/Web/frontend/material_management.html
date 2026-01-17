@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教学资料管理与AI分析 - 智能课堂教学系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fb;
+            color: #333;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 64px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+        }
+
+        /* 课堂状态指示器 */
+        .class-status {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-waiting {
+            background: #f0f4f7;
+            color: #4a5568;
+        }
+
+        .status-in-progress {
+            background: #e6f3ff;
+            color: #2b6cb0;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .class-info {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* 课堂控制按钮 */
+        .class-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .control-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-start {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-start:hover {
+            background: #38a169;
+        }
+
+        .btn-end {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-end:hover {
+            background: #c53030;
+        }
+
+        .btn-disabled {
+            background: #e2e8f0 !important;
+            color: #a0aec0 !important;
+            cursor: not-allowed !important;
+            opacity: 0.6;
+        }
+
+        /* 分析按钮样式 */
+        .btn-analysis {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-analysis:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-analysis:disabled {
+            background: #e2e8f0;
+            color: #a0aec0;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* 分析内容区域样式 */
+        .analysis-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .analysis-subsection {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .analysis-subsection:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-end:not(.btn-disabled) {
+            background: #e53e3e !important;
+            color: white !important;
+            box-shadow: 0 2px 8px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-end:not(.btn-disabled):hover {
+            background: #c53030 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.4);
+        }
+
+        /* 分析类型切换 */
+        .analysis-type-indicator {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .analysis-type-tabs {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .analysis-tab {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            background: #f7fafc;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .analysis-tab.active {
+            background: #4299e1;
+            color: white;
+        }
+
+        .analysis-tab:disabled {
+            background: #e2e8f0;
+            color: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        .doc-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .doc-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4299e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number#currentSession {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #718096;
+            word-break: break-all;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .upload-area {
+            border: 3px dashed #cbd5e0;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            background: #f7fafc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #4299e1;
+            background: #e6f3ff;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #4299e1;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .selected-file {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        .file-icon {
+            font-size: 1.2rem;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        .file-size {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #38b2ac;
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #319795;
+            transform: translateY(-2px);
+        }
+
+        .btn-chart {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-chart:hover:not(:disabled) {
+            background: #dd6b20;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #f0fff4;
+            border: 1px solid #68d391;
+            color: #22543d;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            border: 1px solid #fc8181;
+            color: #742a2a;
+        }
+
+        .analysis-results {
+            display: none;
+        }
+
+        .result-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #4299e1;
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+
+        .result-content li:last-child {
+            border-bottom: none;
+        }
+
+        .question-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-type {
+            background: #4299e1;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .question-options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .question-options li {
+            padding: 0.5rem;
+            background: #f7fafc;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-answer {
+            background: #e6fffa;
+            color: #234e52;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .loading {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e2e8f0;
+            border-top: 2px solid #4299e1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 知识困惑图谱样式 */
+        .confusion-chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chart-canvas {
+            max-height: 400px;
+        }
+
+        .knowledge-points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .knowledge-point-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 4px solid #e53e3e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .knowledge-point-card.medium {
+            border-left-color: #ed8936;
+        }
+
+        .knowledge-point-card.easy {
+            border-left-color: #38a169;
+        }
+
+        .point-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .point-difficulty {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .point-description {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        .difficulty-legend {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 2px;
+        }
+
+        .legend-color.hard {
+            background: #e53e3e;
+        }
+
+        .legend-color.medium {
+            background: #ed8936;
+        }
+
+        .legend-color.easy {
+            background: #38a169;
+        }
+
+        /* 词云展示样式 */
+        .wordcloud-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .wordcloud-container {
+            width: 100%;
+            height: 400px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        /* 知识点网络图样式 */
+        .knowledge-network {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .network-container {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        /* 教学策略建议 */
+        .teaching-strategies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .strategy-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid #4299e1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .strategy-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .strategy-description {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-actions {
+            list-style: none;
+            padding: 0;
+        }
+
+        .strategy-actions li {
+            background: #f7fafc;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .strategy-actions li::before {
+            content: "→";
+            position: absolute;
+            left: 0.5rem;
+            color: #4299e1;
+            font-weight: bold;
+        }
+
+        /* 认知负荷分析 */
+        .cognitive-load-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .load-indicators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .load-indicator {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .load-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .load-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* 学习路径图 */
+        .learning-path {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .path-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .path-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #4299e1, #38b2ac);
+        }
+
+        .path-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .path-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 1rem;
+            width: 12px;
+            height: 12px;
+            background: #4299e1;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #4299e1;
+        }
+
+        .path-stage {
+            font-weight: 600;
+            color: #4299e1;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .path-content {
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        .path-difficulty {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .path-difficulty.low {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .path-difficulty.medium {
+            background: #feebc8;
+            color: #744210;
+        }
+
+        .path-difficulty.high {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        /* 选项卡样式 */
+        .analysis-tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #718096;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-button.active {
+            color: #4299e1;
+            border-bottom-color: #4299e1;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4299e1;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 0.5rem;
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .form-actions button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-actions button[type="button"] {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .form-actions button[type="button"]:hover {
+            background: #cbd5e0;
+        }
+
+        .form-actions button[type="submit"] {
+            background: #4299e1;
+            color: white;
+        }
+
+        .form-actions button[type="submit"]:hover {
+            background: #3182ce;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 智能课堂教学系统</h1>
+            <nav class="nav-menu">
+                <a href="teacher_dashboard.html" class="nav-link">🏠 总览</a>
+                <a href="course_management.html" class="nav-link">📚 课程管理</a>
+                <a href="student_management.html" class="nav-link">👥 学生管理</a>
+                <a href="environment_monitor.html" class="nav-link">🌡️ 环境监控</a>
+                <a href="material_management.html" class="nav-link active">📖 教学资料管理</a>
+                                    <a href="ai_assistant.html" class="nav-link">🤖 智能大模型助教</a>
+                <a href="reports.html" class="nav-link">📊 数据报告</a>
+            </nav>
+            <div class="user-info">
+                <span id="teacherName">王老师</span>
+                <button onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">📖 教学资料管理与AI分析</h1>
+            <p class="page-subtitle">上传教学资料，获得智能教学建议和知识困惑图谱分析</p>
+        </div>
+
+        <!-- 课堂状态管理 -->
+        <div class="class-status" id="classStatus">
+            <div class="status-indicator status-waiting" id="statusIndicator">
+                ⏳ 等待开始课堂
+            </div>
+            <div class="class-info" id="classInfo">
+                点击"开始课堂"开始新的教学会话
+            </div>
+            <div class="class-controls">
+                <button class="control-btn btn-start" id="startClassBtn" onclick="startNewClass()">
+                    🎓 开始课堂
+                </button>
+                <button class="control-btn btn-end btn-disabled" id="endClassBtn" onclick="endClass()" disabled>
+                    ✅ 结束课堂
+                </button>
+            </div>
+        </div>
+
+        <!-- 分析类型指示器 -->
+        <div class="analysis-type-indicator">
+            <h3 style="margin-bottom: 1rem; color: #2d3748;">📊 分析模式</h3>
+            <div class="analysis-type-tabs">
+                <button class="analysis-tab active" id="preClassTab">
+                    📋 课前分析
+                    <br><small>认知负荷 • 教学策略 • 路径规划</small>
+                </button>
+                <button class="analysis-tab" id="postClassTab">
+                    🎯 课后分析  
+                    <br><small>困惑图谱 • 词云分析 • 效果评估</small>
+                </button>
+            </div>
+            
+            <!-- 分析触发按钮 -->
+            <div class="analysis-trigger-buttons" style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-analysis" id="triggerPreAnalysisBtn" onclick="triggerPreClassAnalysis()" disabled>
+                    📋 生成课前分析
+                </button>
+                <button class="btn btn-analysis" id="triggerPostAnalysisBtn" onclick="triggerPostClassAnalysis()" disabled>
+                    🎯 生成课后分析
+                </button>
+            </div>
+            
+            <!-- 分析内容区域 -->
+            <div class="analysis-content-areas" style="margin-top: 2rem;">
+                <!-- 课前分析内容 -->
+                <div id="preClassAnalysisContent" class="analysis-content" style="display: none;">
+                    <h4 style="color: #2d3748; margin-bottom: 1rem;">📋 课前分析结果</h4>
+                    <div id="cognitiveLoadAnalysis" class="analysis-subsection">
+                        <p style="color: #718096;">暂无课前分析内容，请先上传并分析教学资料，然后点击"生成课前分析"按钮</p>
+                    </div>
+                    <div id="learningPathPlanning" class="analysis-subsection">
+                        <!-- 学习路径规划内容 -->
+                    </div>
+                    <div id="teachingStrategyAdvice" class="analysis-subsection">
+                        <!-- 教学策略建议内容 -->
+                    </div>
+                </div>
+                
+                <!-- 课后分析内容 -->
+                <div id="postClassAnalysisContent" class="analysis-content" style="display: none;">
+                    <h4 style="color: #2d3748; margin-bottom: 1rem;">🎯 课后分析结果</h4>
+                    <div id="confusionMapAnalysis" class="analysis-subsection">
+                        <p style="color: #718096;">暂无课后分析内容，请在课堂结束后点击"生成课后分析"按钮</p>
+                    </div>
+                    <div id="wordCloudAnalysis" class="analysis-subsection">
+                        <!-- 词云分析内容 -->
+                    </div>
+                    <div id="effectivenessAnalysis" class="analysis-subsection">
+                        <!-- 教学效果评估内容 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="doc-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalDocs">0</div>
+                <div class="stat-label">已上传资料</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="analyzedDocs">0</div>
+                <div class="stat-label">已分析资料</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalSuggestions">0</div>
+                <div class="stat-label">生成建议</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="currentSession">无</div>
+                <div class="stat-label">当前课堂</div>
+            </div>
+        </div>
+
+        <!-- 教学资料上传区域 -->
+        <div class="doc-section">
+            <h2 class="section-title">
+                📤 教学资料上传
+            </h2>
+            
+            <div class="alert alert-success" id="successAlert"></div>
+            <div class="alert alert-error" id="errorAlert"></div>
+            
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('materialFile').click()">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">点击选择文件或拖拽文件到此处</div>
+                <div class="upload-hint">支持 PDF、PPT、PPTX、DOC、DOCX 格式，最大 50MB</div>
+            </div>
+
+            <input type="file" id="materialFile" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx" onchange="handleFileSelection(event)">
+            
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="selected-file" id="selectedFile" style="display: none;">
+                <div class="file-icon">📄</div>
+                <div class="file-info">
+                    <div class="file-name" id="fileName"></div>
+                    <div class="file-size" id="fileSize"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="uploadBtn" onclick="uploadMaterial()" disabled>
+                    📤 上传资料
+                </button>
+                <button class="btn btn-secondary" id="analyzeBtn" onclick="analyzeDocument()" disabled>
+                    🤖 AI分析
+                </button>
+            </div>
+        </div>
+
+        <!-- 知识困惑图谱 -->
+        <div class="doc-section" id="confusionSection" style="display: none;">
+            <h2 class="section-title">
+                🧠 智能教学分析中心
+            </h2>
+            <p style="color: #718096; margin-bottom: 1.5rem;">基于教学资料内容的深度分析，为精准教学提供科学依据</p>
+            
+            <!-- 分析选项卡 -->
+            <div class="analysis-tabs">
+                <button class="tab-button active" onclick="switchTab('confusion', this)">🎯 知识困惑图谱</button>
+                <button class="tab-button" onclick="switchTab('wordcloud', this)">☁️ 重难点词云</button>
+                <button class="tab-button" onclick="switchTab('cognitive', this)">🧠 认知负荷分析</button>
+                <button class="tab-button" onclick="switchTab('pathway', this)">🛤️ 学习路径规划</button>
+                <button class="tab-button" onclick="switchTab('strategies', this)">💡 教学策略建议</button>
+            </div>
+
+            <!-- 知识困惑图谱选项卡 -->
+            <div id="confusion-tab" class="tab-content active">
+                <div class="difficulty-legend">
+                    <div class="legend-item">
+                        <div class="legend-color hard"></div>
+                        <span>高困惑度 (需要重点关注)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color medium"></div>
+                        <span>中等困惑度 (需要适当强化)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color easy"></div>
+                        <span>低困惑度 (容易理解)</span>
+                    </div>
+                </div>
+
+                <div class="confusion-chart-container">
+                    <canvas id="confusionChart" class="chart-canvas"></canvas>
+                </div>
+
+                <div class="knowledge-points-grid" id="knowledgePointsGrid">
+                    <!-- 知识点卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <!-- 重难点词云选项卡 -->
+            <div id="wordcloud-tab" class="tab-content">
+                <div class="wordcloud-section">
+                    <h3 style="margin-bottom: 1rem; color: #2d3748;">📊 教学重难点关键词分析</h3>
+                    <p style="color: #718096; margin-bottom: 1rem;">字体大小表示重要程度，颜色表示困惑度等级</p>
+                    <div class="wordcloud-container" id="wordcloudContainer">
+                        <!-- 词云将在这里生成 -->
+                    </div>
+                    <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;" id="keywordStats">
+                        <!-- 关键词统计信息 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 认知负荷分析选项卡 -->
+            <div id="cognitive-tab" class="tab-content">
+                <div class="cognitive-load-section">
+                    <h3 style="margin-bottom: 1rem;">🧠 认知负荷评估</h3>
+                    <p style="margin-bottom: 1rem; opacity: 0.9;">基于认知负荷理论分析教学内容的复杂度</p>
+                    
+                    <div class="load-indicators" id="cognitiveIndicators">
+                        <!-- 认知负荷指标 -->
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <h4 style="margin-bottom: 0.5rem;">💡 认知负荷优化建议</h4>
+                        <ul id="cognitiveRecommendations" style="list-style: none; padding: 0;">
+                            <!-- 优化建议 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习路径规划选项卡 -->
+            <div id="pathway-tab" class="tab-content">
+                <div class="learning-path">
+                    <h3 style="margin-bottom: 1rem; color: #2d3748;">🛤️ 个性化学习路径</h3>
+                    <p style="color: #718096; margin-bottom: 1.5rem;">基于知识图谱和困惑度分析的学习序列建议</p>
+                    
+                    <div class="path-timeline" id="learningPathTimeline">
+                        <!-- 学习路径项目将动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 教学策略建议选项卡 -->
+            <div id="strategies-tab" class="tab-content">
+                <h3 style="margin-bottom: 1rem; color: #2d3748;">💡 精准教学策略建议</h3>
+                <p style="color: #718096; margin-bottom: 1.5rem;">基于困惑度分析和认知科学的个性化教学方案</p>
+                
+                <div class="teaching-strategies" id="teachingStrategiesGrid">
+                    <!-- 教学策略卡片将动态生成 -->
+                </div>
+            </div>
+
+            <!-- 知识网络图 -->
+            <div class="knowledge-network" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: #2d3748;">🕸️ 知识关联网络</h3>
+                <p style="color: #718096; margin-bottom: 1rem;">展示知识点之间的关联关系和依赖路径</p>
+                <div class="network-container" id="knowledgeNetwork"></div>
+            </div>
+        </div>
+
+        <!-- AI分析结果 -->
+        <div class="doc-section">
+            <h2 class="section-title">
+                🧠 AI分析结果
+            </h2>
+            
+            <div class="analysis-results" id="analysisResults">
+                <!-- 课程主题 -->
+                <div class="result-section">
+                    <h3 class="result-title">🎯 课程主题</h3>
+                    <div class="result-content" id="courseTopic">
+                        暂无分析结果
+                    </div>
+                </div>
+
+                <!-- 学习目标 -->
+                <div class="result-section">
+                    <h3 class="result-title">📋 学习目标</h3>
+                    <div class="result-content">
+                        <ul class="objectives-list" id="learningObjectives">
+                            <li>暂无分析结果</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 重点知识 -->
+                <div class="result-section">
+                    <h3 class="result-title">⭐ 重点知识</h3>
+                    <div class="result-content">
+                        <ul class="points-list" id="keyPoints">
+                            <li>暂无分析结果</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 教学建议 -->
+                <div class="result-section">
+                    <h3 class="result-title">💡 教学建议</h3>
+                    <div class="result-content">
+                        <ul class="suggestions-list" id="teachingSuggestions">
+                            <li>暂无分析结果</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 注意力关注点 -->
+                <div class="result-section">
+                    <h3 class="result-title">👁️ 注意力关注点</h3>
+                    <div class="result-content">
+                        <ul class="focus-list" id="attentionFocusPoints">
+                            <li>暂无分析结果</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 练习题 -->
+                <div class="result-section">
+                    <h3 class="result-title">📝 生成练习题</h3>
+                    <div class="result-content">
+                        <div class="questions-container" id="practiceQuestions">
+                            <div class="question-item">
+                                <div class="question-text">暂无练习题</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentSessionId = null;
+        let classStatus = 'waiting'; // 'waiting', 'in-progress', 'completed'
+        let uploadedFileId = null;
+        let currentAnalysis = null;
+        let currentFilePath = null;
+
+        // 页面加载完成后初始化
+        window.onload = function() {
+            updateClassStatus();
+            updateStatistics();
+        };
+
+        // 开始新课堂
+        async function startNewClass() {
+            const startBtn = document.getElementById('startClassBtn');
+            if (!startBtn) {
+                console.error('未找到开始课堂按钮');
+                return;
+            }
+            
+            const originalText = startBtn.textContent;
+            startBtn.textContent = '正在开始...';
+            startBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/class/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        class_name: '智能课堂',
+                        teacher_name: '教师'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentSessionId = result.session_id;
+                    classStatus = 'in-progress';
+                    updateClassStatus();
+                    updateStatistics();
+                    showToast('课堂已开始，请上传教学资料', 'success');
+                } else {
+                    throw new Error(result.message || '开始课堂失败');
+                }
+
+            } catch (error) {
+                console.error('开始课堂失败:', error);
+                showToast('开始课堂失败: ' + error.message, 'error');
+            } finally {
+                startBtn.textContent = originalText;
+                startBtn.disabled = false;
+            }
+        }
+
+        // 结束课堂
+        async function endClass() {
+            if (!currentSessionId) {
+                showToast('没有进行中的课堂', 'warning');
+                return;
+            }
+
+            const endBtn = document.getElementById('endClassBtn');
+            if (!endBtn) {
+                console.error('未找到结束课堂按钮');
+                return;
+            }
+            
+            const originalText = endBtn.textContent;
+            endBtn.textContent = '正在结束...';
+            endBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/class/end-with-analysis', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        session_id: currentSessionId,
+                        file_path: currentFilePath
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    classStatus = 'completed';
+                    if (result.post_analysis) {
+                        displayPostClassAnalysis(result.post_analysis);
+                    }
+                    updateClassStatus();
+                    updateStatistics();
+                    showToast('课堂结束，困惑图谱已生成', 'success');
+                    
+                    // 重置状态
+                    currentSessionId = null;
+                    uploadedFileId = null;
+                    currentAnalysis = null;
+                    currentFilePath = null;
+                    
+                    // 清空文件选择
+                    const fileInput = document.getElementById('materialFile');
+                    if (fileInput) fileInput.value = '';
+                    
+                    const selectedFileDiv = document.getElementById('selectedFile');
+                    if (selectedFileDiv) selectedFileDiv.style.display = 'none';
+                } else {
+                    throw new Error(result.message || '结束课堂失败');
+                }
+
+            } catch (error) {
+                console.error('结束课堂失败:', error);
+                showToast('结束课堂失败: ' + error.message, 'error');
+            } finally {
+                endBtn.textContent = originalText;
+                endBtn.disabled = false;
+            }
+        }
+
+        // 处理文件选择
+        function handleFileSelection(event) {
+            const file = event.target.files[0];
+            const selectedFileDiv = document.getElementById('selectedFile');
+            const fileNameElement = document.getElementById('fileName');
+            const fileSizeElement = document.getElementById('fileSize');
+            const uploadBtn = document.getElementById('uploadBtn');
+            
+            if (file) {
+                // 显示选中的文件信息
+                if (selectedFileDiv) selectedFileDiv.style.display = 'flex';
+                if (fileNameElement) fileNameElement.textContent = file.name;
+                if (fileSizeElement) fileSizeElement.textContent = formatFileSize(file.size);
+                
+                // 启用上传按钮
+                if (uploadBtn) uploadBtn.disabled = false;
+                
+                showToast(`已选择文件: ${file.name}`, 'info');
+            }
+        }
+
+        // 格式化文件大小
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // 上传教学资料 - 添加进度条功能
+        async function uploadMaterial() {
+            const fileInput = document.getElementById('materialFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showToast('请先选择文件', 'warning');
+                return;
+            }
+
+            if (classStatus !== 'in-progress') {
+                showToast('请先开始课堂', 'warning');
+                return;
+            }
+
+            const uploadBtn = document.getElementById('uploadBtn');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            const originalText = uploadBtn.textContent;
+            
+            uploadBtn.textContent = '正在上传...';
+            uploadBtn.disabled = true;
+            
+            // 显示进度条
+            if (progressBar) progressBar.style.display = 'block';
+            if (progressFill) progressFill.style.width = '0%';
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                // 模拟上传进度
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress > 90) progress = 90;
+                    if (progressFill) progressFill.style.width = progress + '%';
+                }, 100);
+
+                const response = await fetch('/api/documents/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                clearInterval(progressInterval);
+                if (progressFill) progressFill.style.width = '100%';
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    uploadedFileId = result.file_id;
+                    currentFilePath = result.file_path;
+                    
+                    const analyzeBtn = document.getElementById('analyzeBtn');
+                    if (analyzeBtn) analyzeBtn.disabled = false;
+                    
+                    updateStatistics();
+                    showToast('文档上传成功，可以进行AI分析', 'success');
+                    
+                    // 隐藏进度条
+                    setTimeout(() => {
+                        if (progressBar) progressBar.style.display = 'none';
+                    }, 1000);
+                } else {
+                    showToast('上传失败: ' + result.message, 'error');
+                    if (progressBar) progressBar.style.display = 'none';
+                }
+
+            } catch (error) {
+                console.error('上传失败:', error);
+                showToast('上传失败: ' + error.message, 'error');
+                if (progressBar) progressBar.style.display = 'none';
+            } finally {
+                uploadBtn.textContent = originalText;
+                uploadBtn.disabled = false;
+            }
+        }
+
+        // AI分析文档
+        async function analyzeDocument() {
+            if (!uploadedFileId) {
+                showToast('请先上传文档', 'warning');
+                return;
+            }
+
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            if (!analyzeBtn) {
+                console.error('未找到AI分析按钮');
+                return;
+            }
+            
+            const originalText = analyzeBtn.textContent;
+            analyzeBtn.textContent = '🤖 AI分析中...';
+            analyzeBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/documents/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        file_id: uploadedFileId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentAnalysis = result.analysis;
+                    displayPreClassAnalysis(result.analysis);
+                    updateStatistics();
+                    updateAnalysisButtons(); // 启用课前分析按钮
+                    showToast('AI分析完成！', 'success');
+                } else {
+                    throw new Error(result.message || 'AI分析失败');
+                }
+
+            } catch (error) {
+                console.error('AI分析失败:', error);
+                showToast('AI分析失败: ' + error.message, 'error');
+            } finally {
+                analyzeBtn.textContent = originalText;
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        // 显示课前分析结果
+        function displayPreClassAnalysis(analysis) {
+            console.log('显示课前分析结果:', analysis);
+            
+            // 显示分析结果区域
+            const resultsDiv = document.getElementById('analysisResults');
+            if (resultsDiv) resultsDiv.style.display = 'block';
+            
+            // 同时更新分析模式区域的内容
+            updateAnalysisModeContent(analysis);
+
+            // 更新课程主题
+            const topicElement = document.getElementById('courseTopic');
+            if (topicElement) {
+                topicElement.textContent = analysis.course_topic || '未识别到具体主题';
+            }
+
+            // 更新学习目标
+            const objectivesList = document.getElementById('learningObjectives');
+            if (objectivesList) {
+                objectivesList.innerHTML = '';
+                (analysis.learning_objectives || []).forEach(objective => {
+                    const li = document.createElement('li');
+                    li.textContent = objective;
+                    objectivesList.appendChild(li);
+                });
+            }
+
+            // 更新重点知识
+            const keyPointsList = document.getElementById('keyPoints');
+            if (keyPointsList) {
+                keyPointsList.innerHTML = '';
+                (analysis.key_points || []).forEach(point => {
+                    const li = document.createElement('li');
+                    li.textContent = point;
+                    keyPointsList.appendChild(li);
+                });
+            }
+
+            // 更新教学建议
+            const suggestionsList = document.getElementById('teachingSuggestions');
+            if (suggestionsList) {
+                suggestionsList.innerHTML = '';
+                (analysis.teaching_suggestions || []).forEach(suggestion => {
+                    const li = document.createElement('li');
+                    li.textContent = suggestion;
+                    suggestionsList.appendChild(li);
+                });
+            }
+
+            // 修复注意力关注点的DOM元素引用（应该是attentionFocusPoints而不是attentionPoints）
+            const focusPointsList = document.getElementById('attentionFocusPoints');
+            if (focusPointsList) {
+                focusPointsList.innerHTML = '';
+                (analysis.attention_points || []).forEach(point => {
+                    const li = document.createElement('li');
+                    li.textContent = point;
+                    focusPointsList.appendChild(li);
+                });
+            }
+
+            // 更新生成练习题
+            const questionsContainer = document.getElementById('practiceQuestions');
+            if (questionsContainer && analysis.exercises) {
+                questionsContainer.innerHTML = analysis.exercises.map((exercise, index) => 
+                    `<div class="question-item">
+                        <div class="question-text">
+                            <strong>题目${index + 1}:</strong> ${exercise.question}
+                        </div>
+                        <div class="question-answer">
+                            <strong>答案:</strong> ${exercise.answer}
+                        </div>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        // 显示课后分析结果（困惑图谱和词云）
+        function displayPostClassAnalysis(postAnalysis) {
+            console.log('显示课后分析结果:', postAnalysis);
+            
+            if (postAnalysis.confusion_map && postAnalysis.confusion_map.knowledge_points) {
+                generateConfusionChart(postAnalysis.confusion_map.knowledge_points);
+            }
+            
+            if (postAnalysis.word_cloud && postAnalysis.word_cloud.high_frequency_terms) {
+                generateWordCloudFromData(postAnalysis.word_cloud.high_frequency_terms);
+            }
+            
+            // 切换到课后分析标签页
+            const postClassTab = document.getElementById('postClassTab');
+            if (postClassTab) {
+                postClassTab.disabled = false;
+                postClassTab.click();
+            }
+            
+            showToast('困惑图谱和词云分析已生成', 'success');
+        }
+        
+        // 更新分析模式区域的内容
+        function updateAnalysisModeContent(analysis) {
+            // 启用课前分析标签页
+            const preClassTab = document.getElementById('preClassTab');
+            if (preClassTab) {
+                preClassTab.disabled = false;
+                preClassTab.click(); // 自动切换到课前分析
+            }
+            
+            // 更新认知负荷分析
+            const cognitiveLoadDiv = document.getElementById('cognitiveLoadAnalysis');
+            if (cognitiveLoadDiv && analysis.cognitive_load) {
+                cognitiveLoadDiv.innerHTML = `
+                    <h4>📊 认知负荷评估</h4>
+                    <div class="load-metric">
+                        <span class="metric-label">内在负荷:</span>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: ${analysis.cognitive_load.intrinsic || 60}%; background: #4299e1;"></div>
+                        </div>
+                        <span class="metric-value">${analysis.cognitive_load.intrinsic || 60}%</span>
+                    </div>
+                    <div class="load-metric">
+                        <span class="metric-label">外在负荷:</span>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: ${analysis.cognitive_load.extraneous || 40}%; background: #ed8936;"></div>
+                        </div>
+                        <span class="metric-value">${analysis.cognitive_load.extraneous || 40}%</span>
+                    </div>
+                    <div class="load-metric">
+                        <span class="metric-label">相关负荷:</span>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: ${analysis.cognitive_load.germane || 70}%; background: #48bb78;"></div>
+                        </div>
+                        <span class="metric-value">${analysis.cognitive_load.germane || 70}%</span>
+                    </div>
+                `;
+            }
+            
+            // 更新学习路径规划
+            const learningPathDiv = document.getElementById('learningPathPlanning');
+            if (learningPathDiv && analysis.learning_path) {
+                learningPathDiv.innerHTML = `
+                    <h4>🛤️ 学习路径规划</h4>
+                    <div class="path-steps">
+                        ${(analysis.learning_path || []).map((step, index) => `
+                            <div class="path-step">
+                                <div class="step-number">${index + 1}</div>
+                                <div class="step-content">
+                                    <h5>${step.title || `步骤 ${index + 1}`}</h5>
+                                    <p>${step.description || step}</p>
+                                    <span class="step-time">${step.duration || '15'}分钟</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            // 更新教学策略建议
+            const strategyDiv = document.getElementById('teachingStrategyAdvice');
+            if (strategyDiv && analysis.teaching_strategies) {
+                strategyDiv.innerHTML = `
+                    <h4>💡 教学策略建议</h4>
+                    <div class="strategy-list">
+                        ${(analysis.teaching_strategies || []).map(strategy => `
+                            <div class="strategy-item">
+                                <div class="strategy-icon">💡</div>
+                                <div class="strategy-text">${strategy}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        // 生成困惑图谱
+        function generateConfusionChart(chartData) {
+            const container = document.getElementById('confusionChartContainer');
+            container.innerHTML = '';
+
+            const chartDiv = document.createElement('div');
+            chartDiv.style.cssText = `
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px;
+                height: 100%;
+            `;
+
+            chartData.forEach(item => {
+                const itemDiv = document.createElement('div');
+                const difficultyColor = item.difficulty_level === 'high' ? '#ff6b6b' : 
+                                       item.difficulty_level === 'medium' ? '#ffa726' : '#66bb6a';
+                
+                itemDiv.style.cssText = `
+                    padding: 10px;
+                    border-left: 4px solid ${difficultyColor};
+                    background-color: ${difficultyColor}15;
+                    border-radius: 4px;
+                `;
+                
+                itemDiv.innerHTML = `
+                    <strong>${item.concept}</strong> 
+                    <span style="color: ${difficultyColor}; font-size: 0.9em;">
+                        (${item.difficulty_level === 'high' ? '高困惑' : 
+                           item.difficulty_level === 'medium' ? '中等困惑' : '低困惑'})
+                    </span>
+                    <div style="margin-top: 5px; font-size: 0.9em; color: #666;">
+                        ${item.description}
+                    </div>
+                `;
+                
+                chartDiv.appendChild(itemDiv);
+            });
+
+            container.appendChild(chartDiv);
+        }
+
+        // 生成词云
+        function generateWordCloudFromData(wordData) {
+            const container = document.getElementById('wordcloudContainer');
+            container.innerHTML = '';
+
+            const wordCloudDiv = document.createElement('div');
+            wordCloudDiv.style.cssText = `
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 20px;
+                justify-content: center;
+                align-items: center;
+                height: 100%;
+            `;
+
+            wordData.forEach(item => {
+                const wordSpan = document.createElement('span');
+                const size = Math.max(12, Math.min(32, item.frequency * 1.2));
+                const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                wordSpan.style.cssText = `
+                    font-size: ${size}px;
+                    color: ${color};
+                    font-weight: bold;
+                    cursor: pointer;
+                    transition: transform 0.2s;
+                    user-select: none;
+                `;
+                
+                wordSpan.textContent = item.word;
+                wordSpan.title = `频率: ${item.frequency}`;
+                
+                wordSpan.addEventListener('mouseenter', () => {
+                    wordSpan.style.transform = 'scale(1.1)';
+                });
+                
+                wordSpan.addEventListener('mouseleave', () => {
+                    wordSpan.style.transform = 'scale(1)';
+                });
+                
+                wordCloudDiv.appendChild(wordSpan);
+            });
+
+            container.appendChild(wordCloudDiv);
+        }
+
+        // 更新课堂状态
+        function updateClassStatus() {
+            const statusElement = document.getElementById('statusIndicator');
+            const classInfoElement = document.getElementById('classInfo');
+            const startBtn = document.getElementById('startClassBtn');
+            const endBtn = document.getElementById('endClassBtn');
+
+            if (!statusElement || !classInfoElement || !startBtn || !endBtn) {
+                console.error('未找到状态显示元素');
+                return;
+            }
+
+            if (classStatus === 'waiting') {
+                statusElement.textContent = '⏳ 等待开始课堂';
+                statusElement.className = 'status-indicator status-waiting';
+                classInfoElement.textContent = '点击"开始课堂"开始新的教学会话';
+                
+                startBtn.disabled = false;
+                startBtn.className = 'control-btn btn-start';
+                endBtn.disabled = true;
+                endBtn.className = 'control-btn btn-end btn-disabled';
+                
+            } else if (classStatus === 'in-progress') {
+                statusElement.textContent = '📚 课堂进行中';
+                statusElement.className = 'status-indicator status-in-progress';
+                classInfoElement.textContent = `当前课堂会话: ${currentSessionId}`;
+                
+                startBtn.disabled = true;
+                startBtn.className = 'control-btn btn-start btn-disabled';
+                endBtn.disabled = false;
+                endBtn.className = 'control-btn btn-end'; // 移除btn-disabled类
+                
+            } else if (classStatus === 'completed') {
+                statusElement.textContent = '✅ 课堂已结束';
+                statusElement.className = 'status-indicator status-completed';
+                classInfoElement.textContent = '课堂已结束，可查看分析结果';
+                
+                startBtn.disabled = false;
+                startBtn.className = 'control-btn btn-start';
+                endBtn.disabled = true;
+                endBtn.className = 'control-btn btn-end btn-disabled';
+            }
+            
+            // 更新分析按钮状态
+            updateAnalysisButtons();
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            const uploadedCount = uploadedFileId ? 1 : 0;
+            const analyzedCount = currentAnalysis ? 1 : 0;
+            const suggestionsCount = currentAnalysis ? (currentAnalysis.teaching_suggestions ? currentAnalysis.teaching_suggestions.length : 0) : 0;
+            const currentSession = currentSessionId || '无';
+
+            // 修复DOM元素ID，确保与HTML中的ID一致
+            const totalDocsElement = document.getElementById('totalDocs');
+            if (totalDocsElement) totalDocsElement.textContent = uploadedCount;
+            
+            const analyzedDocsElement = document.getElementById('analyzedDocs');
+            if (analyzedDocsElement) analyzedDocsElement.textContent = analyzedCount;
+            
+            const totalSuggestionsElement = document.getElementById('totalSuggestions');
+            if (totalSuggestionsElement) totalSuggestionsElement.textContent = suggestionsCount;
+            
+            const currentSessionElement = document.getElementById('currentSession');
+            if (currentSessionElement) currentSessionElement.textContent = currentSession;
+        }
+
+        // 显示提示消息
+        function showToast(message, type = 'info') {
+            // 创建toast元素
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            
+            // 样式
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 4px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                opacity: 0;
+                transform: translateX(100%);
+                transition: all 0.3s ease;
+            `;
+            
+            // 根据类型设置颜色
+            switch (type) {
+                case 'success':
+                    toast.style.backgroundColor = '#4CAF50';
+                    break;
+                case 'error':
+                    toast.style.backgroundColor = '#F44336';
+                    break;
+                case 'warning':
+                    toast.style.backgroundColor = '#FF9800';
+                    break;
+                default:
+                    toast.style.backgroundColor = '#2196F3';
+            }
+            
+            document.body.appendChild(toast);
+            
+            // 显示动画
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // 自动消失
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // 标签页切换功能
+        function switchTab(tabName) {
+            // 移除所有活跃状态
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // 激活选中的标签页
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            document.getElementById(tabName + 'Content').classList.add('active');
+        }
+
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                sessionStorage.removeItem('sessionId');
+                sessionStorage.removeItem('userInfo');
+                window.location.href = '/login.html';
+            }
+        }
+
+        // 添加词云库的备用加载方案
+        function loadWordCloudLibrary() {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/wordcloud@1.1.0/src/wordcloud2.js';
+                script.onload = () => resolve(true);
+                script.onerror = () => resolve(false);
+                document.head.appendChild(script);
+            });
+        }
+        
+        // 页面加载时初始化词云库
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await loadWordCloudLibrary();
+                console.log('📊 词云库加载成功');
+                
+                // 初始化页面状态
+                await loadCurrentSession();
+                updateStatistics();
+                
+                // 定期同步课堂状态（每30秒）
+                setInterval(async function() {
+                    await loadCurrentSession();
+                    updateStatistics();
+                }, 30000);
+                
+                console.log('✅ 页面状态同步机制已启动');
+            } catch (error) {
+                console.warn('⚠️ 词云库加载失败，将使用备用方案:', error);
+            }
+        });
+
+        // 加载当前课堂会话状态
+        async function loadCurrentSession() {
+            try {
+                const response = await fetch('/api/class/current');
+                const result = await response.json();
+                
+                if (result.success && result.session) {
+                    currentSessionId = result.session.session_id;
+                    classStatus = 'in-progress';
+                    
+                    // 更新课堂状态显示
+                    updateClassStatus();
+                    
+                    console.log(`📚 检测到进行中的课堂: ${currentSessionId}`);
+                } else {
+                    classStatus = 'waiting';
+                    currentSessionId = null;
+                    updateClassStatus();
+                }
+            } catch (error) {
+                console.error('获取课堂状态失败:', error);
+                classStatus = 'waiting';
+                updateClassStatus();
+            }
+        }
+
+        // 创建困惑图谱
+        function createConfusionChart(data) {
+            try {
+                if (!data || data.length === 0) {
+                    console.error('困惑图谱数据为空');
+                    return;
+                }
+
+                const canvas = document.getElementById('confusionChart');
+                if (!canvas) {
+                    console.error('找不到困惑图谱画布');
+                    return;
+                }
+
+                const ctx = canvas.getContext('2d');
+                
+                // 销毁现有图表
+                if (confusionChart) {
+                    confusionChart.destroy();
+                }
+
+                const colors = data.map(point => {
+                    if (point.confusion >= 70) return '#e53e3e'; // 红色：高困惑度
+                    if (point.confusion >= 40) return '#ed8936'; // 橙色：中等困惑度
+                    return '#38a169'; // 绿色：低困惑度
+                });
+
+                confusionChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(point => point.name),
+                        datasets: [{
+                            label: '知识困惑度 (%)',
+                            data: data.map(point => point.confusion),
+                            backgroundColor: colors,
+                            borderColor: colors,
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '知识点困惑度分析',
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                color: '#2d3748'
+                            },
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                titleColor: 'white',
+                                bodyColor: 'white',
+                                callbacks: {
+                                    title: function(context) {
+                                        const index = context[0].dataIndex;
+                                        return data[index].fullName;
+                                    },
+                                    label: function(context) {
+                                        const index = context.dataIndex;
+                                        const point = data[index];
+                                        return [
+                                            `困惑度: ${point.confusion.toFixed(1)}%`,
+                                            `认知类型: ${point.cognitiveType}`,
+                                            `预计时长: ${point.estimatedTime}分钟`
+                                        ];
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    },
+                                    color: '#718096'
+                                },
+                                title: {
+                                    display: true,
+                                    text: '困惑度',
+                                    color: '#4a5568',
+                                    font: {
+                                        size: 12,
+                                        weight: 'bold'
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(113, 128, 150, 0.1)'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: '知识点',
+                                    color: '#4a5568',
+                                    font: {
+                                        size: 12,
+                                        weight: 'bold'
+                                    }
+                                },
+                                ticks: {
+                                    color: '#718096',
+                                    maxRotation: 45
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        onHover: (event, activeElements) => {
+                            event.native.target.style.cursor = activeElements.length > 0 ? 'pointer' : 'default';
+                        }
+                    }
+                });
+                
+                console.log(`✅ 困惑图谱创建成功，包含${data.length}个知识点`);
+                
+            } catch (error) {
+                console.error('创建困惑图谱失败:', error);
+                showAlert('error', '困惑图谱生成失败，请稍后重试');
+            }
+        }
+
+        // 生成困惑图谱（作为课后分析的一部分）
+        async function generateConfusionChart() {
+            if (!currentAnalysis) {
+                showAlert('error', '请先进行AI分析');
+                return;
+            }
+
+            if (classStatus !== 'in-progress') {
+                showAlert('error', '请在课堂进行中生成困惑图谱');
+                return;
+            }
+
+            showAlert('success', '🎯 正在生成知识困惑图谱...');
+            
+            // 显示困惑图谱区域
+            const confusionSection = document.getElementById('confusionSection');
+            if (confusionSection) {
+                confusionSection.style.display = 'block';
+            }
+
+            // 模拟困惑图谱数据
+            const confusionData = [
+                {name: '基础概念理解', confusion_level: 0.3, student_count: 8},
+                {name: '核心原理掌握', confusion_level: 0.6, student_count: 15},
+                {name: '实际应用场景', confusion_level: 0.8, student_count: 22},
+                {name: '复杂问题求解', confusion_level: 0.9, student_count: 28},
+                {name: '知识综合运用', confusion_level: 0.7, student_count: 18}
+            ];
+
+            generateConfusionChartFromData(confusionData);
+            showAlert('success', '✅ 知识困惑图谱生成完成！');
+        }
+
+        // 清理AI分析结果
+        function clearAnalysisResults() {
+            const resultsDiv = document.getElementById('analysisResults');
+            if (resultsDiv) resultsDiv.style.display = 'none';
+            
+            // 清空各个显示区域
+            const topicElement = document.getElementById('courseTopic');
+            if (topicElement) topicElement.textContent = '暂无分析结果';
+            
+            const objectivesList = document.getElementById('learningObjectives');
+            if (objectivesList) objectivesList.innerHTML = '<li>暂无分析结果</li>';
+            
+            const keyPointsList = document.getElementById('keyPoints');
+            if (keyPointsList) keyPointsList.innerHTML = '<li>暂无分析结果</li>';
+            
+            const suggestionsList = document.getElementById('teachingSuggestions');
+            if (suggestionsList) suggestionsList.innerHTML = '<li>暂无分析结果</li>';
+            
+            const focusPointsList = document.getElementById('attentionFocusPoints');
+            if (focusPointsList) focusPointsList.innerHTML = '<li>暂无分析结果</li>';
+            
+            const questionsContainer = document.getElementById('practiceQuestions');
+            if (questionsContainer) questionsContainer.textContent = '暂无练习题';
+            
+            // 清空文件输入
+            const fileInput = document.getElementById('materialFile');
+            if (fileInput) fileInput.value = '';
+        }
+
+        // 清理课后分析结果
+        function clearPostClassAnalysis() {
+            // 清空困惑图谱
+            if (window.confusionChart) {
+                window.confusionChart.destroy();
+                window.confusionChart = null;
+            }
+            
+            const canvas = document.getElementById('confusionChart');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            // 清空词云
+            const wordcloudContainer = document.getElementById('wordcloudContainer');
+            if (wordcloudContainer) wordcloudContainer.innerHTML = '';
+        }
+
+        // 显示提示信息
+        function showAlert(type, message) {
+            // 创建提示框
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                z-index: 1000;
+                max-width: 400px;
+                word-wrap: break-word;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                transition: all 0.3s ease;
+            `;
+            
+            if (type === 'success') {
+                alertDiv.style.backgroundColor = '#38a169';
+            } else if (type === 'error') {
+                alertDiv.style.backgroundColor = '#e53e3e';
+            } else {
+                alertDiv.style.backgroundColor = '#4299e1';
+            }
+            
+            alertDiv.textContent = message;
+            document.body.appendChild(alertDiv);
+            
+            // 3秒后自动消失
+            setTimeout(() => {
+                alertDiv.style.opacity = '0';
+                alertDiv.style.transform = 'translateY(-20px)';
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.parentNode.removeChild(alertDiv);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // 触发课前分析
+        async function triggerPreClassAnalysis() {
+            if (!currentAnalysis) {
+                showToast('请先上传并分析教学资料', 'warning');
+                return;
+            }
+            
+            const btn = document.getElementById('triggerPreAnalysisBtn');
+            const originalText = btn.textContent;
+            btn.textContent = '正在生成课前分析...';
+            btn.disabled = true;
+            
+            try {
+                // 显示课前分析内容区域
+                showAnalysisContent('preClass');
+                
+                // 更新课前分析内容
+                updatePreClassAnalysisContent(currentAnalysis);
+                
+                showToast('✅ 课前分析生成完成！', 'success');
+                
+            } catch (error) {
+                console.error('生成课前分析失败:', error);
+                showToast('生成课前分析失败: ' + error.message, 'error');
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        // 触发课后分析
+        async function triggerPostClassAnalysis() {
+            if (classStatus !== 'completed' && classStatus !== 'in-progress') {
+                showToast('请在课堂进行中或结束后生成课后分析', 'warning');
+                return;
+            }
+            
+            const btn = document.getElementById('triggerPostAnalysisBtn');
+            const originalText = btn.textContent;
+            btn.textContent = '正在生成课后分析...';
+            btn.disabled = true;
+            
+            try {
+                // 显示课后分析内容区域
+                showAnalysisContent('postClass');
+                
+                // 生成模拟的课后分析数据
+                const postAnalysisData = await generateMockPostAnalysis();
+                
+                // 更新课后分析内容
+                updatePostClassAnalysisContent(postAnalysisData);
+                
+                showToast('✅ 课后分析生成完成！', 'success');
+                
+            } catch (error) {
+                console.error('生成课后分析失败:', error);
+                showToast('生成课后分析失败: ' + error.message, 'error');
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        // 显示指定的分析内容
+        function showAnalysisContent(type) {
+            // 隐藏所有分析内容
+            const allContents = document.querySelectorAll('.analysis-content');
+            allContents.forEach(content => content.style.display = 'none');
+            
+            // 显示指定的分析内容
+            const targetContent = document.getElementById(type + 'AnalysisContent');
+            if (targetContent) {
+                targetContent.style.display = 'block';
+            }
+            
+            // 更新标签页状态
+            const preTab = document.getElementById('preClassTab');
+            const postTab = document.getElementById('postClassTab');
+            
+            if (type === 'preClass') {
+                preTab.classList.add('active');
+                postTab.classList.remove('active');
+            } else {
+                preTab.classList.remove('active');
+                postTab.classList.add('active');
+            }
+        }
+        
+        // 更新课前分析内容
+        function updatePreClassAnalysisContent(analysis) {
+            // 更新认知负荷分析
+            const cognitiveDiv = document.getElementById('cognitiveLoadAnalysis');
+            if (cognitiveDiv) {
+                cognitiveDiv.innerHTML = `
+                    <h5 style="color: #2d3748; margin-bottom: 1rem;">🧠 认知负荷评估</h5>
+                    <div style="display: grid; gap: 1rem;">
+                        <div class="load-metric">
+                            <label>内在负荷 (固有复杂度):</label>
+                            <div class="metric-bar" style="background: #e2e8f0; border-radius: 10px; height: 20px; position: relative;">
+                                <div style="background: #4299e1; height: 100%; width: 65%; border-radius: 10px;"></div>
+                                <span style="position: absolute; right: 10px; top: 0; line-height: 20px; font-size: 0.8rem;">65%</span>
+                            </div>
+                        </div>
+                        <div class="load-metric">
+                            <label>外在负荷 (教学设计):</label>
+                            <div class="metric-bar" style="background: #e2e8f0; border-radius: 10px; height: 20px; position: relative;">
+                                <div style="background: #ed8936; height: 100%; width: 40%; border-radius: 10px;"></div>
+                                <span style="position: absolute; right: 10px; top: 0; line-height: 20px; font-size: 0.8rem;">40%</span>
+                            </div>
+                        </div>
+                        <div class="load-metric">
+                            <label>相关负荷 (学习建构):</label>
+                            <div class="metric-bar" style="background: #e2e8f0; border-radius: 10px; height: 20px; position: relative;">
+                                <div style="background: #48bb78; height: 100%; width: 75%; border-radius: 10px;"></div>
+                                <span style="position: absolute; right: 10px; top: 0; line-height: 20px; font-size: 0.8rem;">75%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: #f0f8ff; border-radius: 8px; border-left: 4px solid #4299e1;">
+                        <strong>建议:</strong> 当前认知负荷适中，建议采用分步讲解和实例演示的教学策略
+                    </div>
+                `;
+            }
+            
+            // 更新学习路径规划
+            const pathDiv = document.getElementById('learningPathPlanning');
+            if (pathDiv) {
+                const learningSteps = [
+                    { title: '概念导入', description: '介绍基础概念和背景知识', duration: '10分钟' },
+                    { title: '原理讲解', description: '深入解释核心原理和机制', duration: '15分钟' },
+                    { title: '实例演示', description: '通过具体例子加深理解', duration: '15分钟' },
+                    { title: '互动练习', description: '学生动手实践和讨论', duration: '10分钟' },
+                    { title: '总结回顾', description: '梳理知识点和重点强调', duration: '5分钟' }
+                ];
+                
+                pathDiv.innerHTML = `
+                    <h5 style="color: #2d3748; margin-bottom: 1rem;">🛤️ 学习路径规划</h5>
+                    <div class="learning-steps">
+                        ${learningSteps.map((step, index) => `
+                            <div class="step-item" style="display: flex; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                                <div class="step-number" style="width: 30px; height: 30px; background: #4299e1; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1rem;">
+                                    ${index + 1}
+                                </div>
+                                <div class="step-content" style="flex: 1;">
+                                    <div style="font-weight: 600; color: #2d3748;">${step.title}</div>
+                                    <div style="color: #718096; font-size: 0.9rem; margin: 0.25rem 0;">${step.description}</div>
+                                    <div style="color: #4299e1; font-size: 0.8rem;">预计时长: ${step.duration}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            // 更新教学策略建议
+            const strategyDiv = document.getElementById('teachingStrategyAdvice');
+            if (strategyDiv) {
+                const strategies = [
+                    '采用递进式教学，从简单概念逐步深入到复杂应用',
+                    '结合多媒体演示和实际案例，增强学生理解',
+                    '设置互动环节，鼓励学生提问和讨论',
+                    '提供练习机会，让学生动手实践验证理论',
+                    '及时反馈和答疑，确保学生跟上教学进度'
+                ];
+                
+                strategyDiv.innerHTML = `
+                    <h5 style="color: #2d3748; margin-bottom: 1rem;">💡 教学策略建议</h5>
+                    <div class="strategy-list">
+                        ${strategies.map(strategy => `
+                            <div class="strategy-item" style="display: flex; align-items: flex-start; margin-bottom: 0.75rem; padding: 0.75rem; background: #f0f8ff; border-radius: 6px;">
+                                <div style="color: #4299e1; margin-right: 0.75rem; font-size: 1.2rem;">💡</div>
+                                <div style="color: #2d3748; line-height: 1.5;">${strategy}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+        
+        // 更新课后分析内容
+        function updatePostClassAnalysisContent(postAnalysis) {
+            // 更新困惑图谱分析
+            const confusionDiv = document.getElementById('confusionMapAnalysis');
+            if (confusionDiv) {
+                confusionDiv.innerHTML = `
+                    <h5 style="color: #2d3748; margin-bottom: 1rem;">🎯 知识困惑图谱</h5>
+                    <div class="confusion-points">
+                        ${postAnalysis.confusionPoints.map(point => `
+                            <div class="confusion-item" style="padding: 1rem; margin-bottom: 0.75rem; border-radius: 8px; border-left: 4px solid ${point.level === 'high' ? '#e53e3e' : point.level === 'medium' ? '#ed8936' : '#48bb78'}; background: ${point.level === 'high' ? '#fef5f5' : point.level === 'medium' ? '#fef5e7' : '#f0fff4'};">
+                                <div style="font-weight: 600; color: #2d3748; margin-bottom: 0.5rem;">${point.concept}</div>
+                                <div style="color: #718096; font-size: 0.9rem; margin-bottom: 0.5rem;">${point.description}</div>
+                                <div style="font-size: 0.8rem; color: ${point.level === 'high' ? '#e53e3e' : point.level === 'medium' ? '#ed8936' : '#48bb78'};">
+                                    困惑度: ${point.level === 'high' ? '高' : point.level === 'medium' ? '中' : '低'} | 
+                                    涉及学生: ${point.students}人
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            // 更新词云分析
+            const wordCloudDiv = document.getElementById('wordCloudAnalysis');
+            if (wordCloudDiv) {
+                wordCloudDiv.innerHTML = `
+                    <h5 style="color: #2d3748; margin-bottom: 1rem;">☁️ 重难点词云分析</h5>
+                    <div class="word-cloud-container" style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 8px;">
+                        <div class="word-cloud" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                            ${postAnalysis.keyWords.map(word => `
+                                <span style="
+                                    font-size: ${12 + word.frequency * 0.5}px; 
+                                    color: ${word.sentiment === 'negative' ? '#e53e3e' : word.sentiment === 'positive' ? '#48bb78' : '#4299e1'};
+                                    font-weight: bold;
+                                    padding: 0.25rem 0.5rem;
+                                    border-radius: 4px;
+                                    background: rgba(255,255,255,0.7);
+                                ">${word.word}</span>
+                            `).join('')}
+                        </div>
+                        <p style="margin-top: 1rem; color: #718096; font-size: 0.9rem;">
+                            字体大小反映频次，颜色表示情感倾向（红色=困惑，蓝色=中性，绿色=积极）
+                        </p>
+                    </div>
+                `;
+            }
+            
+            // 更新教学效果评估
+            const effectDiv = document.getElementById('effectivenessAnalysis');
+            if (effectDiv) {
+                effectDiv.innerHTML = `
+                    <h5 style="color: #2d3748; margin-bottom: 1rem;">📊 教学效果评估</h5>
+                    <div class="effectiveness-metrics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="metric-card" style="padding: 1rem; background: #f0f8ff; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #4299e1;">${postAnalysis.metrics.comprehension}%</div>
+                            <div style="color: #718096; font-size: 0.9rem;">平均理解度</div>
+                        </div>
+                        <div class="metric-card" style="padding: 1rem; background: #f0fff4; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #48bb78;">${postAnalysis.metrics.attention}%</div>
+                            <div style="color: #718096; font-size: 0.9rem;">平均注意力</div>
+                        </div>
+                        <div class="metric-card" style="padding: 1rem; background: #fef5e7; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #ed8936;">${postAnalysis.metrics.participation}%</div>
+                            <div style="color: #718096; font-size: 0.9rem;">参与度</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: #f0f8ff; border-radius: 8px;">
+                        <strong>整体评价:</strong> ${postAnalysis.overallAssessment}
+                    </div>
+                `;
+            }
+        }
+        
+        // 生成模拟的课后分析数据
+        async function generateMockPostAnalysis() {
+            return {
+                confusionPoints: [
+                    {
+                        concept: '复杂算法原理',
+                        description: '学生对算法的时间复杂度分析存在理解困难',
+                        level: 'high',
+                        students: 18
+                    },
+                    {
+                        concept: '实际应用场景',
+                        description: '理论知识与实际应用的连接不够清晰',
+                        level: 'medium',
+                        students: 12
+                    },
+                    {
+                        concept: '基础概念理解',
+                        description: '大部分学生能够掌握基础概念',
+                        level: 'low',
+                        students: 5
+                    }
+                ],
+                keyWords: [
+                    { word: '算法', frequency: 28, sentiment: 'neutral' },
+                    { word: '复杂度', frequency: 22, sentiment: 'negative' },
+                    { word: '理解困难', frequency: 18, sentiment: 'negative' },
+                    { word: '有趣', frequency: 8, sentiment: 'positive' },
+                    { word: '实用', frequency: 6, sentiment: 'positive' },
+                    { word: '需要练习', frequency: 15, sentiment: 'neutral' },
+                    { word: '概念模糊', frequency: 12, sentiment: 'negative' }
+                ],
+                metrics: {
+                    comprehension: 72,
+                    attention: 78,
+                    participation: 65
+                },
+                overallAssessment: '本次课堂整体效果良好，学生对基础概念掌握较好，但在复杂算法原理方面需要加强练习和辅导。建议下次课增加更多实例演示和互动环节。'
+            };
+        }
+        
+        // 更新按钮状态
+        function updateAnalysisButtons() {
+            const preBtn = document.getElementById('triggerPreAnalysisBtn');
+            const postBtn = document.getElementById('triggerPostAnalysisBtn');
+            
+            // 课前分析按钮：有AI分析结果时启用
+            if (preBtn) {
+                preBtn.disabled = !currentAnalysis;
+            }
+            
+            // 课后分析按钮：课堂进行中或结束后启用
+            if (postBtn) {
+                postBtn.disabled = !(classStatus === 'in-progress' || classStatus === 'completed');
+            }
+        }
+    </script>
+</body>
+</html> 

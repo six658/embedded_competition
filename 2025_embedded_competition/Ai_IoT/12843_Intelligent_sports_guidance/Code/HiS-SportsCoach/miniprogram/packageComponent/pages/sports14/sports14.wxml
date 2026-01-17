@@ -1,0 +1,37 @@
+<!--packageComponent/pages/sports14/sports14.wxml-->
+<import src="../../../common/head.wxml" />
+<import src="../../../common/foot.wxml" />
+
+<view class="container page" data-weui-theme="{{theme}}">
+  <template is="head" data="{{title: '侧平板支撑'}}"/>
+  <view class="page-body">
+    <view class="page-section tc">
+      <video 
+        id="myVideo" 
+        src="https://1008-8-1.vod.tv.itc.cn/sohu/v2/P1Cg2A404qSPSmbzbN13hoThnXWhvgVorjWDcwPsBsLDObIHE4TObZjesHIwdOZzcaoOId.mp4?k=yCHqzY&p=jWlvzSs3oLkG0p1ioAO349xIWhy4Whe4fGbsWFysWhAOfJvOWJNS0MocRYo70ScAZMx4gGo70O2CfMXS0pbcWhoGgY2Uuho7oB2OwmN7ZDvsvmxAymfcWYoV0F22NVp&r=TUldziJCtpCmhWlvsmCGopr7&q=OpCmhW7IWJodRDbXvmfCyY2sWhvHZYvHfh6s5GesvmbcWJAsRhA4fhdSqD2OfhS&nid=1008" 
+        show-screen-lock-button
+        muted="{{true}}" show-mute-btn="{{true}}"
+        controls="{{false}}"
+        autoplay
+        loop
+        object-fit="cover"
+      ></video>
+    </view>
+    <view class="btn-area" id="buttonContainer">
+      <button type="primary" bindtap='SendMsg'>开始 Start</button>
+    </view>
+    <view class="progress-box">
+      <progress percent="{{percentage * 100}}" stroke-width="10"/>
+    </view>
+    <view class="page-section page-section-spacing">
+      <view class="number-box" scroll-y="true" scroll-top="{{scrollTop}}">
+        <text>时间： {{count}}秒</text>
+      </view>
+    </view>
+    <view class="page-section page-section-spacing">
+      <view class="text-box" scroll-y="true" scroll-top="{{scrollTop}}">
+        <text>{{message}}</text>
+      </view>
+    </view>
+  </view>
+</view>

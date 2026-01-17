@@ -1,0 +1,8 @@
+[
+  {
+    "buildTarget": "ws63-liteos-app",
+    "relativePath": "max30102",
+    "chip": "ws63",
+    "buildDef": "CONFIG_MAX30102_DEMO=y"
+  }
+] 

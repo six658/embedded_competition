@@ -1,0 +1,19 @@
+{
+  "files.associations": {
+    "*.cjson": "jsonc",
+    "*.wxss": "css",
+    "*.wxs": "javascript",
+    "system_cfg.h": "c",
+    "fs_fifo.h": "c",
+    "hal_bsp_ina219.h": "c",
+    "i2c.h": "c",
+    "mypid.h": "c",
+    "time.h": "c",
+    "tim.h": "c",
+    "main.h": "c",
+    "type_traits": "c",
+    "app_motor.h": "c",
+    "fs_crc.h": "c",
+    "usart.h": "c"
+  }
+}

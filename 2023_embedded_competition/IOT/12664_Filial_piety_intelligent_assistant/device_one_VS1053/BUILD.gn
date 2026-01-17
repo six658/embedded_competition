@@ -1,0 +1,28 @@
+static_library("gyro_control") {
+  sources = [
+    "hal_iot_gpio_ex.c",
+    "hi_spi.c",
+    "spi.c",
+
+    "VS_demo.c",
+    "./vs1053/vs10xx.c",
+    "./vs1053/recorder.c",
+    "wifi/wifi_connect.c",
+  ]
+
+  cflags = [ "-Wno-unused-variable" ]
+  include_dirs = [
+    "./",
+    "./vs1053",
+    "//utils/native/lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/include/base",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/include",
+    "//third_party/ssd1306",
+    #"//device/hisilicon/hispark_pegasus/sdk_liteos/platform/drivers/spi",
+
+    "//foundation/communication/wifi_lite/interfaces/wifiservice",
+    "./wifi",
+    ]
+}

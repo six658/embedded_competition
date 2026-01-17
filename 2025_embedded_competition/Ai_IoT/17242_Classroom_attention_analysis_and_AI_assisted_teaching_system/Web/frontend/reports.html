@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据报告 - 智能课堂教学系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fb;
+            color: #333;
+            padding-top: 80px; /* 为固定导航栏留出空间 */
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0; /* 统一上下padding */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed; /* 固定导航栏位置 */
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 64px; /* 固定高度 */
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem; /* 统一标题字体大小 */
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem; /* 统一间距 */
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem; /* 统一字体大小 */
+            font-weight: 500; /* 统一字体粗细 */
+            white-space: nowrap; /* 防止换行 */
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem; /* 统一用户信息字体大小 */
+        }
+
+        .user-info button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .user-info button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .report-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-select, .control-input {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-reports {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .sidebar-reports {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            background: #f7fafc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4299e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .trend-indicator {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .trend-up { color: #48bb78; }
+        .trend-down { color: #f56565; }
+        .trend-stable { color: #ed8936; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .summary-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #718096;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .alert-card {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: #c53030;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-text {
+            color: #742a2a;
+            font-size: 0.9rem;
+        }
+
+        .export-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .export-card {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .export-card:hover {
+            background: #e6f3ff;
+            border-color: #4299e1;
+        }
+
+        .export-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .export-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .export-desc {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 智能课堂教学系统</h1>
+            <nav class="nav-menu">
+                <a href="teacher_dashboard.html" class="nav-link">🏠 总览</a>
+                <a href="course_management.html" class="nav-link">📚 课程管理</a>
+                <a href="student_management.html" class="nav-link">👥 学生管理</a>
+                <a href="environment_monitor.html" class="nav-link">🌡️ 环境监控</a>
+                <a href="material_management.html" class="nav-link">📖 教学资料管理</a>
+                <a href="ai_assistant.html" class="nav-link">🤖 AI助手</a>
+                <a href="reports.html" class="nav-link active">📊 数据报告</a>
+            </nav>
+            <div class="user-info">
+                <span id="teacherName">王老师</span>
+                <button onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">📊 数据报告中心</h1>
+        </div>
+
+        <!-- 报告控制面板 -->
+        <div class="report-controls">
+            <div class="control-group">
+                <label>课程:</label>
+                <select class="control-select" id="courseSelect">
+                    <option value="all">全部课程</option>
+                    <option value="CS101" selected>计算机科学基础</option>
+                    <option value="CS201">数据结构与算法</option>
+                    <option value="CS301">软件工程</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>时间范围:</label>
+                <select class="control-select" id="timeRange">
+                    <option value="7">最近7天</option>
+                    <option value="30" selected>最近30天</option>
+                    <option value="90">最近3个月</option>
+                    <option value="180">最近6个月</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>报告类型:</label>
+                <select class="control-select" id="reportType">
+                    <option value="comprehensive" selected>综合报告</option>
+                    <option value="attention">注意力分析</option>
+                    <option value="environment">环境影响</option>
+                    <option value="student">学生表现</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="generateReport()">
+                📊 生成报告
+            </button>
+            <button class="btn-primary" onclick="scheduleReport()">
+                ⏰ 定期报告
+            </button>
+        </div>
+
+        <!-- 报告网格 -->
+        <div class="reports-grid">
+            <!-- 主要报告区域 -->
+            <div class="main-reports">
+                <!-- 注意力趋势分析 -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3 class="card-title">📈 注意力趋势分析</h3>
+                        <span style="font-size: 0.9rem; opacity: 0.9;">最近30天数据</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container" style="height: 300px; position: relative;">
+                            <canvas id="attentionTrendChart"></canvas>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">78.5</div>
+                                <div class="stat-label">平均注意力</div>
+                                <div class="trend-indicator trend-up">↗ +2.3%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">85.2</div>
+                                <div class="stat-label">最高注意力</div>
+                                <div class="trend-indicator trend-up">↗ +1.8%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">68.9</div>
+                                <div class="stat-label">最低注意力</div>
+                                <div class="trend-indicator trend-stable">→ -0.5%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">65%</div>
+                                <div class="stat-label">高注意力时段</div>
+                                <div class="trend-indicator trend-up">↗ +5.2%</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #718096; text-align: center;">
+                            数据显示整体注意力水平呈上升趋势，教学效果良好
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学生表现分析 -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3 class="card-title">👥 学生表现分析</h3>
+                        <button class="btn-primary" onclick="exportStudentData()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                            导出详情
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>学生姓名</th>
+                                    <th>平均注意力</th>
+                                    <th>出勤率</th>
+                                    <th>参与度</th>
+                                    <th>趋势</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>张三</td>
+                                    <td>85.2分</td>
+                                    <td>95%</td>
+                                    <td>92%</td>
+                                    <td><span class="trend-up">↗ 良好</span></td>
+                                </tr>
+                                <tr>
+                                    <td>李四</td>
+                                    <td>72.8分</td>
+                                    <td>88%</td>
+                                    <td>75%</td>
+                                    <td><span class="trend-down">↘ 需关注</span></td>
+                                </tr>
+                                <!-- <tr>
+                                    <td>王五</td>
+                                    <td>79.1分</td>
+                                    <td>92%</td>
+                                    <td>85%</td>
+                                    <td><span class="trend-up">↗ 进步</span></td>
+                                </tr>
+                                <tr>
+                                    <td>赵六</td>
+                                    <td>81.5分</td>
+                                    <td>96%</td>
+                                    <td>89%</td>
+                                    <td><span class="trend-stable">→ 稳定</span></td>
+                                </tr> -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 环境影响分析 -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3 class="card-title">🌡️ 环境影响分析</h3>
+                        <span style="font-size: 0.9rem; opacity: 0.9;">环境-注意力关联度: 72%</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container" style="height: 300px; position: relative;">
+                            <canvas id="environmentChart"></canvas>
+                        </div>
+                        <div style="background: #f0fff4; border-left: 4px solid #48bb78; padding: 1rem; border-radius: 8px;">
+                            <h4 style="margin: 0 0 0.5rem 0; color: #22543d;">📊 关键发现</h4>
+                            <div style="font-size: 0.9rem; color: #2f855a; line-height: 1.6;">
+                                <div>• <strong>最佳温度范围:</strong> 21-23°C，注意力提升15%</div>
+                                <div>• <strong>最佳湿度范围:</strong> 45-60%，舒适度最高</div>
+                                <div>• <strong>时间影响:</strong> 上午10-11点注意力最佳</div>
+                                <div>• <strong>改善建议:</strong> 控制湿度可提升整体效果8%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 侧边栏报告 -->
+            <div class="sidebar-reports">
+                <!-- 实时概览 -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3 class="card-title">⚡ 实时概览</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="summary-list">
+                            <li class="summary-item">
+                                <span class="summary-label">当前在线学生</span>
+                                <span class="summary-value">8人</span>
+                            </li>
+                            <li class="summary-item">
+                                <span class="summary-label">平均注意力</span>
+                                <span class="summary-value">78分</span>
+                            </li>
+                            <li class="summary-item">
+                                <span class="summary-label">环境评分</span>
+                                <span class="summary-value">85分</span>
+                            </li>
+                            <li class="summary-item">
+                                <span class="summary-label">活跃度</span>
+                                <span class="summary-value">92%</span>
+                            </li>
+                            <li class="summary-item">
+                                <span class="summary-label">今日课时</span>
+                                <span class="summary-value">3节</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 预警信息 -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3 class="card-title">⚠️ 预警信息</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="alert-card">
+                            <div class="alert-title">注意力下降警告</div>
+                            <div class="alert-text">李四的注意力连续3天下降，建议关注</div>
+                        </div>
+                        <div class="alert-card" style="background: #fffbf0; border-left-color: #ed8936;">
+                            <div class="alert-title" style="color: #c05621;">环境提醒</div>
+                            <div class="alert-text" style="color: #7b341e;">湿度偏高，建议开启除湿设备</div>
+                        </div>
+                        <div style="text-align: center; color: #718096; font-size: 0.9rem; margin-top: 1rem;">
+                            共2条预警信息
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI洞察 -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3 class="card-title">🤖 AI洞察</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="background: #e6f3ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <div style="font-weight: 600; color: #2c5282; margin-bottom: 0.5rem;">💡 关键建议</div>
+                            <div style="font-size: 0.9rem; color: #2c5282;">
+                                在下午2-3点增加互动环节，可提升注意力12%
+                            </div>
+                        </div>
+                        <div style="background: #f0fff4; padding: 1rem; border-radius: 8px;">
+                            <div style="font-weight: 600; color: #22543d; margin-bottom: 0.5rem;">📈 趋势预测</div>
+                            <div style="font-size: 0.9rem; color: #22543d;">
+                                基于当前数据，预测下周平均注意力将提升3-5%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导出功能 -->
+        <div class="export-section">
+            <h3 style="margin-bottom: 1rem; color: #2d3748;">📤 数据导出</h3>
+            <div class="export-options">
+                <div class="export-card" onclick="exportReport('pdf')">
+                    <div class="export-icon">📄</div>
+                    <div class="export-title">PDF报告</div>
+                    <div class="export-desc">生成完整的分析报告</div>
+                </div>
+                <div class="export-card" onclick="exportReport('excel')">
+                    <div class="export-icon">📊</div>
+                    <div class="export-title">Excel数据</div>
+                    <div class="export-desc">导出原始数据表格</div>
+                </div>
+                <div class="export-card" onclick="exportReport('csv')">
+                    <div class="export-icon">📋</div>
+                    <div class="export-title">CSV文件</div>
+                    <div class="export-desc">通用格式数据文件</div>
+                </div>
+                <div class="export-card" onclick="exportReport('image')">
+                    <div class="export-icon">🖼️</div>
+                    <div class="export-title">图表图片</div>
+                    <div class="export-desc">导出图表为图片</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            initializeReports();
+        });
+
+        function checkAuth() {
+            const sessionId = sessionStorage.getItem('sessionId');
+            const userInfoStr = sessionStorage.getItem('userInfo');
+            
+            if (!sessionId || !userInfoStr) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            try {
+                const userInfo = JSON.parse(userInfoStr);
+                if (userInfo.role !== 'teacher') {
+                    window.location.href = '/student_dashboard.html';
+                    return;
+                }
+                document.getElementById('teacherName').textContent = userInfo.real_name || '老师';
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        let attentionTrendChart = null;
+        let environmentChart = null;
+
+        function initializeReports() {
+            console.log('📊 报告系统初始化完成');
+            // 延迟初始化图表，确保DOM元素已加载
+            setTimeout(() => {
+                loadAttentionTrendChart();
+                loadEnvironmentChart();
+            }, 500);
+        }
+
+        async function loadAttentionTrendChart() {
+            try {
+                console.log('🔄 开始加载注意力趋势图表数据...');
+                
+                let chartData;
+                let isFromAPI = false;
+                
+                // 尝试从API获取数据
+                try {
+                    const response = await fetch(`${window.location.origin}/api/test/chart-data?hours=2`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        console.log('📊 API响应数据:', data);
+                        
+                        if (data.status === 'success' && data.data && data.data.students) {
+                            chartData = data.data;
+                            isFromAPI = true;
+                            console.log('✅ 成功从API获取数据');
+                        } else {
+                            console.log('⚠️ API返回警告，使用模拟数据:', data.message);
+                            chartData = generateMockAttentionData();
+                        }
+                    } else {
+                        console.log('❌ API调用失败，状态码:', response.status);
+                        throw new Error(`API调用失败: ${response.status}`);
+                    }
+                } catch (apiError) {
+                    console.log('❌ API调用出错，使用模拟数据:', apiError.message);
+                    chartData = generateMockAttentionData();
+                }
+                
+                // 渲染图表
+                renderAttentionTrendChart(chartData, isFromAPI);
+                
+            } catch (error) {
+                console.error('❌ 加载注意力趋势图表失败:', error);
+                // 确保即使出错也显示图表
+                const mockData = generateMockAttentionData();
+                renderAttentionTrendChart(mockData, false);
+            }
+        }
+
+        function generateMockAttentionData() {
+            console.log('🔄 生成模拟注意力数据...');
+            
+            const students = {
+                '20224001': {
+                    name: '张三',
+                    data: []
+                },
+                '20224002': {
+                    name: '李四', 
+                    data: []
+                },
+                // '20224003': {
+                //     name: '王五',
+                //     data: []
+                // },
+                // '20224004': {
+                //     name: '赵六',
+                //     data: []
+                // }
+            };
+
+            // 生成过去6小时的数据点
+            const now = new Date();
+            const studentIds = Object.keys(students);
+            
+            for (let i = 0; i < 360; i += 10) { // 每10分钟一个数据点
+                const time = new Date(now.getTime() - (360 - i) * 60000);
+                const timeStr = time.toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'});
+                
+                studentIds.forEach((id, index) => {
+                    // 为每个学生生成不同的基础注意力水平
+                    const baseScores = [85, 72, 79, 81]; // 各学生的基础分数
+                    let score = baseScores[index];
+                    
+                    // 添加时间波动（模拟上课时间的注意力变化）
+                    score += Math.sin(i / 60) * 10;
+                    // 添加随机波动
+                    score += (Math.random() - 0.5) * 15;
+                    // 模拟课间休息的影响
+                    if (i % 90 < 10) score -= 15; // 模拟课间注意力下降
+                    
+                    // 确保分数在合理范围内
+                    score = Math.max(30, Math.min(100, score));
+                    
+                    students[id].data.push({
+                        time: timeStr,
+                        score: Math.round(score)
+                    });
+                });
+            }
+            
+            console.log('✅ 模拟注意力数据生成完成');
+            return { students: students };
+        }
+
+        function renderAttentionTrendChart(chartData, isFromAPI = false) {
+            const ctx = document.getElementById('attentionTrendChart').getContext('2d');
+            
+            if (attentionTrendChart) {
+                attentionTrendChart.destroy();
+            }
+
+            console.log('🎨 开始渲染注意力趋势图表...');
+
+            const students = Object.keys(chartData.students);
+            const colors = ['#4299e1', '#48bb78', '#ed8936', '#f56565', '#9f7aea'];
+            const datasets = [];
+
+            students.forEach((studentId, index) => {
+                const studentData = chartData.students[studentId];
+                const color = colors[index % colors.length];
+                
+                datasets.push({
+                    label: studentData.name,
+                    data: studentData.data.map(point => point.score),
+                    borderColor: color,
+                    backgroundColor: color + '20',
+                    fill: false,
+                    tension: 0.1
+                });
+            });
+
+            attentionTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: { 
+                    labels: chartData.students[Object.keys(chartData.students)[0]].data.map(point => point.time),
+                    datasets 
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'category',
+                            title: {
+                                display: true,
+                                text: '时间'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '注意力分数'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: `注意力趋势报告 ${isFromAPI ? '(真实数据)' : '(模拟数据)'}`
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+            
+            console.log('✅ 注意力趋势图表渲染完成');
+        }
+
+        function loadEnvironmentChart() {
+            const ctx = document.getElementById('environmentChart').getContext('2d');
+            
+            if (environmentChart) {
+                environmentChart.destroy();
+            }
+
+            // 生成模拟的环境-注意力关联数据
+            const timeLabels = [];
+            const temperatureData = [];
+            const humidityData = [];
+            const attentionData = [];
+
+            for (let i = 0; i < 24; i++) {
+                timeLabels.push(`${i.toString().padStart(2, '0')}:00`);
+                
+                // 模拟温度数据 (18-26°C)
+                const temp = 20 + Math.sin(i * Math.PI / 12) * 3 + Math.random() * 2;
+                temperatureData.push(temp.toFixed(1));
+                
+                // 模拟湿度数据 (40-70%)
+                const humidity = 55 + Math.sin((i + 6) * Math.PI / 12) * 10 + Math.random() * 5;
+                humidityData.push(humidity.toFixed(1));
+                
+                // 模拟注意力数据 (受温度和湿度影响)
+                let attention = 70;
+                if (temp >= 21 && temp <= 23) attention += 10; // 最佳温度
+                if (humidity >= 45 && humidity <= 60) attention += 5; // 最佳湿度
+                if (i >= 9 && i <= 11) attention += 8; // 上午最佳时间
+                if (i >= 14 && i <= 16) attention -= 5; // 下午困倦
+                attention += Math.random() * 10 - 5;
+                attentionData.push(Math.max(0, Math.min(100, attention)).toFixed(1));
+            }
+
+            environmentChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: timeLabels,
+                    datasets: [{
+                        label: '温度 (°C)',
+                        data: temperatureData,
+                        borderColor: '#f56565',
+                        backgroundColor: '#f5656520',
+                        yAxisID: 'y',
+                        tension: 0.1
+                    }, {
+                        label: '湿度 (%)',
+                        data: humidityData,
+                        borderColor: '#4299e1',
+                        backgroundColor: '#4299e120',
+                        yAxisID: 'y1',
+                        tension: 0.1
+                    }, {
+                        label: '平均注意力',
+                        data: attentionData,
+                        borderColor: '#48bb78',
+                        backgroundColor: '#48bb7820',
+                        yAxisID: 'y2',
+                        tension: 0.1,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: '时间'
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: '温度 (°C)'
+                            },
+                            min: 15,
+                            max: 30
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: '湿度 (%)'
+                            },
+                            min: 30,
+                            max: 80,
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                        },
+                        y2: {
+                            type: 'linear',
+                            display: false,
+                            min: 0,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '环境因素与注意力关联分析'
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateReport() {
+            const course = document.getElementById('courseSelect').value;
+            const timeRange = document.getElementById('timeRange').value;
+            const reportType = document.getElementById('reportType').value;
+            
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '📊 生成中...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                alert(`✅ 报告生成完成！\n\n参数配置:\n• 课程: ${getCourseText(course)}\n• 时间范围: ${timeRange}天\n• 报告类型: ${getReportTypeText(reportType)}\n\n报告已更新到页面中`);
+            }, 2000);
+        }
+
+        function scheduleReport() {
+            const scheduleOptions = `
+📅 定期报告设置
+
+频率选项:
+• 每日简报 (注意力概况)
+• 每周总结 (详细分析)  
+• 每月报告 (趋势分析)
+• 学期总结 (全面评估)
+
+发送方式:
+• 邮件发送
+• 系统通知
+• 微信推送
+
+是否立即设置定期报告？
+            `;
+            
+            if (confirm(scheduleOptions)) {
+                alert('✅ 定期报告已设置！\n\n• 每周一上午9点发送周报\n• 每月1号发送月报\n• 可在设置中修改频率');
+            }
+        }
+
+        function exportStudentData() {
+            alert('📤 导出学生数据\n\n导出内容:\n• 学生基本信息\n• 注意力数据明细\n• 出勤记录\n• 参与度统计\n• 学习轨迹分析\n\n文件格式: Excel (.xlsx)');
+        }
+
+        function exportReport(format) {
+            const formats = {
+                'pdf': {
+                    name: 'PDF报告',
+                    desc: '包含图表和分析的完整报告',
+                    size: '约2.5MB'
+                },
+                'excel': {
+                    name: 'Excel数据表',
+                    desc: '所有原始数据和计算结果',
+                    size: '约1.2MB'
+                },
+                'csv': {
+                    name: 'CSV数据文件',
+                    desc: '纯文本格式，兼容性好',
+                    size: '约800KB'
+                },
+                'image': {
+                    name: '图表图片',
+                    desc: '高清PNG格式图表集合',
+                    size: '约3.0MB'
+                }
+            };
+            
+            const selected = formats[format];
+            alert(`📤 导出 ${selected.name}\n\n${selected.desc}\n文件大小: ${selected.size}\n\n导出功能开发中，即将推出...`);
+        }
+
+        function getCourseText(value) {
+            const courses = {
+                'all': '全部课程',
+                'CS101': '计算机科学基础',
+                'CS201': '数据结构与算法',
+                'CS301': '软件工程'
+            };
+            return courses[value] || value;
+        }
+
+        function getReportTypeText(value) {
+            const types = {
+                'comprehensive': '综合报告',
+                'attention': '注意力分析',
+                'environment': '环境影响',
+                'student': '学生表现'
+            };
+            return types[value] || value;
+        }
+
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                sessionStorage.removeItem('sessionId');
+                sessionStorage.removeItem('userInfo');
+                window.location.href = '/login.html';
+            }
+        }
+    </script>
+</body>
+</html> 

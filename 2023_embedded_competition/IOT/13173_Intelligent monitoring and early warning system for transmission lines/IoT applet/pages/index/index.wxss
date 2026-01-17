@@ -1,0 +1,65 @@
+/* index.wxss */
+.container {
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20rpx;
+}
+
+.section {
+  width: 100%;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background-color: #ffffff;
+  border-radius: 10rpx;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.data {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.item {
+  display: flex;
+  width: 50%;
+  margin-bottom: 10rpx;
+}
+
+.label {
+  width: 50%;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.value {
+  width: 50%;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+}
+
+.button {
+  width: 200rpx;
+  height: 80rpx;
+  margin: 20rpx;
+  border-radius: 10rpx;
+  background-color: #4db6ac;
+  color: #ffffff;
+  font-size: 28rpx;
+  line-height: 80rpx;
+  text-align: center;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.1);
+}

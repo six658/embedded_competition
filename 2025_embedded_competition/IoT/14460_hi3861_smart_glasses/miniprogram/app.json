@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/map/map",
+    "pages/index/index",
+    "pages/ocr/ocr",
+    "pages/setting/setting"
+    
+    
+    
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智能眼镜",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "requiredBackgroundModes": ["udp"],
+  "permission": {
+    "scope.udp": {
+      "desc": "需要UDP通信以实现设备连接"
+    }
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

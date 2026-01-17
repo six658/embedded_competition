@@ -1,0 +1,117 @@
+=============== ibd para of blob1 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv1 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 1] [m_din_h_ram_offset: 16] [m_width_step: 1] 
+=============== ibd para of conv2 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv3 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add1 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv4 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv5 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add2 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv6 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv7 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add3 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv8 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv9 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add4 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv10 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv11 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add5 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv12 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv13 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add6 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv14 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv15 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add7 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of conv16 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of conv17 ===============
+IBDParaTableItem
+[m_din_width: 1024] [m_align_bytes: 64] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 1] 
+=============== ibd para of add8 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of max_pool1 ===============
+IBDParaTableItem
+[m_din_width: 256] [m_align_bytes: 16] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 32] [m_width_step: 2] 
+=============== ibd para of max_pool2 ===============
+IBDParaTableItem
+[m_din_width: 516] [m_align_bytes: 34] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 20] [m_width_step: 2] 
+=============== ibd para of max_pool3 ===============
+IBDParaTableItem
+[m_din_width: 260] [m_align_bytes: 18] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 12] [m_width_step: 2] 
+IBDParaTableItem
+[m_din_width: 132] [m_align_bytes: 9] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 8] [m_width_step: 2] 
+=============== ibd para of max_pool4 ===============
+IBDParaTableItem
+[m_din_width: 68] [m_align_bytes: 5] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 4] [m_width_step: 2] 
+=============== ibd para of max_pool5 ===============
+IBDParaTableItem
+[m_din_width: 36] [m_align_bytes: 3] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 4] [m_width_step: 2] 
+=============== ibd para of max_pool6 ===============
+IBDParaTableItem
+[m_din_width: 20] [m_align_bytes: 2] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 4] [m_width_step: 2] 
+=============== ibd para of max_pool7 ===============
+IBDParaTableItem
+[m_din_width: 12] [m_align_bytes: 1] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 4] [m_width_step: 2] 
+=============== ibd para of max_pool8 ===============
+IBDParaTableItem
+[m_din_width: 8] [m_align_bytes: 1] [m_din_w_ram_offset: 2] [m_din_h_ram_offset: 4] [m_width_step: 2] 
+=============== ibd para of max_pool9 ===============
+IBDParaTableItem
+[m_din_width: 16] [m_align_bytes: 1] [m_din_w_ram_offset: 1] [m_din_h_ram_offset: 1] [m_width_step: 1] 
+=============== ibd para of view1 ===============
+=============== ibd para of fc1 ===============
+IBDParaTableItem
+[m_din_width: 32] [m_align_bytes: 2] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 0] 
+=============== ibd para of prob ===============
+IBDParaTableItem
+[m_din_width: 8] [m_align_bytes: 2] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 
+=============== ibd para of prob_report_0_0 ===============
+IBDParaTableItem
+[m_din_width: 65536] [m_align_bytes: 4096] [m_din_w_ram_offset: 0] [m_din_h_ram_offset: 0] [m_width_step: 1] 

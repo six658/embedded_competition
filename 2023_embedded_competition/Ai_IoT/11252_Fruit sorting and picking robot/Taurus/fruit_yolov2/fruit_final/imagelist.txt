@@ -1,0 +1,10 @@
+D:\datasets\image data\fruit\train\JPEGImages\apple_1.jpg
+D:\datasets\image data\fruit\train\JPEGImages\apple_4.jpg
+D:\datasets\image data\fruit\train\JPEGImages\banana_1.jpg
+D:\datasets\image data\fruit\train\JPEGImages\banana_5.jpg
+D:\datasets\image data\fruit\train\JPEGImages\banana_27.jpg
+D:\datasets\image data\fruit\train\JPEGImages\mixed_1.jpg
+D:\datasets\image data\fruit\train\JPEGImages\mixed_2.jpg
+D:\datasets\image data\fruit\train\JPEGImages\orange_1.jpg
+D:\datasets\image data\fruit\train\JPEGImages\orange_2.jpg
+D:\datasets\image data\fruit\train\JPEGImages\orange_27.jpg

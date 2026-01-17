@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="tech-title">蓝翼先锋</view>
+  
+  <!-- 数据展示区 -->
+  <view class="data-panel">
+    <!-- X轴加速度 -->
+    <view class="data-item x-axis">
+      <view class="data-icon">
+        <image src="/images/icon-axis-x.png" mode="aspectFit"></image>
+      </view>
+      <view class="data-content">
+        <view class="data-label">X轴加速度</view>
+        <view class="data-value">{{accelerationX}} <text class="data-unit">m/s²</text></view>
+      </view>
+      <view class="data-wave"></view>
+    </view>
+    
+    <!-- Y轴加速度 -->
+    <view class="data-item y-axis">
+      <view class="data-icon">
+        <image src="/images/icon-axis-y.png" mode="aspectFit"></image>
+      </view>
+      <view class="data-content">
+        <view class="data-label">Y轴加速度</view>
+        <view class="data-value">{{accelerationY}} <text class="data-unit">m/s²</text></view>
+      </view>
+      <view class="data-wave"></view>
+    </view>
+    
+    <!-- Z轴加速度 -->
+    <view class="data-item z-axis">
+      <view class="data-icon">
+        <image src="/images/icon-axis-z.png" mode="aspectFit"></image>
+      </view>
+      <view class="data-content">
+        <view class="data-label">Z轴加速度</view>
+        <view class="data-value">{{accelerationZ}} <text class="data-unit">m/s²</text></view>
+      </view>
+      <view class="data-wave"></view>
+    </view>
+    
+    <!-- 高度 -->
+    <view class="data-item altitude">
+      <view class="data-icon">
+        <image src="/images/icon-altitude.png" mode="aspectFit"></image>
+      </view>
+      <view class="data-content">
+        <view class="data-label">高度</view>
+        <view class="data-value">{{height}} <text class="data-unit">m</text></view>
+      </view>
+      <view class="data-graph">
+        <view class="graph-bar" style="height: {{heightPercent}}"></view>
+      </view>
+    </view>
+    
+    <!-- 距离 -->
+    <view class="data-item distance">
+      <view class="data-icon">
+        <image src="/images/icon-distance.png" mode="aspectFit"></image>
+      </view>
+      <view class="data-content">
+        <view class="data-label">距离</view>
+        <view class="data-value">{{distance}} <text class="data-unit">m</text></view>
+      </view>
+      <view class="data-radar">
+        <view class="radar-circle"></view>
+        <view class="radar-pointer" style="transform: rotate({{distanceAngle}}deg)"></view>
+      </view>
+    </view>
+  </view>
+</view>

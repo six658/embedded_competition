@@ -1,0 +1,8 @@
+#ifndef WIFI_HOTSPOT_CONFIG_H
+#define WIFI_HOTSPOT_CONFIG_H
+
+
+#define CONFIG_WIFI_SSID "LAPTOP-E623GSG6 7713"          
+#define CONFIG_WIFI_PWD "447hZ696"     
+
+#endif  

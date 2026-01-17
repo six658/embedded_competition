@@ -1,0 +1,62 @@
+# Copyright (c) 2020 Nanjing Xiaoxiongpai Intelligent Technology Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+static_library("cloud_oc_gps") {
+    sources = [
+        "iot_cloud_oc_sample.c",# 主系统文件
+        "src/wifi_connect.c",# WiFi连接模块
+        "src/E53_ST1.c",# GPS模块驱动
+        "nfc/NT3H.c",# NFC芯片驱动
+        # NFC NDEF相关实现
+        "nfc/nfc.c",
+        "nfc/ndef/rtd/nfcForum.c",
+        "nfc/ndef/rtd/rtdText.c",
+        "nfc/ndef/rtd/rtdUri.c",
+        "nfc/ndef/ndef.c",# NFC主控制模块
+        "src/GXHT30.c",# 温湿度传感器驱动
+        
+    ]
+    
+    cflags = [ "-Wno-unused-variable" ]
+    cflags += [ "-Wno-unused-but-set-variable" ]
+    cflags += [ "-Wno-unused-but-set-variable" ]
+    cflags += [ "-Wno-unused-parameter" ]
+    # 头文件包含路径
+    include_dirs = [
+        "//utils/native/lite/include",# 系统头文件路径
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//base/iot_hardware/interfaces/kits/wifiiot_lite",
+        # WiFi服务接口
+        "//foundation/communication/interfaces/kits/wifi_lite/wifiservice",
+        "//vendor/hisi/hi3861/hi3861/third_party/lwip_sack/include/",
+        # 第三方JSON库
+        "//third_party/cJSON",
+        # 华为云MQTT适配层
+        "//third_party/iot_link/oc_mqtt/oc_mqtt_al",
+        "//third_party/iot_link/oc_mqtt/oc_mqtt_profile_v5",
+        # IoT Link通用头文件
+        "//third_party/iot_link/inc",
+        "//third_party/iot_link/queue",
+         # 项目本地头文件
+        "include",
+        # NFC相关头文件路径
+        "nfc/ndef",
+        "nfc/ndef/rtd/",
+        "nfc"
+    ]
+
+    deps = [ 
+             "//third_party/iot_link:iot_link",
+    ]
+
+}

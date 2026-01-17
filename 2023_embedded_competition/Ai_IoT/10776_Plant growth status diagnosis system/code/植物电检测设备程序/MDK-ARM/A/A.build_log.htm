@@ -1,0 +1,71 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.14.0.0
+Copyright (C) 2015 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 Administrator, 1, LIC=BUURY-IJ32G-452T5-GWDJI-23WTC-FBMJ7
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Standard  Version: 5.14.0.0
+Toolchain Path:  f:\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.05 update 1 (build 106)
+Assembler:       Armasm.exe V5.05 update 1 (build 106)
+Linker/Locator:  ArmLink.exe V5.05 update 1 (build 106)
+Library Manager: ArmAr.exe V5.05 update 1 (build 106)
+Hex Converter:   FromElf.exe V5.05 update 1 (build 106)
+CPU DLL:         SARMCM3.DLL V5.14.0.0
+Dialog DLL:      DCM.DLL V1.13.1.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V2.0.14.0_KEIL
+Dialog DLL:      TCM.DLL V1.14.4.0
+ 
+<h2>Project:</h2>
+C:\Users\Administrator\Desktop\植物电检测设备程序\MDK-ARM\A.uvprojx
+Project File Date:  03/08/2023
+
+<h2>Output:</h2>
+Build target 'A'
+compiling main.c...
+../Core/Src/main.c(36): warning:  #940-D: missing return statement at end of non-void function "_ttywrch"
+   }
+../Core/Src/main.c(72): warning:  #177-D: variable "val" was declared but never referenced
+        u8 val;
+../Core/Src/main.c(74): warning:  #177-D: variable "receive_arr" was declared but never referenced
+        u8 receive_arr=0;
+../Core/Src/main.c(76): warning:  #550-D: variable "error" was set but never used
+        u8 error[3]={0};
+../Core/Src/main.c(112): warning:  #177-D: variable "receive_arr" was declared but never referenced
+        u8 receive_arr=0;
+../Core/Src/main.c(114): warning:  #550-D: variable "error" was set but never used
+        u8 error[3]={0};
+../Core/Src/main.c(256): warning:  #167-D: argument of type "char *" is incompatible with parameter of type "uint8_t *"
+                        HAL_UART_Transmit(&huart1,string,strlen(string),100);
+../Core/Src/main.c(147): warning:  #177-D: variable "bz" was declared but never referenced
+        int     bz = 0;
+../Core/Src/main.c: 8 warnings, 0 errors
+linking...
+Program Size: Code=14468 RO-data=468 RW-data=32 ZI-data=1792  
+FromELF: creating hex file...
+"A\A.axf" - 0 Error(s), 8 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.4.2.0.pack
+                ARM::CMSIS:CORE:3.40.0
+                CMSIS (Cortex Microcontroller Software Interface Standard)
+   * Component: CORE Version: 3.40.0
+
+<h2>Collection of Component include folders:</h2>
+  C:\Users\Administrator\Desktop\植物电检测设备程序\MDK-ARM\RTE
+  f:\Keil_v5\ARM\PACK\ARM\CMSIS\4.2.0\CMSIS\Include
+  f:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\1.0.5\Device\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:3.40.0
+      Source file:   CMSIS\UserCodeTemplates\ARM\ITM_Retarget.c
+</pre>
+</body>
+</html>

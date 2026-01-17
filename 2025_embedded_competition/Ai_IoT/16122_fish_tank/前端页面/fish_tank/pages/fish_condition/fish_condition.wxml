@@ -1,0 +1,101 @@
+<!-- 设置定时器 -->
+<!-- 设置定时器 -->
+<van-action-sheet 
+  show="{{ setTimer_show }}" 
+  title="新增定时器"
+  bind:close="bind_set_timer_top"
+  bind:select="bind_set_timer_top">
+  <view class="set-timer-root">
+    <view class="set-timer-body-wrapper">
+      <!-- 开关选择布局 -->
+      <view class="set-timer-body">
+        <view class="set-timer-body-left">
+          <text>定时开启</text>
+        </view>
+        <view class="set-timer-body-right">
+          <switch bindchange="bind_set_open_timer_change"></switch>
+        </view>
+      </view>
+
+      <!-- 时间选择布局 -->
+      <view class="set-timer-body">
+        <view class="set-timer-body-left">
+          <text>开启时间(时:分)</text>
+        </view>
+        <view class="set-timer-body-right">
+          <input style="width: 50px;" bindinput="bind_set_open_time_Input" placeholder="19:05"/>
+        </view>
+      </view>
+
+      <van-divider />
+
+      <!-- 开关选择布局 -->
+      <view class="set-timer-body">
+        <view class="set-timer-body-left">
+          <text>定时关闭</text>
+        </view>
+        <view class="set-timer-body-right">
+          <switch bindchange="bind_set_close_timer_change"></switch>
+        </view>
+      </view>
+
+      <!-- 时间选择布局 -->
+      <view class="set-timer-body">
+        <view class="set-timer-body-left">
+          <text>关闭时间(时:分)</text>
+        </view>
+        <view class="set-timer-body-right">
+          <input style="width: 50px;" bindinput="bind_set_close_time_Input" placeholder="20:05"/>
+        </view>
+      </view>
+
+    </view>
+  </view>
+</van-action-sheet>
+
+
+
+
+
+<view class="root">
+  <view class="body-wrapper">
+    
+
+    <!----------------------------------- 水体模块的设置 （需要改动,水体这一块后面找个水滴的图片补上然后记得调色块以及大小！！！！！！）----------------------------------->
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">鱼类状态：</text>
+          <view wx:if="{{status.fish_condition}}">一切正常</view>
+          <view wx:else style="color : red;">有鱼死亡或生病！！！</view>  
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 60px; height: 60px; margin-top: 30px; margin-right: 10px;" src="../image/fish.png"></image>
+        </view>
+      </view>
+    </view>
+
+    
+    
+    
+    
+
+    <!-- 设置定时器 -->
+    <view class="body-timer-wrapper">
+    <view class=".body-timer-style" bindtap="bind_set_timer_top">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">喂食器</text>
+          <view wx:if="{{status.feedingMachine}}">已开启</view>
+          <view wx:else >未开启</view>  
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 60px; height: 60px; margin-top: 30px; margin-right: 5px;" src="../image/feeding.png"></image>
+        </view>
+    </view>
+  </view>  
+  </view>
+</view>

@@ -1,0 +1,13 @@
+<!--pages/tutu/tutu.wxml-->
+<text class=""
+>历史数据展示与折线图</text>
+<view>
+  <!-- 数据列表显示 -->
+  <view wx:for="{{chartData}}" wx:key="id">
+    时间：{{item.colltime}}，PH：{{item.PH}}，浊度：{{item.turbidity}}
+  </view>
+
+  <!-- 折线图画布 -->
+  <canvas canvas-id="lineCanvas" style="width: 100%; height: 400px;"></canvas>
+
+</view>

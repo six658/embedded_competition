@@ -1,0 +1,16 @@
+
+set(SOURCES_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/Sle_Server/sle_server_adv.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Sle_Server/sle_server.c
+   ${CMAKE_CURRENT_SOURCE_DIR}/Sle_Server/OLED.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+    
+    
+    
+    
+)
+set(HEADER_LIST ${CMAKE_CURRENT_SOURCE_DIR}/Sle_Server)
+
+
+set(SOURCES "${SOURCES}" ${SOURCES_LIST} PARENT_SCOPE)
+set(PUBLIC_HEADER "${PUBLIC_HEADER}" ${HEADER_LIST} PARENT_SCOPE)

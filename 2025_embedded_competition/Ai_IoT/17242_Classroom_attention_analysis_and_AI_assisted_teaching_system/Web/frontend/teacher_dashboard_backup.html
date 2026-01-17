@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师监控台 - 课堂注意力分析系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .classroom-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            color: #2d3748;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .classroom-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .seat {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.7rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .seat.empty {
+            background: #e2e8f0;
+            color: #a0aec0;
+        }
+
+        .seat.online.high-attention {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #48bb78;
+        }
+
+        .seat.online.medium-attention {
+            background: #fef5e7;
+            color: #7b341e;
+            border: 2px solid #ed8936;
+        }
+
+        .seat.online.low-attention {
+            background: #fed7d7;
+            color: #9b2c2c;
+            border: 2px solid #f56565;
+        }
+
+        .seat.offline {
+            background: #fed7d7;
+            color: #9b2c2c;
+            border: 2px solid #fc8181;
+        }
+
+        .attention-score {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #4299e1;
+            color: white;
+            font-size: 0.5rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .suggestions-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .priority-urgent {
+            border-left: 4px solid #f56565;
+        }
+
+        .priority-high {
+            border-left: 4px solid #ed8936;
+        }
+
+        .priority-normal {
+            border-left: 4px solid #48bb78;
+        }
+
+        .suggestion-item {
+            background: #f8f9fa;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .suggestion-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .attention-timeline {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .timeline-container {
+            height: 200px;
+            position: relative;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .control-group select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .btn {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #3182ce;
+        }
+
+        .btn-secondary {
+            background: #718096;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50%;
+            border-top-color: #4299e1;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-online {
+            background: #48bb78;
+        }
+
+        .status-offline {
+            background: #f56565;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .classroom-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .seat {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .classroom-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+            
+            .seat {
+                width: 45px;
+                height: 45px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 智能课堂教学系统</h1>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="teacher_dashboard.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; background: rgba(255, 255, 255, 0.2);">🏠 总览</a>
+                <a href="course_management.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s ease;">📚 课程管理</a>
+                <a href="student_management.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s ease;">👥 学生管理</a>
+                <a href="environment_monitor.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s ease;">🌡️ 环境监控</a>
+                <a href="ai_assistant.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s ease;">🤖 AI助手</a>
+                <a href="reports.html" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s ease;">📊 数据报告</a>
+            </nav>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="status-indicator status-online"></div>
+                    <span id="teacherName">王老师</span>
+                    <span>CS2022班</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- 教室座位图 -->
+            <div class="classroom-section">
+                <div class="section-header">
+                    <h2 class="section-title">🏫 实时教室座位图</h2>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>显示模式:</label>
+                            <select id="displayMode" onchange="toggleDisplayMode()">
+                                <option value="normal">普通模式</option>
+                                <option value="heatmap">AI热力图</option>
+                                <option value="prediction">AI趋势预测</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>刷新间隔:</label>
+                            <select id="refreshInterval">
+                                <option value="10">10秒</option>
+                                <option value="30" selected>30秒</option>
+                                <option value="60">1分钟</option>
+                            </select>
+                        </div>
+                        <button class="btn" onclick="refreshClassroom()">🔄 立即刷新</button>
+                    </div>
+                </div>
+                
+                <div class="classroom-grid" id="classroomGrid">
+                    <!-- 座位将通过JavaScript动态生成 -->
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; font-size: 0.8rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 12px; height: 12px; background: #c6f6d5; border-radius: 3px;"></div>
+                        <span>高注意力 (80+)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 12px; height: 12px; background: #fef5e7; border-radius: 3px;"></div>
+                        <span>中等注意力 (60-79)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 12px; height: 12px; background: #fed7d7; border-radius: 3px;"></div>
+                        <span>低注意力 (<60)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 12px; height: 12px; background: #e2e8f0; border-radius: 3px;"></div>
+                        <span>空座位</span>
+                    </div>
+                </div>
+            </div>
+
+                    <!-- 注意力趋势 -->
+        <div class="attention-timeline">
+            <h2 class="section-title">📈 注意力趋势分析</h2>
+            <div class="timeline-container" id="timelineContainer" style="height: 300px; position: relative;">
+                <canvas id="attentionChart"></canvas>
+            </div>
+        </div>
+        </div>
+
+        <div class="sidebar">
+            <!-- 实时统计 -->
+            <div class="stats-card">
+                <h3 class="section-title">📊 实时统计</h3>
+                <div class="stat-item">
+                    <span class="stat-label">在线学生</span>
+                    <span class="stat-value" id="onlineStudents">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">平均注意力</span>
+                    <span class="stat-value" id="averageAttention">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">高注意力率</span>
+                    <span class="stat-value" id="highAttentionRate">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">需要关注</span>
+                    <span class="stat-value" id="needAttention">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">数据更新</span>
+                    <span class="stat-value" id="lastUpdate">--</span>
+                </div>
+            </div>
+
+            <!-- 智能教学建议 -->
+            <div class="suggestions-card" id="suggestionsCard">
+                <h3 class="section-title">🧠 智能教学建议</h3>
+                <div id="suggestionsContent">
+                    <div style="text-align: center; color: #718096; padding: 2rem;">
+                        <div class="loading"></div>
+                        <p style="margin-top: 1rem;">正在分析课堂情况...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 课堂控制 -->
+            <div class="stats-card">
+                <h3 class="section-title">🎯 课堂控制</h3>
+                <div id="classControlArea">
+                    <div id="classStatusDisplay" style="margin-bottom: 1rem;">
+                        <span style="color: #718096; font-size: 0.9rem;">当前状态: </span>
+                        <span id="classStatus" style="font-weight: 600;">检查中...</span>
+                    </div>
+                    <button id="startClassBtn" class="btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="startClass()">
+                        ▶️ 开始课堂
+                    </button>
+                    <button id="endClassBtn" class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem; display: none;" onclick="endClass()">
+                        ⏹️ 结束课堂
+                    </button>
+                    <div id="currentClassInfo" style="display: none; font-size: 0.8rem; color: #4a5568; margin-top: 0.5rem;">
+                        <div>课程: <span id="currentClassName"></span></div>
+                        <div>开始时间: <span id="currentClassStart"></span></div>
+                        <div>持续时间: <span id="currentClassDuration"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 课堂历史 -->
+            <div class="stats-card">
+                <h3 class="section-title">📚 课堂历史</h3>
+                <div id="classHistory" style="max-height: 200px; overflow-y: auto;">
+                    <div style="text-align: center; color: #718096;">
+                        <div class="loading"></div>
+                        <p style="margin-top: 0.5rem;">加载中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速操作 -->
+            <div class="stats-card">
+                <h3 class="section-title">⚡ 快速操作</h3>
+                <button class="btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="triggerInteraction()">
+                    🙋 发起课堂互动
+                </button>
+                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;" onclick="takeBreak()">
+                    ⏸️ 课堂休息
+                </button>
+                <button class="btn" style="width: 100%;" onclick="generateQuiz()">
+                    📝 生成随堂测验
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let refreshTimer;
+        let refreshInterval = 30000; // 30秒
+        const API_BASE = window.location.origin;
+        let userInfo = null;
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            initializeTeacherDashboard();
+        });
+
+        function checkAuth() {
+            const sessionId = sessionStorage.getItem('sessionId');
+            const userInfoStr = sessionStorage.getItem('userInfo');
+            
+            if (!sessionId || !userInfoStr) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            try {
+                userInfo = JSON.parse(userInfoStr);
+                if (userInfo.role !== 'teacher') {
+                    window.location.href = '/student_dashboard.html';
+                    return;
+                }
+                
+                document.getElementById('teacherName').textContent = userInfo.real_name || '老师';
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        function initializeTeacherDashboard() {
+            // 初始化控件事件
+            document.getElementById('refreshInterval').addEventListener('change', function() {
+                refreshInterval = parseInt(this.value) * 1000;
+                startAutoRefresh();
+            });
+
+            // 初始化注意力趋势图表
+            initializeAttentionChart();
+
+            // 首次加载数据
+            refreshClassroom();
+            checkClassStatus();
+            loadClassHistory();
+            
+            // 开始自动刷新
+            startAutoRefresh();
+        }
+
+        function startAutoRefresh() {
+            if (refreshTimer) {
+                clearInterval(refreshTimer);
+            }
+            
+            refreshTimer = setInterval(() => {
+                refreshClassroom();
+            }, refreshInterval);
+        }
+
+        async function refreshClassroom() {
+            try {
+                // 获取座位热力图数据
+                const heatmapResponse = await fetch(`${API_BASE}/api/analysis/heatmap?class_id=${userInfo.class_id}&time_minutes=30`);
+                const heatmapData = await heatmapResponse.json();
+                
+                if (heatmapData.status === 'success') {
+                    updateClassroomGrid(heatmapData.heatmap);
+                    updateStatistics(heatmapData.heatmap.statistics);
+                    
+                    // 获取教学建议
+                    const suggestionsResponse = await fetch(`${API_BASE}/api/analysis/suggestions`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ heatmap_data: heatmapData.heatmap })
+                    });
+                    
+                    const suggestionsData = await suggestionsResponse.json();
+                    if (suggestionsData.status === 'success') {
+                        updateSuggestions(suggestionsData.suggestions);
+                    }
+                }
+                
+                // 更新最后更新时间
+                document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+                
+            } catch (error) {
+                console.error('刷新教室数据失败:', error);
+            }
+        }
+
+        function updateClassroomGrid(heatmapData) {
+            const grid = document.getElementById('classroomGrid');
+            grid.innerHTML = '';
+            
+            // 模拟座位数据（实际应从heatmapData.seats获取）
+            const seats = generateMockSeats();
+            
+            seats.forEach(seat => {
+                const seatElement = document.createElement('div');
+                seatElement.className = `seat ${seat.status}`;
+                if (seat.attention_level) {
+                    seatElement.classList.add(`${seat.attention_level}-attention`);
+                }
+                
+                seatElement.innerHTML = `
+                    <div class="seat-number">${seat.seat_number}</div>
+                    <div class="seat-name">${seat.student_name || '空'}</div>
+                    ${seat.attention_score > 0 ? `<div class="attention-score">${seat.attention_score}</div>` : ''}
+                `;
+                
+                if (seat.user_id) {
+                    seatElement.onclick = () => showStudentDetails(seat.user_id, seat.student_name);
+                }
+                
+                grid.appendChild(seatElement);
+            });
+        }
+
+        function generateMockSeats() {
+            const seats = [];
+            for (let i = 1; i <= 30; i++) {
+                let seat = {
+                    seat_number: i,
+                    row: Math.ceil(i / 6),
+                    col: ((i - 1) % 6) + 1,
+                    user_id: null,
+                    student_name: null,
+                    attention_score: 0,
+                    status: 'empty',
+                    attention_level: null
+                };
+                
+                // 模拟真实学生数据
+                if (i === 1) {
+                    seat.user_id = '20224001';
+                    seat.student_name = '张三';
+                    seat.attention_score = 85;
+                    seat.status = 'online';
+                    seat.attention_level = 'high';
+                } else if (i === 2) {
+                    seat.user_id = '20224002';
+                    seat.student_name = '李四';
+                    seat.attention_score = 72;
+                    seat.status = 'online';
+                    seat.attention_level = 'medium';
+                } else if (i <= 8) {
+                    // 模拟一些离线学生
+                    seat.user_id = `202240${i.toString().padStart(2, '0')}`;
+                    seat.student_name = `学生${i}`;
+                    seat.status = 'offline';
+                }
+                
+                seats.push(seat);
+            }
+            return seats;
+        }
+
+        function updateStatistics(stats) {
+            document.getElementById('onlineStudents').textContent = `2/8`;
+            document.getElementById('averageAttention').textContent = `78.5分`;
+            document.getElementById('highAttentionRate').textContent = `50%`;
+            document.getElementById('needAttention').textContent = `1人`;
+        }
+
+        function updateSuggestions(suggestions) {
+            const card = document.getElementById('suggestionsCard');
+            const content = document.getElementById('suggestionsContent');
+            
+            // 设置优先级样式
+            card.className = `suggestions-card priority-${suggestions.priority_level || 'normal'}`;
+            
+            const mockSuggestions = {
+                immediate_actions: [
+                    "👀 关注座位2的李四，注意力有所下降",
+                    "🙋 可以提问激发学生参与度"
+                ],
+                teaching_strategies: [
+                    "📖 当前讲解节奏适中，学生跟进良好",
+                    "💡 可以结合实例加深理解"
+                ],
+                interaction_suggestions: [
+                    "🎲 建议5分钟后进行小组讨论",
+                    "📱 可以使用投票工具检测理解程度"
+                ]
+            };
+            
+            let html = '';
+            
+            if (mockSuggestions.immediate_actions && mockSuggestions.immediate_actions.length > 0) {
+                html += '<h4 style="margin-bottom: 0.5rem; color: #e53e3e;">🚨 立即行动</h4>';
+                mockSuggestions.immediate_actions.forEach(action => {
+                    html += `<div class="suggestion-item">${action}</div>`;
+                });
+            }
+            
+            if (mockSuggestions.teaching_strategies && mockSuggestions.teaching_strategies.length > 0) {
+                html += '<h4 style="margin: 1rem 0 0.5rem 0; color: #3182ce;">📚 教学策略</h4>';
+                mockSuggestions.teaching_strategies.forEach(strategy => {
+                    html += `<div class="suggestion-item">${strategy}</div>`;
+                });
+            }
+            
+            if (mockSuggestions.interaction_suggestions && mockSuggestions.interaction_suggestions.length > 0) {
+                html += '<h4 style="margin: 1rem 0 0.5rem 0; color: #38a169;">🎯 互动建议</h4>';
+                mockSuggestions.interaction_suggestions.forEach(suggestion => {
+                    html += `<div class="suggestion-item">${suggestion}</div>`;
+                });
+            }
+            
+            content.innerHTML = html || '<p style="text-align: center; color: #718096;">暂无建议</p>';
+        }
+
+        async function showStudentDetails(studentId, studentName) {
+            // 创建学生详情弹窗
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(0,0,0,0.5); z-index: 1000;
+                display: flex; align-items: center; justify-content: center;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: white; border-radius: 12px; padding: 2rem;
+                max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            `;
+            
+            modalContent.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0; color: #2d3748;">🧑‍🎓 ${studentName} - AI学习画像</h3>
+                    <button onclick="this.closest('.modal').remove()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                
+                <div style="display: grid; gap: 1rem;">
+                    <div style="background: #f7fafc; padding: 1rem; border-radius: 8px;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #4a5568;">📊 基础信息</h4>
+                        <div style="font-size: 0.9rem; color: #718096;">
+                            <div>学号: ${studentId}</div>
+                            <div>姓名: ${studentName}</div>
+                            <div>在线状态: ${studentId === '20224001' || studentId === '20224002' ? '在线' : '离线'}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f0fff4; padding: 1rem; border-radius: 8px; border-left: 4px solid #48bb78;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #22543d;">🎯 注意力分析</h4>
+                        <div style="font-size: 0.9rem;">
+                            <div>当前注意力: <strong>${studentId === '20224001' ? '85分' : studentId === '20224002' ? '72分' : '--'}</strong></div>
+                            <div>历史平均: <strong>${studentId === '20224001' ? '82分' : studentId === '20224002' ? '71分' : '--'}</strong></div>
+                            <div>注意力趋势: <span style="color: ${studentId === '20224001' ? '#48bb78' : '#ed8936'};">
+                                ${studentId === '20224001' ? '📈 上升' : studentId === '20224002' ? '📉 轻微下降' : '--'}
+                            </span></div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #fff5f5; padding: 1rem; border-radius: 8px; border-left: 4px solid #f56565;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #742a2a;">🤔 困惑度分析</h4>
+                        <div style="font-size: 0.9rem;">
+                            <div>当前困惑度: <strong>${studentId === '20224001' ? '低 (15%)' : studentId === '20224002' ? '中等 (35%)' : '--'}</strong></div>
+                            <div>主要困惑点: ${studentId === '20224002' ? '算法复杂度分析' : '理解良好'}</div>
+                            <div>建议: ${studentId === '20224002' ? '需要额外练习和个别指导' : '继续保持当前学习状态'}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #fffbf0; padding: 1rem; border-radius: 8px; border-left: 4px solid #ed8936;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #7b341e;">💡 AI个性化建议</h4>
+                        <div style="font-size: 0.9rem; line-height: 1.6;">
+                            ${studentId === '20224001' ? 
+                                '• 学习状态优秀，可以尝试更有挑战性的题目<br>• 建议作为小组讨论的引导者<br>• 适合参与同伴辅导' :
+                                studentId === '20224002' ?
+                                '• 建议在课后提供额外的练习材料<br>• 可以安排一对一答疑时间<br>• 建议使用可视化工具辅助理解' :
+                                '• 暂无数据，无法生成个性化建议'
+                            }
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button onclick="sendIndividualMessage('${studentId}')" style="flex: 1; background: #4299e1; color: white; border: none; padding: 0.75rem; border-radius: 6px; cursor: pointer;">
+                            💬 发送消息
+                        </button>
+                        <button onclick="createIndividualTask('${studentId}')" style="flex: 1; background: #48bb78; color: white; border: none; padding: 0.75rem; border-radius: 6px; cursor: pointer;">
+                            📝 布置个性化作业
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.className = 'modal';
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+                         // 点击背景关闭弹窗
+             modal.onclick = (e) => {
+                 if (e.target === modal) modal.remove();
+             };
+         }
+
+        // AI辅助功能
+        function toggleDisplayMode() {
+            const mode = document.getElementById('displayMode').value;
+            const grid = document.getElementById('classroomGrid');
+            
+            switch(mode) {
+                case 'heatmap':
+                    // 切换到热力图模式
+                    grid.style.background = 'linear-gradient(45deg, rgba(255,0,0,0.1), rgba(0,255,0,0.1))';
+                    updateClassroomGridForHeatmap();
+                    break;
+                case 'prediction':
+                    // 切换到趋势预测模式
+                    grid.style.background = 'linear-gradient(45deg, rgba(0,0,255,0.1), rgba(255,255,0,0.1))';
+                    updateClassroomGridForPrediction();
+                    break;
+                default:
+                    // 普通模式
+                    grid.style.background = '';
+                    refreshClassroom();
+            }
+        }
+        
+        function updateClassroomGridForHeatmap() {
+            // 在当前座位基础上添加热力图效果
+            const seats = document.querySelectorAll('.seat');
+            seats.forEach(seat => {
+                const scoreElement = seat.querySelector('.attention-score');
+                if (scoreElement) {
+                    const score = parseInt(scoreElement.textContent || '0');
+                    const intensity = score / 100;
+                    seat.style.boxShadow = `0 0 20px rgba(${255 - score*2.55}, ${score*2.55}, 0, ${intensity})`;
+                    seat.style.border = `3px solid rgba(${255 - score*2.55}, ${score*2.55}, 0, ${intensity + 0.3})`;
+                }
+            });
+        }
+        
+        function updateClassroomGridForPrediction() {
+            // 添加趋势预测指示器
+            const seats = document.querySelectorAll('.seat');
+            seats.forEach(seat => {
+                const scoreElement = seat.querySelector('.attention-score');
+                if (scoreElement) {
+                    // 移除之前的预测指示器
+                    const oldIndicator = seat.querySelector('.trend-indicator');
+                    if (oldIndicator) oldIndicator.remove();
+                    
+                    const trendIndicator = document.createElement('div');
+                    trendIndicator.className = 'trend-indicator';
+                    trendIndicator.style.cssText = `
+                        position: absolute; top: -5px; left: -5px;
+                        width: 10px; height: 10px; border-radius: 50%;
+                        background: ${Math.random() > 0.5 ? '#48bb78' : '#f56565'};
+                        animation: pulse 2s infinite;
+                    `;
+                    seat.style.position = 'relative';
+                    seat.appendChild(trendIndicator);
+                }
+            });
+        }
+        
+        function sendIndividualMessage(studentId) {
+            const message = prompt('请输入要发送给学生的消息:');
+            if (message) {
+                alert(`✅ 消息已发送给学号 ${studentId}\n\n内容: ${message}\n\n此功能将与学生端集成，实现实时消息推送。`);
+            }
+        }
+        
+        function createIndividualTask(studentId) {
+            const task = prompt('请输入个性化作业内容:');
+            if (task) {
+                alert(`✅ 个性化作业已创建\n\n学生: ${studentId}\n作业内容: ${task}\n\n作业已添加到学生的个人学习计划中。`);
+            }
+        }
+
+        function triggerInteraction() {
+            const interactionType = prompt('请选择AI辅助互动方式:\n1. 随机提问\n2. 小组讨论\n3. 实时投票\n4. 快速测验\n\n请输入数字 1-4:');
+            
+            switch(interactionType) {
+                case '1':
+                    const students = ['张三', '李四'];
+                    const randomStudent = students[Math.floor(Math.random() * students.length)];
+                    alert(`🎯 AI智能选择: ${randomStudent}\n\n基于注意力分析，该学生适合回答问题。\n已向该学生发送提问提醒。`);
+                    break;
+                case '2':
+                    alert('📝 AI建议的小组讨论已启动\n\n主题: 算法复杂度分析\n分组策略: 基于能力互补\n时长: 10分钟\n\n学生已收到讨论提醒和分组信息。');
+                    break;
+                case '3':
+                    alert('📊 AI智能投票已发起\n\n问题: "对当前内容的理解程度如何？"\n选项: 完全理解/基本理解/有些困惑/完全不懂\n\n基于投票结果，AI将调整教学策略。');
+                    break;
+                case '4':
+                    alert('⚡ AI个性化测验已生成\n\n题目: 根据每位学生的理解程度定制\n作答时间: 5分钟\n\n测验已推送至学生设备。');
+                    break;
+                default:
+                    if (interactionType !== null) alert('请输入有效的选项 1-4');
+            }
+        }
+
+        function takeBreak() {
+            const duration = prompt('请输入休息时长（分钟）:', '10');
+            if (duration && !isNaN(duration)) {
+                alert(`⏸️ AI监控的课堂休息已开始\n\n休息时长: ${duration}分钟\nAI建议: 基于当前注意力数据，适合进行短暂休息\n\n系统将暂停数据收集，学生可以自由活动。`);
+                
+                // 模拟休息倒计时提醒
+                setTimeout(() => {
+                    if (confirm('AI提醒：休息时间结束，是否继续上课？\n\n建议：可以通过简单的互动题目重新集中注意力。')) {
+                        alert('📚 课堂已恢复\n\nAI建议：先进行简单的复习，帮助学生重新进入学习状态。');
+                    }
+                }, 3000); // 为了演示效果，实际应该是分钟
+            }
+        }
+
+        function generateQuiz() {
+            const options = prompt('AI测验生成器\n\n请选择生成方式:\n1. 基于课堂重点自动生成\n2. 基于学生困惑点定制\n3. 基于注意力分析调整难度\n\n请输入数字 1-3:', '1');
+            
+            if (options && ['1', '2', '3'].includes(options)) {
+                const strategies = {
+                    '1': '基于课堂重点',
+                    '2': '基于学生困惑点',
+                    '3': '基于注意力分析'
+                };
+                
+                alert(`📝 AI智能测验已生成\n\n生成策略: ${strategies[options]}\n题目数量: 5题\n预计用时: 8分钟\n\n特色功能:\n• 根据个人理解程度调整题目难度\n• 实时分析答题过程中的注意力变化\n• 自动生成个性化解析\n\n测验即将推送至学生设备...`);
+                
+                setTimeout(() => {
+                    alert('✅ AI测验推送成功\n\n当前状态:\n• 2名学生已开始作答\n• 平均用时: 预计6-10分钟\n• AI正在实时监控答题情况\n\n您可以在测验监控面板查看详细数据。');
+                }, 1000);
+            }
+        }
+
+        // =================== 课堂控制功能 ===================
+        
+        async function checkClassStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/api/class/current`);
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.session) {
+                    // 有活跃的课堂
+                    updateClassStatusUI(data.session, 'active');
+                } else {
+                    // 没有活跃的课堂
+                    updateClassStatusUI(null, 'inactive');
+                }
+            } catch (error) {
+                console.error('检查课堂状态失败:', error);
+                updateClassStatusUI(null, 'error');
+            }
+        }
+
+        function updateClassStatusUI(session, status) {
+            const statusElement = document.getElementById('classStatus');
+            const startBtn = document.getElementById('startClassBtn');
+            const endBtn = document.getElementById('endClassBtn');
+            const classInfo = document.getElementById('currentClassInfo');
+
+            if (status === 'active' && session) {
+                // 课堂进行中
+                statusElement.textContent = '课堂进行中';
+                statusElement.style.color = '#48bb78';
+                
+                startBtn.style.display = 'none';
+                endBtn.style.display = 'block';
+                classInfo.style.display = 'block';
+                
+                // 显示课堂信息
+                document.getElementById('currentClassName').textContent = session.class_name || '当前课程';
+                document.getElementById('currentClassStart').textContent = formatTime(session.start_time);
+                
+                // 计算持续时间
+                if (session.start_time) {
+                    const startTime = new Date(session.start_time);
+                    const now = new Date();
+                    const duration = Math.floor((now - startTime) / 1000 / 60);
+                    document.getElementById('currentClassDuration').textContent = `${duration}分钟`;
+                }
+                
+            } else if (status === 'inactive') {
+                // 没有活跃课堂
+                statusElement.textContent = '未开始';
+                statusElement.style.color = '#718096';
+                
+                startBtn.style.display = 'block';
+                endBtn.style.display = 'none';
+                classInfo.style.display = 'none';
+                
+            } else {
+                // 错误状态
+                statusElement.textContent = '状态异常';
+                statusElement.style.color = '#f56565';
+            }
+        }
+
+        async function startClass() {
+            try {
+                const className = prompt('请输入课程名称:', '计算机科学基础');
+                if (!className) return;
+
+                const teacherName = userInfo.real_name || '教师';
+                
+                startBtn = document.getElementById('startClassBtn');
+                startBtn.disabled = true;
+                startBtn.textContent = '开始中...';
+
+                const response = await fetch(`${API_BASE}/api/class/start`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        class_name: className,
+                        teacher_name: teacherName
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    alert(`✅ 课堂已开始!\n\n课程: ${className}\n教师: ${teacherName}\n开始时间: ${formatTime(data.timestamp)}`);
+                    checkClassStatus();
+                    loadClassHistory();
+                } else {
+                    alert(`❌ 开始课堂失败: ${data.message || '未知错误'}`);
+                }
+
+            } catch (error) {
+                console.error('开始课堂失败:', error);
+                alert('❌ 开始课堂失败，请检查网络连接');
+            } finally {
+                const startBtn = document.getElementById('startClassBtn');
+                startBtn.disabled = false;
+                startBtn.textContent = '▶️ 开始课堂';
+            }
+        }
+
+        async function endClass() {
+            if (!confirm('确定要结束当前课堂吗？\n\n结束后将停止收集注意力数据，并生成课堂报告。')) {
+                return;
+            }
+
+            try {
+                const endBtn = document.getElementById('endClassBtn');
+                endBtn.disabled = true;
+                endBtn.textContent = '结束中...';
+
+                const response = await fetch(`${API_BASE}/api/class/end`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    alert(`✅ 课堂已结束!\n\n结束时间: ${formatTime(data.timestamp)}\n\n课堂报告已生成，您可以在课堂历史中查看。`);
+                    checkClassStatus();
+                    loadClassHistory();
+                } else {
+                    alert(`❌ 结束课堂失败: ${data.message || '未知错误'}`);
+                }
+
+            } catch (error) {
+                console.error('结束课堂失败:', error);
+                alert('❌ 结束课堂失败，请检查网络连接');
+            } finally {
+                const endBtn = document.getElementById('endClassBtn');
+                endBtn.disabled = false;
+                endBtn.textContent = '⏹️ 结束课堂';
+            }
+        }
+
+        async function loadClassHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/api/class/sessions?limit=10&teacher_name=${encodeURIComponent(userInfo.real_name || '')}`);
+                const data = await response.json();
+                
+                const historyContainer = document.getElementById('classHistory');
+                
+                if (data.status === 'success' && data.sessions && data.sessions.length > 0) {
+                    let html = '';
+                    
+                    data.sessions.forEach(session => {
+                        const statusBadge = session.status === 'active' ? 
+                            '<span style="background: #48bb78; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.7rem;">进行中</span>' :
+                            '<span style="background: #718096; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.7rem;">已结束</span>';
+                        
+                        const duration = session.duration_minutes ? 
+                            `${session.duration_minutes}分钟` : 
+                            (session.status === 'active' ? '进行中' : '未知');
+                        
+                        html += `
+                            <div style="border-bottom: 1px solid #e2e8f0; padding: 0.75rem 0; cursor: pointer;" 
+                                 onclick="viewSessionDetails('${session.session_id}')">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                    <strong style="font-size: 0.9rem;">${session.class_name || '课程'}</strong>
+                                    ${statusBadge}
+                                </div>
+                                <div style="font-size: 0.8rem; color: #718096;">
+                                    <div>时间: ${formatTime(session.start_time)}</div>
+                                    <div>时长: ${duration} | 学生: ${session.student_count || 0}人</div>
+                                    ${session.avg_attention ? `<div>平均注意力: ${session.avg_attention}分</div>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    historyContainer.innerHTML = html;
+                } else {
+                    historyContainer.innerHTML = '<div style="text-align: center; color: #718096; padding: 2rem;">暂无课堂历史</div>';
+                }
+                
+            } catch (error) {
+                console.error('加载课堂历史失败:', error);
+                document.getElementById('classHistory').innerHTML = '<div style="text-align: center; color: #f56565; padding: 2rem;">加载失败</div>';
+            }
+        }
+
+        async function viewSessionDetails(sessionId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/class/session/${sessionId}`);
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.data) {
+                    const session = data.data.session_info;
+                    const stats = data.data;
+                    
+                    const details = `
+课堂详情
+
+课程名称: ${session.class_name || '未知'}
+教师: ${session.teacher_name || '未知'}
+开始时间: ${formatTime(session.start_time)}
+${session.end_time ? `结束时间: ${formatTime(session.end_time)}` : '状态: 进行中'}
+
+课堂统计:
+• 参与学生: ${stats.student_count}人
+• 数据记录: ${stats.total_records}条
+• 平均注意力: ${stats.avg_attention}分
+• 最高注意力: ${stats.max_attention}分
+• 最低注意力: ${stats.min_attention}分
+
+点击确定查看详细数据...
+                    `;
+                    
+                    if (confirm(details)) {
+                        // TODO: 打开详细的课堂数据分析页面
+                        console.log('课堂数据:', data.data);
+                        alert('详细数据分析页面开发中...');
+                    }
+                } else {
+                    alert('获取课堂详情失败');
+                }
+                
+            } catch (error) {
+                console.error('获取课堂详情失败:', error);
+                alert('获取课堂详情失败，请稍后重试');
+            }
+        }
+
+        function formatTime(timeStr) {
+            if (!timeStr) return '未知';
+            
+            try {
+                const date = new Date(timeStr);
+                return date.toLocaleString('zh-CN', {
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch (error) {
+                return timeStr;
+            }
+        }
+
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                sessionStorage.removeItem('sessionId');
+                sessionStorage.removeItem('userInfo');
+                window.location.href = '/login.html';
+            }
+        }
+
+        // 页面离开时清理定时器
+        window.addEventListener('beforeunload', function() {
+            if (refreshTimer) {
+                clearInterval(refreshTimer);
+            }
+        });
+    </script>
+</body>
+</html> 

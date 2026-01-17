@@ -1,0 +1,276 @@
+Mapper Version 1.2.2.1_B030 (NNIE_1.2) 19090610536402
+******************** begin parse prototxt to net process **********************
+kernel size: height*width is  [1*1].
+stride size: height*width is  [1*1].
+pad size: height*width is  [0*0].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [1*1].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [1*1].
+kernel size: height*width is  [3*3].
+stride size: height*width is  [2*2].
+pad size: height*width is  [0*0].
+******************** parse prototxt to net process end **********************
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 3, ch of last slice 0
+data slice num 2, ch per slice 2048, ch of last slice 3
+split info of layer conv1...
+kernel h 1, w 1
+kernel extent h 1, extent w 1
+total	channel	remainder
+3	3	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv2...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv3...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv4...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv5...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv6...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv7...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv8...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv9...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv10...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv11...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv12...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv13...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv14...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv15...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv16...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+info of kernel
+kernel:slice_num=1
+data:slice_num=1
+kernel slice num 2, ch per slice 32, ch of last slice 0
+data slice num 2, ch per slice 672, ch of last slice 32
+split info of layer conv17...
+kernel h 3, w 3
+kernel extent h 3, extent w 3
+total	channel	remainder
+32	32	0
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+nettype is not conv or deconv!
+ ControlBlockNode::setNodeVec function
+ControlBlockNode::genInstForLoopBegin function starts
+ControlBlockNode::genInstForLoopBegin function starts
+Compiler process complete!
+

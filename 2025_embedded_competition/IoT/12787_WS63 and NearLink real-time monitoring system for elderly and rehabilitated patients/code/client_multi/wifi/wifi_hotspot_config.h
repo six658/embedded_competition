@@ -1,0 +1,8 @@
+#ifndef WIFI_HOTSPOT_CONFIG_H
+#define WIFI_HOTSPOT_CONFIG_H
+
+
+#define CONFIG_WIFI_SSID "DESKTOP-HCGGTR9 3246"          
+#define CONFIG_WIFI_PWD "7g0}197D"     
+
+#endif  

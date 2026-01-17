@@ -1,0 +1,17 @@
+{
+  "_id": "admin_001",
+  "username": "admin",
+  "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+  "role": "admin",
+  "nickname": "系统管理员",
+  "email": "admin@greenhouse.com",
+  "avatar": "",
+  "status": "active",
+  "register_date": 1703001600000,
+  "register_ip": "127.0.0.1",
+  "last_login_date": 1703088000000,
+  "last_login_ip": "192.168.1.100",
+  "phone": "13800138000",
+  "created_by": "system",
+  "updated_date": 1703088000000
+}

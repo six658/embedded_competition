@@ -1,0 +1,23 @@
+<!--pages/main/main.wxml-->
+
+<image class = "helmet_pic" src="/image/warning/helmet.png"></image>
+
+<image class = "helmet" wx:if="{{all_off}}" src="/image/warning/all_off.png"></image>
+
+<image class = "helmet" wx:if="{{left_in}}" src="/image/warning/left_in.png"></image>
+
+<image class = "helmet" wx:if="{{left_45_in}}" src="/image/warning/left_45_in.png"></image>
+
+<image class = "helmet"  wx:if="{{right_45_in}}"src="/image/warning/right_45_in.png"></image>
+
+<image class = "helmet" wx:if="{{right_in}}" src="/image/warning/right_in.png"></image>
+
+<image class = "helmet" wx:if="{{right_out}}" src="/image/warning/right_out.png"></image>
+
+<image class = "helmet" wx:if="{{middle_out}}" src="/image/warning/middle_out.png"></image>
+
+<image class = "helmet" wx:if="{{left_out}}" src="/image/warning/left_out.png" ></image>
+
+<image class = "helmet" wx:if="{{all_on}}" src="/image/warning/all_in.png"></image>
+
+<!--view class="testwarn">行车不规范，亲人两行泪</view>

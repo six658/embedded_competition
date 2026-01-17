@@ -1,0 +1,148 @@
+/* pages/gps/gps.wxss */
+.page-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.container {
+  flex: 1;
+  padding: 20rpx;
+  overflow-y: auto;
+}
+
+.map-container {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.config-box {
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  margin-bottom: 25rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.input-label {
+  width: 120rpx;
+  color: #6A1B9A;
+  font-size: 28rpx;
+}
+
+.input {
+  flex: 1;
+  height: 80rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}
+
+.reconnect-btn {
+  background: #6A1B9A;
+  color: white;
+  border-radius: 8rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  margin-top: 10rpx;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding: 15rpx 25rpx;
+  background: white;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.status-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.status-dot.connected {
+  background: #4CAF50; /* 绿色 */
+}
+
+.status-dot.disconnected {
+  background: #F44336; /* 红色 */
+}
+
+.status-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.data-box {
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.data-row {
+  margin-bottom: 25rpx;
+}
+
+.data-label {
+  display: block;
+  color: #6A1B9A;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.data-value {
+  display: block;
+  color: #333;
+  font-size: 26rpx;
+  background: #f9f9f9;
+  padding: 15rpx;
+  border-radius: 8rpx;
+  word-break: break-all;
+}
+
+.coordinates-box {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25rpx;
+}
+
+.coordinate-item {
+  flex: 1;
+  text-align: center;
+  background: #EDE7F6;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin: 0 10rpx;
+}
+
+.coordinate-label {
+  display: block;
+  color: #6A1B9A;
+  font-size: 26rpx;
+  margin-bottom: 10rpx;
+}
+
+.coordinate-value {
+  display: block;
+  color: #333;
+  font-size: 32rpx;
+  font-weight: bold;
+}

@@ -1,0 +1,9 @@
+.page-container {
+  padding-top: 100rpx; /* 根据导航栏高度调整 */
+}
+
+.log-text {
+  color: #9C27B0;
+  font-size: 24rpx;
+  word-break: break-all;
+}

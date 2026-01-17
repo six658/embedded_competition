@@ -1,0 +1,50 @@
+/* pages/control/control.wxss */
+.control-root{
+  display: flex;
+  flex-direction: row;
+}
+.control-1{
+  display: flex;
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(224, 195, 252, 1) 0%, rgba(142, 197, 252, 1) 100%);
+  border-radius: 5px;
+  margin: auto;
+  margin-top: 170px;
+}
+.control-2{
+  display: flex;
+  margin: auto;
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(132, 250, 176, 1) 0%, rgba(143, 211, 244, 1) 100%);
+  border-radius: 5px;
+  margin-top: 170px;
+}
+.control-3{
+  display: flex;
+  margin: auto;
+
+}
+.control-4{
+  display: flex;
+  margin: auto;
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(161, 140, 209, 1) 0%, rgba(251, 194, 235, 1) 100%);
+  border-radius: 5px;
+  margin-top: 170px;
+}
+.control-5{
+  display: flex;
+  margin: auto;
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(252, 203, 144, 1) 0%, rgba(213, 126, 235, 1) 100%);
+  border-radius: 5px;
+  margin-top: 170px;
+}
+.control-6{
+  display: flex;
+  margin: auto;
+}

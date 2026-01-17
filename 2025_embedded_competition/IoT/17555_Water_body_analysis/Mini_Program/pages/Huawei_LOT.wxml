@@ -1,0 +1,58 @@
+<!--pages/Huawei_LOT.wxml-->
+<view class="header">
+  <image src="/images/logo.png" class="logo"></image>
+  <text class="title">水质监测</text>
+  <view class="status">
+    <text class="online-dot"></text>
+    <text>设备在线</text>
+  </view>
+</view>
+
+<!-- <view class="grid"> -->
+  <!-- 温度 -->
+  <!-- <view class="card temperature">
+    <view class="card-header">
+      <image src="/images/温度.png" class="icon"></image>
+      <text>温度</text>
+    </view>
+    <text class="value">{{temperature ? temperature + '℃' : '数据加载中...'}}</text>
+    <text class="time">更新于 {{time ? time : '---'}}</text>
+  </view> -->
+
+  <view class="grid">
+  <!-- 地理位置 -->
+  <view class="card location">
+    <view class="card-header">
+      <image src="/images/location.png" class="icon"></image>
+      <text>监测位置</text>
+    </view>
+    <text class="value location-value">{{location ? location : '定位中...'}}</text>
+    <text class="time location-time">更新于 {{time ? time : '---'}}</text>
+  </view>
+
+  
+</view>
+
+<view class="grid">
+<!-- pH值 -->
+  <view class="card ph">
+    <view class="card-header">
+      <image src="/images/PH.png" class="icon"></image>
+      <text>PH值</text>
+    </view>
+    <text class="value" style="{{PH && (PH < 7.5 || PH > 9.5) ? 'color:red' : ''}}">{{PH ? PH : '数据加载中...'}}</text>
+    <text class="hint">\n正常范围：7.5~9.5</text>
+  </view>
+</view>
+
+<!-- 浑浊度 -->
+<view class="card turbidity">
+    <view class="card-header">
+      <image src="/images/浑浊度.png" class="icon"></image>
+      <text>浑浊度</text>
+    </view>
+    <text class="value" style="{{turbidity && turbidity >= 1200 ? 'color:red' : ''}}">{{turbidity ? turbidity : '数据加载中...'}}</text>
+    <text class="hint">\n正常范围:&lt; 1200 </text>
+</view>
+
+<canvas canvas-id="lineCanvas" class="line-chart"/>

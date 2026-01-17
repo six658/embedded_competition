@@ -1,0 +1,127 @@
+/* 新增科技感渐变背景 */
+page {
+  background: linear-gradient(135deg, #f5f9ff 0%, #e6f2ff 100%);
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+/* 科技感卡片样式 */
+.tech-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16rpx;
+  box-shadow: 
+    0 8rpx 24rpx rgba(0, 102, 204, 0.1),
+    0 0 0 1rpx rgba(0, 102, 204, 0.05);
+  padding: 32rpx;
+  margin: 30rpx 0;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10rpx);
+}
+
+.tech-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8rpx;
+  height: 100%;
+  background: linear-gradient(to bottom, #0066ff, #00ccff);
+}
+
+/* 科技感标题 */
+.tech-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #0066cc;
+  text-align: center;
+  margin: 40rpx 0;
+  position: relative;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 102, 204, 0.2);
+}
+
+.tech-title::after {
+  content: "";
+  position: absolute;
+  bottom: -16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #0066ff, #00aaff);
+  border-radius: 3rpx;
+}
+
+/* 命令标题样式 */
+.command-title {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #003366;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.command-title::before {
+  content: "▶";
+  color: #0066ff;
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+
+.command-subtitle {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 32rpx;
+  padding-left: 24rpx;
+  border-left: 4rpx solid #00aaff;
+}
+/* 科技感按钮 */
+.tech-button {
+  background: linear-gradient(135deg, #0066ff 0%, #00aaff 100%);
+  color: white;
+  border-radius: 12rpx;
+  padding: 24rpx 32rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(0, 102, 204, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all 0.3s;
+  margin-top: 20rpx;
+}
+
+.tech-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 102, 204, 0.3);
+  background: linear-gradient(135deg, #0055dd 0%, #0099ff 100%);
+}
+
+.button-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+/* Token显示区域 */
+.tech-token-display {
+  background: rgba(0, 102, 204, 0.08);
+  border-radius: 8rpx;
+  padding: 24rpx;
+  margin: 24rpx 0;
+  font-family: 'Courier New', monospace;
+  color: #003366;
+  font-size: 28rpx;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+}
+
+.token-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+  opacity: 0.7;
+}

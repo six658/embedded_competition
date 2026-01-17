@@ -1,0 +1,17 @@
+import("//build/lite/config/component/lite_component.gni")
+lite_component("app") {
+ 
+    features = [
+       "examples:oled_test",
+       "libm_port:libm_port",
+       "ssd1306:oled_ssd1306",
+       "High:UartDemo_Entry",
+       "gps:uart_control",
+       "nfc_demo:nfc_test",
+       "wifi_config:wifi_config",
+       "udp:udp_demo",
+       "heartdemo:heartrate_demo",
+       "mpu6050:mpu6050_demo",
+    ]
+ 
+}

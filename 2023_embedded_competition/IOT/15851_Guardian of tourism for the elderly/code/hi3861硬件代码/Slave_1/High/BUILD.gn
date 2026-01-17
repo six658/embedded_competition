@@ -1,0 +1,16 @@
+static_library("UartDemo_Entry") {
+    sources = [
+        "hal_iot_gpio_ex.c",
+        "uart2.c",
+    ]
+
+    include_dirs = [
+        "../mpu6050",
+        "../wifi_config",
+       "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//device/soc/hisilicon/hi3861v100/hi3861_adapter/hals/communication/wifi_lite/wifiservice",
+        "//device/soc/hisilicon/hi3861v100/hi3861_adapter/kal",
+    ]
+}

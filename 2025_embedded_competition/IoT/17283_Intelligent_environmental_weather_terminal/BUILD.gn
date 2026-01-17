@@ -1,0 +1,18 @@
+static_library("Project"){
+    sources=[
+        "Project.c",
+        "Environment.c",
+        "Oled.c",
+        "Weather.c",
+        "Uart.c",
+        "DS3231.c"
+    ]
+    include_dirs=[
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//foundation/communication/wifi_lite/interfaces/wifiservice",
+        "//third_party/cJSON",
+        "//vendor/one/hi3861/common/bsp/include",
+    ]
+}

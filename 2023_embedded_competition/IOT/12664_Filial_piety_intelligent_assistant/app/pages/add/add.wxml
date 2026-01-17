@@ -1,0 +1,61 @@
+<van-nav-bar
+  title="孝心智能助手"
+  left-text="药品管理"
+  left-arrow
+  bind:click-left="onClickLeft"
+/>
+
+<form>
+  <view class="cu-form-group margin-top">
+    <view class="title" style="font-family:Arial, Helvetica, sans-serif;font-size:20px;font-weight:bold">药品信息</view>
+  </view>
+  <view class="cu-form-group">
+    <view class="title">名称</view>
+    <input style='text-align:right' placeholder="请输入药品名称" placeholder-style='text-align:right' bindinput="handleInput" data-field="name" value="{{formData.name}}"></input>
+  </view>
+  <view class="cu-form-group">
+    <view class="title">用法用量</view>
+    <input style='text-align:right' placeholder="请输入用法用量" placeholder-style='text-align:right' bindinput="handleInput" data-field="dosage" value="{{formData.dosage}}"></input>
+  </view>
+  <view class="cu-form-group">
+  <view class="title">存放药箱</view>
+  <picker bindchange="handlePickerChange" value="{{ formData.box }}" range="{{ picker }}" data-field="box">
+    <view class="picker">
+      {{ picker[formData.box] }}
+    </view>
+  </picker>
+</view>
+  <view class="cu-form-group">
+    <view  class="title">药品数量</view>
+    <input placeholder="请输入药品数量" style='text-align:right' placeholder-style='text-align:right' bindinput="handleInput" data-field="quantity"value="{{formData.quantity}}"></input>
+  </view>
+  <view class="cu-form-group">
+  <view class="title">有效日期</view>
+  <picker mode="date" value="{{ formData.date }}" start="2023-7-10" end="2043-07-10" bindchange="handleDateChange" data-field="date">
+    <view class="picker">
+      {{ formData.date }}
+    </view>
+  </picker>
+</view>
+
+  <view class="cu-form-group align-start">
+    <view class="title">适应症</view>
+    <textarea maxlength="-1" disabled="{{modalName!=null}}" bindinput="handleTextareaInput" data-field="indication" placeholder="请输入药品适应症" value="{{formData.indication}}"></textarea>
+  </view>
+  <view class="cu-form-group margin-top">
+    <view class="title" style="font-family:Arial, Helvetica, sans-serif;font-size:20px;font-weight:bold">备注</view>
+  </view>
+  <view class="cu-form-group align-start">
+    <textarea maxlength="-1" disabled="{{modalName!=null}}" bindinput="handleTextareaInput" data-field="remark" placeholder="备注药品其他信息" value="{{formData.remark}}"></textarea>
+  </view>
+</form>
+<view class="container">
+  <view class="floating-button">
+    <van-button round icon="plus" type="info" bindtap="add">完成</van-button>
+  </view>
+</view>
+
+<van-toast id="van-toast" />
+
+
+

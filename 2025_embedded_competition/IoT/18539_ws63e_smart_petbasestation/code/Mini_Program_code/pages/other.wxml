@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="title">历史记录</view>
+  <scroll-view class="scroll-area" scroll-y="true">
+    <block wx:for="{{historyList}}" wx:key="index">
+      <view class="record-card">
+        <text class="time">{{item.time}}</text>
+
+        <view wx:if="{{item.type === 'shadow'}}">
+  <text>【设备数据】</text>
+  <text>温度: {{item.temp}} ℃</text>
+  <text>湿度: {{item.humi}} %</text>
+  <text>LED: {{item.led_state}}</text>
+  <text>步数: {{item.step_count}}</text>
+  <text>重量: {{item.weight_kg}} kg</text>
+  <text>水位: {{item.water_level_cm}} cm</text>
+  <text>额外温度: {{item.wendu}} ℃</text>
+  <text>光照强度: {{item.light_value}}</text>
+  <text>家庭状态: {{item.ir_status}}</text>
+</view>
+
+        <view wx:elif="{{item.type === 'command'}}">
+          <text>【命令下发】 命令: {{item.command}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

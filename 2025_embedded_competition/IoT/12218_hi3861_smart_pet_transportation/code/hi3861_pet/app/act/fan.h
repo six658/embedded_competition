@@ -1,0 +1,2 @@
+void fano();
+void fanc();

@@ -1,0 +1,7 @@
+set(SOURCES "${SOURCES}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/sle_client.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/wifi_connect.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ssd1306_fonts.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ssd1306.c"
+
+    PARENT_SCOPE)

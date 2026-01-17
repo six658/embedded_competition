@@ -1,0 +1,40 @@
+/* packageComponent/pages/sports11/sports11.wxss */
+button{
+  margin: 20px 0;
+}
+.text-box{
+  margin-bottom: 35px;
+  padding: 0px 0;
+  display: flex;
+  min-height: 150px;
+  background-color:  var(--weui-BG-1);
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  font-size: 15px;
+  color: #353535;
+  line-height: 2em;
+}
+.number-box{
+  margin-bottom: 0px;
+  padding: 0px 0;
+  display: flex;
+  min-height: 15px;
+  background-color:  var(--weui-BG-1);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 16px;
+  color: #353535;
+  line-height: 2em;
+}
+
+progress{
+  width: 100%;
+}
+.progress-box{
+  display: flex;
+  height: 25px;
+  margin-bottom: 0px;
+  padding: 0px 20px
+}

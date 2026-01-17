@@ -1,0 +1,181 @@
+<view style="display:flex; flex-direction:column; align-items:center;">
+  <image style="width:200px; height:60px;" src="../../image/Themiseyes.png" mode="cover"></image>
+</view>
+
+<view class="body">
+  <view style="font-weight: bold;">
+    设备信息
+  </view>
+  <text>\n</text>
+  <view class="box">
+    <view class="cell">
+      <view class="status-left">赞助公司</view>
+      <!--<view class="status-right">{{productId}}</view>-->
+      <view class="status-right">华为海思</view>
+    </view>
+    <view class="cell">
+      <view class="status-left">项目名称</view>
+      <!--<view class="status-right">{{deviceName}}</view>-->
+      <view class="status-right">Themis eyes</view>
+    </view>
+  </view>
+
+  <text>\n</text>
+
+  <form bindsubmit="">
+<!--
+    <view style="display:flex; flex-direction:row; justify-content: space-between;">
+      <view style="font-weight: bold;">
+        云函数
+      </view>
+      <view>
+        <switch name="Cloudflag" data-item="Cloudflag" checked="{{app.globalData.Cloudflag}}" bindchange="switchChange"/>
+      </view>
+    </view>
+    -->
+          <!--
+    <view class="box">
+    -->
+      <view class="cell">
+        <view>语音播报</view>
+        <view>
+          <!--
+                    <switch name="motor" data-item="motor" checked="{{stateReported.motor}}" bindchange="switchChange"/>
+          -->
+          <switch name="motor" data-item="motor" bindchange="switchChange"/>
+        </view>
+      </view>
+  
+      
+        <!-- <view>风扇</view> -->
+        <!-- <view>
+          <switch name="motor" data-item="motor" checked="{{stateReported.motor}}" bindchange="switchChange"/>
+        </view> -->
+
+
+      <view class="cell">
+        <view class="left">识别结果</view>
+        <view class="right">分类
+          {{stateReported.light}}
+        </view>
+        <!--<view class="unit">℃</view>-->
+      </view>
+
+
+
+<!--0-----未检测到人脸
+    1-----已佩戴口罩
+    2-----未佩戴口罩
+    3-----佩戴口罩不规范
+
+  
+-->
+
+<text>\n</text>
+<text>\n</text>
+
+
+
+    <view class="cell">
+      <view class="center">
+        <view wx:if="{{stateReported.light < 1}}">
+          <view class="postion">
+          <view class="font-setting0">未检测到目标</view>
+          </view>
+          <!--
+          <cover-view class="cover-view">
+            <cover-view class="container">
+              <cover-view class="flex-wrp" style="flex-direction:row;">
+                <cover-view class="flex-item demo-text-1">
+                </cover-view>
+              </cover-view>
+            </cover-view>
+          </cover-view>
+          -->
+        </view>
+
+        <view wx:elif="{{stateReported.light < 2}}"> 
+          <view class="postion">
+          <view class="font-setting1">已佩戴口罩</view>
+          </view>
+        </view>
+
+        <view wx:elif="{{stateReported.light < 3}}"> 
+          <view class="postion">
+          <view class="font-setting2">未佩戴口罩</view>
+          </view>
+          <!--
+          <cover-view class="cover-view">
+            <cover-view class="container">
+              <cover-view class="flex-wrp" style="flex-direction:row;">
+                <cover-view class="flex-item demo-text-2">
+                </cover-view>
+              </cover-view>
+            </cover-view>
+          </cover-view>
+          -->
+        </view>
+
+        <view wx:elif="{{stateReported.light < 4}}"> 
+          <view class="postion">
+          <view class="font-setting3">口罩佩戴异常</view>
+          </view>
+          <!--
+          <cover-view class="cover-view">
+            <cover-view class="container">
+              <cover-view class="flex-wrp" style="flex-direction:row;">
+                <cover-view class="flex-item demo-text-2">
+                </cover-view>
+              </cover-view>
+            </cover-view>
+          </cover-view>
+          -->
+        </view>
+        
+<!--
+        <view wx:elif="{{stateReported.light < 10}}"> 
+          <view class="postion">
+          <view class="font-setting9">Taurus未连接</view>
+          </view>
+
+          
+        </view>
+        -->
+      
+        <view wx:else>  
+          <view class="postion">
+          <view class="font-setting0">未检测到目标</view>
+          </view>
+        <!--
+          <cover-view class="cover-view">
+            <cover-view class="container">
+              <cover-view class="flex-wrp" style="flex-direction:row;">
+                <cover-view class="flex-item demo-text-3">
+                </cover-view>
+              </cover-view>
+            </cover-view>
+          </cover-view>
+          -->
+        </view>
+      </view>
+    </view>
+
+
+      <!--
+      <view class="cell">
+        <view class="left">湿度</view>
+        <view class="right">
+          {{stateReported.humidity}}
+        </view>
+        <view class="unit">%</view>
+      </view>
+      <view class="cell">
+        <view class="left">光照强度</view>
+        <view class="right">{{stateReported.light_intensity}}</view>
+        <view class="unit">lux</view>
+      </view>
+      -->
+ <!-- </view>-->  
+  </form>
+</view>
+

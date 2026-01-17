@@ -1,0 +1,30 @@
+# 数据库配置
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=123456
+DB_NAME=LLM_Teach_assist
+DB_PORT=3306
+
+# 服务器配置
+SERVER_HOST=0.0.0.0
+SERVER_PORT=8081
+
+# 日志配置
+LOG_LEVEL=INFO
+LOG_FILE=/tmp/teachas_access.log
+
+# 数据存储配置
+DATA_FILE=/tmp/teachas_data.json
+BACKUP_DIR=/tmp/teachas_backup
+
+# 消息限制
+MAX_MESSAGES=1000
+MAX_CONVERSATION_LENGTH=100
+
+# 安全配置 (用逗号分隔多个IP)
+ALLOWED_IPS=
+ENABLE_AUTH=False
+
+# API配置
+API_PREFIX=/api/v1
+ENABLE_CORS=True 

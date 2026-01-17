@@ -1,0 +1,88 @@
+<!-- 弹窗组件 -->
+<!-- NFC配网设置 -->
+<van-action-sheet 
+  show="{{ nfc_show }}" 
+  title="NFC配网设置"
+  bind:close="bind_wifi_nfc_button"
+  bind:select="bind_wifi_nfc_button">
+  <!-- 嵌套弹窗的布局 -->
+  <view class="nfc-root">
+    <view class="nfc-left-wrapper">
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi名称:</text> 
+        <input bindinput="bind_wifi_ssid_Input" placeholder="请输入WiFi名称"/>
+      </view>
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi密码:</text>
+        <input bindinput="bind_wifi_passwd_Input" placeholder="请输入WiFi密码"/>
+      </view>
+    </view>
+    <view class="nfc-right-wrapper">
+      <button style="width: 120%;" bindtap="bind_wifi_start_set_button" >开始配置</button>
+    </view>
+  </view>
+</van-action-sheet>
+
+<!-- 主体组件 -->
+<view class="root">
+  <view class="body-wrapper">
+    <view class="title-wrapper">
+        <!-- 标题和NFC配网按钮 自定义NFC弹窗-->
+        <text>设备网络连接状态：{{ status.device_online }}</text>
+        <button type="primary" bindtap="bind_wifi_nfc_button" >NFC配网</button>
+    </view>
+
+    <!----------------------------------- 水体模块的设置 （需要改动,水体这一块后面找个水滴的图片补上然后记得调色块以及大小！！！！！！）----------------------------------->
+    <view class="body-timer-wrapper" bindtap="bind_check_water_condition">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">水体情况</text>
+          <view wx:if="{{sensor.temp <25 &&sensor.temp > 13}}">温度正常</view>
+          <view wx:else style="color : red;">温度异常</view>
+          <view wx:if="{{status.motor == true}}">造浪机已开启</view>
+          <view wx:else>造浪机未开启</view>    
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 50px; height: 50px; margin-top: 8px; margin-right: 10px;" src="../image/water_condition.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <!----------------------------------- 鱼类模块的设置 ----------------------------------->
+    <view class="body-timer-wrapper" bindtap="bind_check_fish_condition">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">鱼类情况</text>
+          <view wx:if="{{status.fish_condition}}">一切正常</view>
+          <view wx:else style="color : red;">有鱼死亡或生病！！！</view>  
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 50px; height: 50px; margin-top: 8px; margin-right: 10px;" src="../image/fish_condition.png"></image>
+        </view>
+      </view>
+    </view> 
+
+    <!----------------------------------- 光照模块的设置 ----------------------------------->
+    <view class="body-timer-wrapper" bindtap="bind_check_light_condition">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">光照情况</text>
+          <text style="font-size: 15px;">LED灯档位：{{sensor.lednum}}</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 50px; height: 50px; margin-top: 8px; margin-right: 10px;" src="../image/light_condition.png"></image>
+        </view>
+      </view>
+    </view>   
+    
+    
+
+  </view>
+</view>
+

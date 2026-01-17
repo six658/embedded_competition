@@ -1,0 +1,9 @@
+.\objects\slab.o: ..\rt-thread\src\slab.c
+.\objects\slab.o: ..\rt-thread\include\rthw.h
+.\objects\slab.o: ..\rt-thread\include\rtthread.h
+.\objects\slab.o: ..\rt-thread\bsp\rtconfig.h
+.\objects\slab.o: ..\rt-thread\include\rtthread.h
+.\objects\slab.o: ..\rt-thread\include\rtdebug.h
+.\objects\slab.o: ..\rt-thread\include\rtdef.h
+.\objects\slab.o: F:\stm32\software\Keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+.\objects\slab.o: ..\rt-thread\include\rtservice.h

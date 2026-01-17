@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 实时数据区 -->
+  <view class="data-section">
+    <view class="section-header">
+      <text class="title-data">实时数据</text>
+    </view>
+    <view class="section-content">
+      <view class="grid-area">
+        <view class="grid-card">
+          <text class="label">🌡 家庭温度</text>
+          <text class="value">{{temp}} ℃</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">💧 家庭湿度</text>
+          <text class="value">{{humi}} %</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">💡 LED 状态</text>
+          <text class="value">{{led_state}}</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">🐈 宠物运动步数</text>
+          <text class="value">{{136}}</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">⚖ 粮食重量</text>
+          <text class="value">{{weight_kg}} g</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">🌊 水量</text>
+          <text class="value">{{0.5*water_level_cm-900}} ml</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">😽 宠物温度</text>
+          <text class="value">{{29.3}} ℃</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">💡 环境亮度</text>
+          <text class="value">{{light_value}}</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">👮 状态检测</text>
+          <text class="value">{{ir_status}}</text>
+        </view>
+        <view class="grid-card">
+          <text class="label">⏰ 更新时间</text>
+          <text class="value">{{update_time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作控制区 -->
+  <view class="control-section">
+    <view class="section-header">
+      <text class="title-control">操作控制</text>
+    </view>
+    <view class="section-content">
+      <view class="grid-area">
+        <view class="grid-btn" bindtap="touchBtn_gettoken">设备重连</view>
+        <view class="grid-btn" bindtap="touchBtn_getshadow">立即刷新数据</view>
+        <view class="grid-btn" bindtap="touchBtn_setCommand">下发命令</view>
+        <view class="grid-btn" bindtap="touchBtn_goOther">历史数据</view>
+      </view>
+    </view>
+  </view>
+</view>

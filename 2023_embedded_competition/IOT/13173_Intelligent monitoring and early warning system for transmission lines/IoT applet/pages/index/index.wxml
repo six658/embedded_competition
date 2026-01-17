@@ -1,0 +1,96 @@
+<!-- index.wxml -->
+<view class="container">
+  <view class="section">
+    <view class="title">室内设备：</view>
+    <view class="data">
+      <view class="item">
+        <view class="label">电压：</view>
+        <view class="value">{{Voltage_zy_wifi/100}} V</view>
+      </view>
+      <view class="item">
+        <view class="label">电流：</view>
+        <view class="value">{{Current_zy_wifi/1000}} A</view>
+      </view>
+      <view class="item">
+        <view class="label">风速：</view>
+        <view class="value">{{Wind_velocity_zy_wifi/100}} m/s</view>
+      </view>
+      <view class="item">
+        <view class="label">环境温度：</view>
+        <view class="value">{{Temp_zy_wifi}} ℃</view>
+      </view>
+      <view class="item">
+        <view class="label">环境湿度：</view>
+        <view class="value">{{Humi_zy_wifi}} %</view>
+      </view>
+      <view class="item">
+        <view class="label">报警状态：</view>
+        <view class="value">{{Alarm_zy_wifi}} </view>
+      </view>
+      <view class="item">
+        <view class="label">导线测温点1：</view>
+        <view class="value">{{Temp_01_zy_wifi}} ℃</view>
+      </view>
+      <view class="item">
+        <view class="label">导线测温点2：</view>
+        <view class="value">{{Temp_02_zy_wifi}} ℃</view>
+      </view>
+      <view class="item">
+        <view class="label">线路状态：</view>
+        <view class="value">{{Line_status_zy_wifi}} </view>
+      </view>
+      <view class="item">
+        <view class="label">功率：</view>
+        <view class="value">{{Power_zy_wifi}} W</view>
+      </view>
+    </view>
+  </view>
+  <view class="section">
+    <view class="title">室外设备：</view>
+    <view class="data">
+      <view class="item">
+        <view class="label">电压：</view>
+        <view class="value">{{Voltage_zy_nb_iot}} V</view>
+      </view>
+      <view class="item">
+        <view class="label">电流：</view>
+        <view class="value">{{Current_zy_nb_iot}} A</view>
+      </view>
+      <view class="item">
+        <view class="label">输出电压：</view>
+        <view class="value">{{Out_Voltage_zy_nb_iot}} V</view>
+      </view>
+      <view class="item">
+        <view class="label">环境温度：</view>
+        <view class="value">{{Temp_zy_nb_iot}} ℃</view>
+      </view>
+      <view class="item">
+        <view class="label">环境湿度：</view>
+        <view class="value">{{Humi_zy_nb_iot}} %</view>
+      </view>
+      <view class="item">
+        <view class="label">报警状态：</view>
+        <view class="value">{{Alarm_zy_nb_iot}} </view>
+      </view>
+      <view class="item">
+        <view class="label">导线测温点1：</view>
+        <view class="value">{{Temp_01_zy_nb_iot}} ℃</view>
+      </view>
+      <view class="item">
+        <view class="label">导线测温点2：</view>
+        <view class="value">{{Temp_02_zy_nb_iot}} ℃</view>
+      </view>
+      <view class="item">
+        <view class="label">线路状态：</view>
+        <view class="value">{{Line_status_zy_nb_iot}} </view>
+      </view>
+      <view class="item">
+        <view class="label">功率：</view>
+        <view class="value">{{Power_zy_nb_iot}} W</view>
+      </view>
+    </view>
+  </view>
+  <view class="button-container">
+    <button class="button" bindtap="login_token">连接输电线路检测系统</button>
+  </view>
+</view>

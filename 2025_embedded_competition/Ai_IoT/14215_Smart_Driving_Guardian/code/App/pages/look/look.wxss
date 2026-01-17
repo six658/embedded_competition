@@ -1,0 +1,127 @@
+/* 页面容器 */
+.page-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 自定义导航栏 */
+.custom-navbar {
+  width: 100%;
+  height: 44px; /* 标准导航栏高度 */
+  background-color: #1296db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar-title {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* 地图容器 */
+.map-container {
+  flex: 1;
+  width: 100%;
+  position: relative;
+}
+
+map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 其他样式保持不变... */
+.route-panel {
+  position: absolute;
+  bottom: 20rpx;
+  left: 20rpx;
+  right: 20rpx;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.route-info {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.info-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 15rpx;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.route-btn {
+  flex: 1;
+  margin: 0 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  background-color: #1296db;
+  color: white;
+  border-radius: 8rpx;
+}
+
+.route-btn.refresh {
+  background-color: #4CAF50;
+}
+
+.nav-btn-container {
+  position: absolute;
+  bottom: 40rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240rpx;
+  height: 80rpx;
+  background-color: #1296db;
+  color: white;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.nav-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+}
+
+/* 高德地图控件样式 */
+.amap-logo, .amap-copyright {
+  display: none !important;
+}

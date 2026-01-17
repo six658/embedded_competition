@@ -1,0 +1,21 @@
+.container {
+  padding: 40rpx;
+  font-size: 36rpx;
+}
+
+canvas {
+  border: 1px solid #ccc;
+  margin-top: 20rpx;
+}
+
+.tooltip {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #ffff;
+  /* 移除方框符号 */
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  max-width: 300rpx;
+  z-index: 999;
+}

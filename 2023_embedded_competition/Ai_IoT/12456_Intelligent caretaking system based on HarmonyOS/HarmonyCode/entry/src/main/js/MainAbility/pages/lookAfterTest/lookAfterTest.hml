@@ -1,0 +1,21 @@
+<div class="container">
+    <text style="font-size: 30fp; border-top: 1px solid  #dedece;" >您在家庭智能看护系统中最注重什么？（单选）</text>
+   <div style="flex-wrap: wrap; justify-content: center;"  >
+       <toggle class="tog-css" for="{{importance}}"
+               value="{{$item.name}}" 
+               checked="{{$item.isCheck}}"
+               @change="setImportance($idx)"
+               ></toggle>
+   </div>
+    <text style="font-size: 30fp; border-top: 1px solid  #dedece;" >您对该智能看护系统的建议反馈（多选）</text>
+    <div style="flex-wrap: wrap; justify-content: center;"  >
+        <toggle class="tog-css" for="{{reimportance}}"
+                value="{{$item.name}}"
+                checked="{{$item.isCheck}}"
+                @change="setRe($idx)"
+                ></toggle>
+    </div>
+    <text style="font-size: 20fp;">详细建议</text>
+    <textarea style="font-size: 30px; border-top: 1px solid  #dedece; width: 80%; height: 200fp;" onchange="onChangetxt"  ></textarea>
+    <button type="capsule"  value="提交反馈" @click="onSubmit"></button>
+</div>

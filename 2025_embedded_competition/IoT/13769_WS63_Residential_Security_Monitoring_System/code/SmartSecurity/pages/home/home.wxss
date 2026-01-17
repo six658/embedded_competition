@@ -1,0 +1,378 @@
+
+.body-status-wrapper{
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 60rpx;
+  margin-top: 60rpx;
+}
+
+.body-timer-wrapper{
+  display: flex;
+  justify-content: space-around;
+  height: 110rpx;
+  margin-top: 30rpx;
+  margin-bottom: 30rpx;
+}
+.body-timer-style{
+  width: 300rpx;
+  height: 110rpx; 
+  background-color: #ffffff;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, .5);
+  border-radius: 10rpx;
+  display: flex;
+  justify-content: space-between;
+}
+.body-timer-left{
+  display:flex;
+  margin:auto;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column; /* 垂直方向对齐 */
+}
+.body-set-slider-wrapper{
+  display: flex;
+  justify-content: space-between;
+  width: 675rpx;
+  height: 110rpx;
+  margin-bottom: 30rpx;
+  margin-left: 38rpx;
+  background-color: #ffffff;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, .5);
+  border-radius: 5px;
+}
+.body-set-slider-left{
+  display:flex;
+  margin-left: 36rpx;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column; /* 垂直方向对齐 */
+}
+
+.nfc-root{
+  height: 130px;
+  margin-bottom: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  padding-top: 5px;
+}
+
+.nfc-wifi-wrapper{
+  display: flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-direction:row; /* 水平方向对齐 */
+  margin-right: 100px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  padding: 5px 5px 5px 5px;
+  background-color: rgb(250, 240, 240);
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, .5);
+  border-radius: 5px;
+}
+.nfc-right-wrapper{
+  display: flex;
+  margin-top: 10px;  
+  padding-left: 225px;
+}
+/* 灯光控制区域样式 */
+.light-control-wrapper {
+  margin: 15px;
+  padding: 10px;
+  background-color: #f8f8f8;
+  border-radius: 5px;
+}
+
+.light-control-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.light-control-item slider {
+  flex: 1;
+  margin: 0 10px;
+}
+
+/* 温湿度传感器数据显示样式 */
+.sensor-data-wrapper {
+  display: flex;
+  justify-content: space-around;
+  margin: 15px 0;
+  padding: 15px;
+  background-color: #f7f7f7;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sensor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 45%;
+}
+
+.sensor-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+}
+
+.sensor-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.sensor-label {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* 温度异常样式 */
+.high-temp {
+  color: #e74c3c;
+}
+
+.low-temp {
+  color: #3498db;
+}
+
+/* 灯光控制面板样式 */
+.light-control-panel {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+}
+
+.light-control-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.control-label {
+  width: 60px;
+  font-size: 16px;
+  color: #333;
+}
+
+.control-value {
+  width: 80px;
+  text-align: right;
+  font-size: 14px;
+  color: #666;
+}
+
+/* 调整滑块样式 */
+slider {
+  flex: 1;
+  margin: 0 10px;
+}
+
+/* 地址设置区域整体 */
+.address-setting {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 12px 0;
+  padding: 8px 12px;
+  background: #f7f8fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #f0f1f2;
+}
+.address-setting input {
+  flex: 1;
+  margin-left: 8px;
+  padding: 6px 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  font-size: 16px;
+  background: #fff;
+}
+.address-setting button {
+  margin-left: 10px;
+  background: #1989fa;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+.fire-alert-bar {
+  width: 100%;
+  background: #ff4d4f;
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 0;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  letter-spacing: 2px;
+  box-shadow: 0 2px 8px #ffb3b3;
+  animation: fire-blink 1s infinite alternate;
+}
+@keyframes fire-blink {
+  from { opacity: 1; }
+  to { opacity: 0.7; }
+}
+.sensor-data-wrapper {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+.sensor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sensor-label {
+  font-size: 16px;
+  color: #888;
+}
+.sensor-value {
+  font-size: 22px;
+  color: #333;
+  margin-top: 4px;
+}
+.upload-location-btn-wrapper {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 40rpx;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+.upload-location-btn {
+  width: 220rpx;
+  height: 80rpx;
+  background: #1989fa;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 40rpx;
+  box-shadow: 0 4px 16px rgba(25,137,250,0.18);
+  border: none;
+}
+.location-modal-mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.location-modal {
+  width: 80vw;
+  background: #fff;
+  border-radius: 12px;
+  padding: 32rpx 24rpx 24rpx 24rpx;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+.modal-title {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+.modal-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+.modal-item text {
+  width: 80rpx;
+  font-size: 16px;
+  color: #333;
+}
+.picker-view {
+  padding: 8rpx 0 8rpx 12rpx;
+  color: #666;
+  border-bottom: 1px solid #eee;
+  min-width: 180rpx;
+}
+.modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18rpx;
+}
+.modal-btns button {
+  margin-left: 18rpx;
+}
+.fire-alert-bar {
+  width: 100%;
+  background: #ff4d4f;
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 0;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  letter-spacing: 2px;
+  box-shadow: 0 2px 8px #ffb3b3;
+  animation: fire-blink 1s infinite alternate;
+}
+@keyframes fire-blink {
+  from { opacity: 1; }
+  to { opacity: 0.7; }
+}
+/* 漏水 */
+.leak-status-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  margin: 10px 0 0 0;
+  padding: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  height: 40px;
+  background: #fff;
+}
+
+.leak-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.leak-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* 默认居中 */
+}
+
+.leak-inner-icon {
+  justify-content: flex-start !important; /* 让图标靠左 */
+  padding-left: 0; /* 可微调 */
+}
+
+.leak-label {
+  color: #6c6c6c;
+  font-size: 20px;
+  text-align: center;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.leak-status-text {
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+  line-height: 0.0;
+}
+
+.sensor-icon {
+  width: 28px;
+  height: 28px;
+}

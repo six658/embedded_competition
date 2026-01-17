@@ -1,0 +1,20 @@
+<van-nav-bar
+  title="孝心智能助手"
+  left-text="药品管理"
+  left-arrow
+  bind:click-left="onClickLeft"
+/>
+
+<van-cell-group inset>
+    <view wx:for="{{medicine}}" wx:key="index">
+  <van-cell title="{{item}}" is-link />
+    </view>
+</van-cell-group>
+
+<view class="container">
+<view class="floating-button">
+    <van-button round icon="plus" type="info" bindtap="add">添加药品</van-button>
+  </view>
+</view>
+
+

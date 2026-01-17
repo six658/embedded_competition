@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        /* 自定义悬浮入口的位置 */
+        #position_demo {
+            position: absolute;
+            right: 50px;
+            bottom: 150px;
+        }
+    </style>
+</head>
+<body>
+
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.10/libs/cn/index.js"></script>
+<script>
+  new CozeWebSDK.WebChatClient({
+    config: {
+      bot_id: '7510845203977093155',//智能体的 ID
+    },
+    componentProps: {
+      title: 'Coze',
+    },
+    auth: {//表示鉴权方式
+      type: 'token',
+      token: '{{ data }}',//正式上线时建议通过 OAuth 实现鉴权逻辑，并将获取的 OAuth 访问密钥填写在此处
+      onRefreshToken: function () {
+        return '{{ data }}'
+      }
+    },
+    ui: {
+      chatBot:{
+        title: '扣子营养师',
+        uploadable: true,
+        width: 390
+      }
+
+    }
+  });
+</script>
+
+</body>
+</html>

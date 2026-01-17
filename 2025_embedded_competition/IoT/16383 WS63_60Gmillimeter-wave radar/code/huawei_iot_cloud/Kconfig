@@ -1,0 +1,15 @@
+config WIFI_NAME
+    string
+    prompt "set the value of WIFI_NAME."
+    default "lzj"
+    depends on ENABLE_CLOUD
+    help
+        This option means the WIFI_NAME.
+
+    config WIFI_PASSWORD
+    string
+    prompt "set the value of WIFI_PASSWORD."
+    default "12345678"
+    depends on ENABLE_CLOUD
+    help
+        This option means the WIFI_PASSWORD.

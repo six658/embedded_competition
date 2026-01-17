@@ -1,0 +1,139 @@
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #aae0f8 0%, #2438ee 100%);
+  padding: 20rpx;
+}
+
+.record-detail {
+  margin: 40rpx;
+  padding: 30rpx;
+  background: #fff;
+  border-radius: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.record-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-text {
+  flex: 1;
+  margin-right: 30rpx;
+}
+
+.record-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+
+.record-duration::before {
+  content: "⏱️";
+  margin-right: 8rpx;
+  opacity: 0.8;
+}
+.audio-controls {
+  display: flex;
+  align-items: center;
+}
+
+.control-btn {
+  width: 80rpx;
+  height: 80rpx;
+  padding: 15rpx;
+  border-radius: 50%;
+  background:radial-gradient(circle,#52f09e,rgb(153, 247, 218)) ;
+  box-shadow: 0 4rpx 8rpx rgba(101, 110, 109, 0.1);
+  transition: all 0.3s ease;
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.edit {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20rpx;
+  margin: 30rpx 0;
+}
+
+.zhuan-btn {
+  background-color: #fff;
+  border-radius: 50px;
+  width: 200rpx;
+  font-size: 28rpx;
+  color: rgb(5, 5, 5);
+  border-style: double;
+  border-color: rgb(226, 43, 89);
+  /* background:linear-gradient(45deg,#f85787,rgb(238, 176, 195)) ; */
+}
+
+.ai-btn {
+  background-color: #fff;
+  border-radius: 50px;
+  width: 200rpx;
+  font-size: 28rpx;
+  color: rgb(7, 7, 7);
+  border-style: double;
+  border-color: rgb(165, 27, 207);
+  /* background:linear-gradient(-45deg,#c07fe6,rgb(225, 195, 250)) ; */
+}
+
+.transcribe-result-container {
+  margin: 20rpx 40rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 8rpx #b3e5fc;
+  min-height: 300rpx;
+  max-height: 600rpx;
+}
+
+.transcribe-scroll {
+  height: 600rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+.ai-input-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 20rpx 40rpx;
+  padding: 10rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 8rpx #b3e5fc;
+}
+
+.ai-input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+  border: none;
+  outline: none;
+  padding: 0 20rpx;
+  background: transparent;
+}
+
+.ai-send-btn {
+  margin-left: 20rpx;
+  background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  color: #333;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  padding: 0 30rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border: none;
+}
+

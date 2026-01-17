@@ -1,0 +1,6 @@
+
+**********************************************************
+WARNING: file: Parser::checkKSPParam  line: 13914
+layer name: [max_pool9]. warning: kernel is greater than input!
+
+

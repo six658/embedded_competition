@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blood Oxygen Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+  <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+<div id="main" style="width: 510px;height:500px;"></div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM fully loaded and parsed");
+
+    let myChart = echarts.init(document.getElementById('main'));
+    console.log("Echarts Initialized");
+
+    let option = {
+      tooltip: {
+        trigger: 'item'
+      },
+      legend: {
+        top: '5%',
+        left: 'center'
+      },
+      series: [
+        {
+          name: 'Blood Oxygen',
+          type: 'pie',
+          radius: ['40%', '70%'],
+          avoidLabelOverlap: false,
+          itemStyle: {
+            borderRadius: 10,
+            borderColor: '#fff',
+            borderWidth: 2
+          },
+          label: {
+            show: true,
+            position: 'center',
+            formatter: () => '血氧溶度：' + "{c}%",  // 用函数返回的方式来更改文本
+            fontSize: 40,  // 增大字体大小
+            fontWeight: 'bold',
+            color: '#000'
+          },
+          emphasis: {
+            label: {
+              show: true,
+              fontSize: 50,  // 鼠标悬停时，增大字体大小
+              fontWeight: 'bold',
+              formatter: () => '血氧溶度：' + "{c}%",  // 鼠标悬停时的文本
+            }
+          },
+          labelLine: {
+            show: false
+          },
+          data: []
+        }
+      ]
+    };
+
+    myChart.setOption(option);
+    console.log("Echarts options set");
+
+    var socket = new SockJS('http://localhost:8080/ws');
+    console.log("Socket initialized");
+
+    var stompClient = Stomp.over(socket);
+    console.log("Stomp client created");
+
+    stompClient.connect({}, function (frame) {
+      console.log('Connected: ' + frame);
+
+      stompClient.subscribe('/topic/iotdata', function (gpsData) {
+        console.log("=============================================");
+        console.log("Received raw data: ", gpsData.body);
+
+        try {
+          gpsData = JSON.parse(gpsData.body);
+          console.log(typeof gpsData.body);
+          console.log("!=============================================");
+          console.log("Parsed data: ", gpsData);
+        } catch (e) {
+          console.log("Error parsing JSON: ", e);
+        }
+
+        if (gpsData.hasOwnProperty('bo')) {
+          console.log("!!=============================================");
+          var bo = parseFloat(gpsData.bo);
+          console.log("bo: ", bo);
+
+          let pieData = [
+            { value: bo, name: 'Oxygen', itemStyle: { color: 'red' } },
+            { value: 100-bo, name: 'Non-Oxygen', itemStyle: { color: 'purple' } }
+          ];
+
+          myChart.setOption({
+            series: [{
+              data: pieData,
+              label: {
+                show: true,
+                formatter: () => `血氧溶度：${bo}%`,
+                fontSize: 40,
+                fontWeight: 'bold',
+                color: '#000'
+              }
+            }]
+          });
+        }
+      });
+
+      stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+    });
+  });
+</script>
+</body>
+</html>

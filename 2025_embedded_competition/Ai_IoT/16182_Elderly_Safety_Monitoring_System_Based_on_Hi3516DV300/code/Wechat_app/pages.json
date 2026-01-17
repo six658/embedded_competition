@@ -1,0 +1,191 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		
+		
+		{
+			"path" : "pages/main/main",
+			"style" : 
+			{
+				"navigationBarTitleText" : "数据页",
+				"navigationBarBackgroundColor":"#62d2a2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/settings/settings",
+			"style" : 
+			{
+				"navigationBarTitleText" : "设置页",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},{
+			"path" : "pages/devices/devices",
+			"style" : 
+			{
+				"navigationBarTitleText" : "设备管理",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/camera/checkCamera",
+			"style" : 
+			{
+				"navigationBarTitleText" : "摄像头查看",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+		    "path": "pages/checkData/checkTData",
+		    "style": {
+		        "navigationBarTitleText": "图表展示",
+		        "navigationBarBackgroundColor": "#62D2A2",
+		        "enablePullDownRefresh": false
+		    }
+		},
+		{
+			"path" : "pages/DeviceAdd/DeviceAdd",
+			"style" : 
+			{
+				"navigationBarTitleText" : "添加设备",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},{
+			"path" : "pages/login/login",
+			"style" : 
+			{
+				"navigationBarTitleText" : "登录",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/DeviceDetail/DeviceDetail",
+			"style" : 
+			{
+				"navigationBarTitleText" : "设备信息",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/userinfo/userinfo",
+			"style" : 
+			{
+				"navigationBarTitleText" : "用户信息",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/newUserInfo/newUserInfo",
+			"style" : 
+			{
+				"navigationBarTitleText" : "新用户信息",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/notice/notice",
+			"style" : 
+			{
+				"navigationBarTitleText" : "通知管理",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/function/function",
+			"style" : 
+			{
+				"navigationBarTitleText" : "功能管理",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/PortableGadgets/PortableGadgets",
+			"style" : 
+			{
+				"navigationBarTitleText" : "随身设备",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/webview/webview",
+			"style" : 
+			{
+				"navigationBarTitleText" : "智能体分析",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/PortableDevices/PortableDevices",
+			"style" : 
+			{
+				"navigationBarTitleText" : "随身设备管理",
+				"navigationBarBackgroundColor":"#62D2A2",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/feedback/feedback",
+			"style" : 
+			{
+				"navigationBarTitleText" : "问题反馈",
+				"enablePullDownRefresh" : false
+			}
+		},
+		{
+			"path" : "pages/editUserInfo/editUserInfo",
+			"style" : 
+			{
+				"navigationBarTitleText" : "编辑个人信息管理",
+				"enablePullDownRefresh" : false
+			}
+		}
+		
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {},
+	"tabBar": {
+		"color": "#ffffff",
+		"selectedColor": "#000000",
+		"borderStyle": "black",
+		"backgroundColor": "#9df3c4",//#8FBF9F
+		"list": [{
+			"pagePath": "pages/main/main",
+			"iconPath": "static/dashboard.png",
+			"selectedIconPath": "static/dashboard.png",
+			"text": "固定设备"
+		},{
+			"pagePath": "pages/PortableGadgets/PortableGadgets",
+			"iconPath": "static/human_detection.png",
+			"selectedIconPath": "static/human_detection.png",
+			"text": "随身设备"
+		},
+		{
+			"pagePath": "pages/settings/settings",
+			"iconPath": "static/device_management.png",
+			"selectedIconPath": "static/device_management.png",
+			"text": "设置"
+		},{
+			"pagePath": "pages/userinfo/userinfo",
+			"iconPath": "static/account_permission_management.png",
+			"selectedIconPath": "static/account_permission_management.png",
+			"text": "我的"
+		}
+		]
+	}
+}

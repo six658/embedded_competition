@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>裂缝检测评估报告</title>
+</head>
+<head>
+    <title>裂缝检测系统</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .status-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .connected { color: #28a745; font-weight: bold; }
+        .disconnected { color: #dc3545; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+        th { background-color: #f2f2f2; }
+
+        /* 图表布局样式 */
+        .chart-row {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .chart-container {
+            flex: 1;
+            min-width: 0;
+        }
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            font-weight: bold;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+        }
+        .card-body img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+        }
+        .export-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            color: white;
+        }
+        .btn-csv { background: #28a745; }
+        .btn-excel { background: #007bff; }
+        .btn-json { background: #6c757d; }
+        .btn-report { background: #dc3545; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .risk-indicator {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .risk-low { background: #28a745; color: white; }
+        .risk-medium { background: #ffc107; color: black; }
+        .risk-high { background: #dc3545; color: white; }
+        @media (max-width: 768px) {
+            .chart-row { flex-direction: column; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .btn { display: block; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <h1>裂缝检测监控系统</h1>
+
+    <div class="status-card">
+        <h3>连接状态</h3>
+        <p>
+            {% if status.connected %}
+                <span class="connected">✔️ 已连接</span> |
+                客户端IP: {{ status.client_ip }} |
+                最后活动: {{ status.last_active }}
+            {% else %}
+                <span class="disconnected">❌ 未连接</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="export-section">
+        <h3>数据导出</h3>
+        <div class="btn-group">
+            <a href="/export/csv" class="btn btn-csv">导出CSV</a>
+            <a href="/export/excel" class="btn btn-excel">导出Excel</a>
+            <a href="/export/json" class="btn btn-json">导出JSON</a>
+            <a href="/export/report" class="btn btn-report">下载风险评估</a>
+        </div>
+        <p style="margin-top: 10px; color: #666;">导出包含所有历史记录和统计报告</p>
+    </div>
+
+    <!-- 并列图表展示 -->
+    <div class="chart-row">
+        <!-- 左侧柱状图 -->
+        <div class="chart-container">
+            <div class="card">
+                <div class="card-header">裂缝数量统计（柱状图）</div>
+                <div class="card-body">
+                    {% if bar_chart %}
+                    <img src="data:image/png;base64,{{ bar_chart }}" alt="裂缝类型柱状图">
+                    {% else %}
+                    <p class="text-muted">暂无数据</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧饼图 -->
+        <div class="chart-container">
+            <div class="card">
+                <div class="card-header">裂缝类型占比（饼图）</div>
+                <div class="card-body">
+                    {% if pie_chart %}
+                    <img src="data:image/png;base64,{{ pie_chart }}" alt="裂缝类型饼图">
+                    {% else %}
+                    <p class="text-muted">暂无数据</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 统计信息卡片 -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>裂缝面积统计</h3>
+            <table>
+                <tr>
+                    <td>平均面积</td>
+                    <td><strong>{{ "%.2f"|format(stats.area_stats.get('average', 0)) }} 像素</strong></td>
+                </tr>
+                <tr>
+                    <td>最大面积</td>
+                    <td><strong>{{ stats.area_stats.get('max', 0) }} 像素</strong></td>
+                </tr>
+                <tr>
+                    <td>最小面积</td>
+                    <td><strong>{{ stats.area_stats.get('min', 0) }} 像素</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="stat-card">
+            <h3>风险评估</h3>
+            <p>当前检测周期: <strong>{{ stats.get('time_period', '无数据') }}</strong></p>
+            <p>总裂缝数量: <strong>{{ stats.get('total_cracks', 0) }} 处</strong></p>
+            <p>风险等级:
+                <span class="risk-indicator
+                    {% if stats.get('risk_assessment') == '低风险' %}risk-low
+                    {% elif stats.get('risk_assessment') == '中风险' %}risk-medium
+                    {% else %}risk-high{% endif %}">
+                    {{ stats.get('risk_assessment', '无数据') }}
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <!-- 数据表格部分 -->
+    <div class="data-section">
+        <h3>类型统计</h3>
+        <table>
+            <tr>
+                <th>类型编号</th>
+                <th>类型名称</th>
+                <th>出现次数</th>
+            </tr>
+            {% for type, count in stats.by_type.items() %}
+            <tr>
+                <td>{{ type }}</td>
+                <td>{{ stats.type_names.get(type, '未知') }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3 style="margin-top: 30px;">最近10条记录</h3>
+        <table>
+            <tr>
+                <th>时间</th>
+                <th>类型</th>
+                <th>类型名称</th>
+                <th>坐标范围</th>
+                <th>面积(像素)</th>
+            </tr>
+            {% for item in stats.recent[-10:]|reverse %}
+            <tr>
+                <td>{{ item.time }}</td>
+                <td>{{ item.type }}</td>
+                <td>{{ item.type_name }}</td>
+                <td>{{ item.coords }}</td>
+                <td>{{ item.area }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <script>
+        // 每3秒自动刷新页面
+        setTimeout(() => location.reload(), 3000);
+
+        // 添加点击复制功能
+        document.querySelectorAll('td').forEach(td => {
+            td.addEventListener('click', function() {
+                const range = document.createRange();
+                range.selectNode(this);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                window.getSelection().removeAllRanges();
+
+                const originalText = this.innerText;
+                this.innerText = '已复制!';
+                setTimeout(() => this.innerText = originalText, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40rpx;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+  }
+  
+  .login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100rpx;
+    margin-bottom: 100rpx;
+  }
+  
+  .logo {
+    width: 180rpx;
+    height: 180rpx;
+    border-radius: 40rpx;
+    margin-bottom: 40rpx;
+    box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.2);
+  }
+  
+  .app-name {
+    font-size: 48rpx;
+    font-weight: bold;
+    margin-bottom: 20rpx;
+  }
+  
+  .welcome-text {
+    font-size: 32rpx;
+    opacity: 0.8;
+  }
+  
+  .user-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 30rpx;
+    padding: 50rpx;
+    width: 80%;
+    margin-bottom: 80rpx;
+    box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.1);
+  }
+  
+  .avatar {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 50%;
+    border: 4rpx solid white;
+    margin-bottom: 30rpx;
+  }
+  
+  .nickname {
+    font-size: 40rpx;
+    font-weight: bold;
+    margin-bottom: 10rpx;
+  }
+  
+  .phone-number {
+    font-size: 36rpx;
+    font-family: monospace;
+    letter-spacing: 2rpx;
+  }
+  
+  .login-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30rpx;
+  }
+  
+  .login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    height: 100rpx;
+    border-radius: 50rpx;
+    font-size: 34rpx;
+    font-weight: bold;
+    background: white;
+    color: #a777e3;
+    box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.2);
+    margin-bottom: 40rpx;
+  }
+  
+  .login-btn.phone-login {
+    background: #07C160;
+    color: white;
+  }
+  
+  .icon {
+    width: 50rpx;
+    height: 50rpx;
+    margin-right: 20rpx;
+  }
+  
+  .logged-in {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .login-status {
+    font-size: 40rpx;
+    font-weight: bold;
+    margin-bottom: 40rpx;
+  }
+  
+  .action-btn {
+    width: 60%;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 50rpx;
+    border: 2rpx solid white;
+  }
+  
+  .footer {
+    position: absolute;
+    bottom: 60rpx;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .agreement {
+    font-size: 26rpx;
+    opacity: 0.7;
+  }
+
+  page {
+    background: linear-gradient(135deg, #89CFF0 0%, #FFB6C1 100%);
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* 隐藏导航栏 */
+  .navigation-bar {
+    display: none;
+  }
+  
+  /* 卡片样式 - 增大并居中 */
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30rpx;
+    padding: 60rpx 50rpx; /* 增大内边距 */
+    width: 85%; /* 增大宽度 */
+    box-shadow: 0 15rpx 40rpx rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.5s ease;
+    position: relative;
+    margin: 0 auto;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30rpx); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* 标题样式 */
+  .title {
+    font-size: 42rpx; /* 增大标题 */
+    font-weight: bold;
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 60rpx; /* 增大间距 */
+    position: relative;
+  }
+  
+  .title::after {
+    content: "";
+    position: absolute;
+    bottom: -20rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100rpx; /* 加长下划线 */
+    height: 6rpx;
+    background: linear-gradient(to right, #89CFF0, #FFB6C1);
+    border-radius: 3rpx;
+  }
+   
+  
+  /* 输入框样式 - 宽度调整 */
+  .input-group {
+    margin-bottom: 50rpx; /* 增大间距 */
+    position: relative;
+    width: 100%;
+  }
+  
+  .input-group input {
+    width: 80%;
+    height: 90rpx; /* 恢复合适高度 */
+    padding: 0 30rpx 0 80rpx;
+    border: none;
+    border-radius: 50rpx;
+    background: #f5f7fa;
+    font-size: 32rpx;
+    box-shadow: inset 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .input-group input:focus {
+    background: #edf2ff;
+    outline: none;
+    border: 1rpx solid #89CFF0;
+  }
+  
+  .input-icon {
+    position: absolute;
+    left: 30rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #89CFF0;
+    font-size: 36rpx;
+  }
+  
+  /* 按钮样式 */
+  .btn-primary {
+    background: linear-gradient(to right, #89CFF0, #FFB6C1);
+    color: white;
+    border: none;
+    border-radius: 50rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    font-size: 36rpx;
+    margin: 30rpx 0; /* 增大间距 */
+    box-shadow: 0 10rpx 20rpx rgba(137, 207, 240, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary:active {
+    transform: translateY(4rpx);
+    box-shadow: 0 5rpx 15rpx rgba(137, 207, 240, 0.3);
+  }
+  
+  /* 链接样式 */
+  .link-group {
+    text-align: center;
+    margin-top: 40rpx; /* 增大间距 */
+    color: #7f8c8d;
+    font-size: 30rpx;
+  }
+  
+  .link {
+    color: #89CFF0;
+    font-weight: 500;
+    margin-left: 10rpx;
+  }

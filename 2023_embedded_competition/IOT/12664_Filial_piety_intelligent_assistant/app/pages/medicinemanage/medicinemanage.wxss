@@ -1,0 +1,16 @@
+.container {
+    position: relative;
+    /* 设置页面内容的样式 */
+  }
+  
+  .floating-button {
+    position: fixed;
+    bottom: 30px; /* 距离页面底部的距离 */
+    right: 30px; /* 距离页面右边的距离 */
+    z-index: 999; /* 设置层级，使按钮浮于最顶层 */
+    /* 设置按钮的样式 */
+  }
+  .cu-form-group .title {
+    min-width: calc(4em + 30rpx);
+  }
+  

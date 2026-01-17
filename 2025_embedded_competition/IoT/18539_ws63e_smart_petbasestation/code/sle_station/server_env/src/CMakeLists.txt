@@ -1,0 +1,8 @@
+set(SOURCES "${SOURCES}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/sle_server.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/sle_server_adv.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/aht20_test.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ssd1306_fonts.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ssd1306.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/aht20.c"
+    PARENT_SCOPE)

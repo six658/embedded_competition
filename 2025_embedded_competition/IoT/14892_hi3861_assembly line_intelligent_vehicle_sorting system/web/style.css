@@ -1,0 +1,76 @@
+body {
+    background-color: #212529;
+    color: #f8f9fa;
+    padding-top: 56px; /* 为固定的导航栏留出空间 */
+}
+
+.card {
+    border: 1px solid #495057;
+}
+
+.card-header {
+    background-color: #343a40;
+    border-bottom: 1px solid #495057;
+}
+
+.btn {
+    transition: all 0.2s ease-in-out;
+    margin: 5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.status-dot {
+    height: 15px;
+    width: 15px;
+    background-color: #6c757d; /* 灰色 - 初始 */
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.5s ease;
+}
+
+.status-ok {
+    background-color: #198754; /* 绿色 - 连接成功 */
+}
+
+.status-error {
+    background-color: #dc3545; /* 红色 - 连接失败 */
+}
+
+.display-4 {
+    font-weight: 300;
+}
+
+.input-group-text {
+    width: 80px;
+}
+
+/* 登录页面样式 */
+.login-container .card {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.login-container .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Toast通知样式 */
+.toast {
+    background-color: #343a40;
+    color: #f8f9fa;
+    border: none;
+}
+
+.toast-header {
+    background-color: #212529;
+    color: #f8f9fa;
+    border-bottom: 1px solid #495057;
+}
+
+.toast-body {
+    padding: 0.75rem;
+}

@@ -1,0 +1,25 @@
+/* pages/medicineBox/medicineBox.wxss */
+.table {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .row {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .cell {
+    flex: 1;
+    border: 0px solid gray;
+    padding: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .mybutton {
+      display:flex;
+  }
+  
+  
+  

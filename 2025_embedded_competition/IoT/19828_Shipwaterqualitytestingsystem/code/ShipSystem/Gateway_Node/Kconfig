@@ -1,0 +1,113 @@
+#===============================================================================
+# @brief    Kconfig file.
+# Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+#===============================================================================
+
+config LED1_PIN
+    int
+    prompt "Choose LED1_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+    default 2
+
+config LED2_PIN
+    int
+    prompt "Choose LED2_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+    default 3
+
+config KEY1_PIN
+    int
+    prompt "Choose KEY1_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+    default 13
+
+config KEY2_PIN
+    int
+    prompt "Choose KEY2_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+    default 14
+
+config BEEP_PIN
+    int
+    prompt "Choose BEEP_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+    default 0
+
+menu "Ship System GateWay communication serial port Configuration"
+    config ENABLE_COMMUNICATION_SERIAL_CONFIG
+        bool
+        prompt "Enable the communication serial config of GateWay."
+        default n
+        depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+
+    config COMMUNICATION_SERIAL_UART_ID
+        int
+        prompt "Choose UART ID for communication serial."
+        depends on ENABLE_COMMUNICATION_SERIAL_CONFIG
+        default 1
+
+    config COMMUNICATION_SERIAL_BAUDRATE
+        int
+        prompt "Choose UART baudrate for communication serial."
+        depends on ENABLE_COMMUNICATION_SERIAL_CONFIG
+        default 115200
+
+    config COMMUNICATION_SERIAL_RX_BUF_SIZE
+        int
+        prompt "Choose UART RX buffer size for communication serial."
+        depends on ENABLE_COMMUNICATION_SERIAL_CONFIG
+        default 1024
+endmenu
+
+menu "Ship System GateWay displays serial port Configuration"
+    config SERIAL_SCREEN_UART_ID
+        int
+        prompt "Choose UART ID for serial screen."
+        depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+        default 2
+
+    config SERIAL_SCREEN_BAUDRATE
+        int
+        prompt "Choose UART baudrate for serial screen."
+        depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+        default 115200
+
+    config SERIAL_SCREEN_RX_BUF_SIZE
+        int
+        prompt "Choose UART RX buffer size for serial screen."
+        depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+        default 1024
+
+    config SERIAL_SCREEN_POWER_PIN
+        int
+        prompt "Choose power pin for serial screen."
+        depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+        default 10
+endmenu
+
+menu "Ship System GateWay WiFi-IoT Configuration"
+    config ENABLE_WIFI_IOT_CONFIG
+        bool
+        prompt "Enable the WiFi-IoT config of GateWay."
+        default n
+        depends on SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+        help
+            This option means enable the WiFi-IoT config of GateWay.
+
+    config WiFi_SSID
+        string
+        prompt "Set the current WiFi SSID.[<=32]"
+        default "Test"
+        depends on ENABLE_WIFI_IOT_CONFIG
+        help
+            This option means the WiFi SSID.
+
+    config WiFi_PASSWORD
+        string
+        prompt "Set the current WiFi PASSWORD.[<=32]"
+        default "12345678"
+        depends on ENABLE_WIFI_IOT_CONFIG
+        help
+            This option means the WiFi PASSWORD.
+endmenu
+    

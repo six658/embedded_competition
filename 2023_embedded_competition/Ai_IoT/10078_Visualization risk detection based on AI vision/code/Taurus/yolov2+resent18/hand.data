@@ -1,0 +1,5 @@
+classes=3
+train =/home/nict01-s05/ai/sample/hand_detect/training_dataset/list/fire_train.txt
+valid =/home/nict01-s05/ai/sample/hand_detect/test_dataset/list/fire_test.txt
+names =/home/nict01-s05/ai/framework/darknet-master/hand.names
+backup =/home/nict01-s05/ai/framework/darknet-master/backup

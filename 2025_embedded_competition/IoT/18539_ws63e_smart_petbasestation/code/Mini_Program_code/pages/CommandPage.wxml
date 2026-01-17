@@ -1,0 +1,79 @@
+<view class="container">
+  <text class="title">命令控制中心</text>
+
+  <view class="btn" bindtap="turnOnLED">
+    <view class="status-dot" style="background-color: {{ledStatus ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">加食物</text>
+  </view>
+
+  <view class="btn" bindtap="turnOffLED">
+    <view class="status-dot" style="background-color: {{!ledStatus ? '#cc3333' : '#ccc'}}"></view>
+    <text class="btn-text">停止加食物</text>
+  </view>
+
+  <view class="btn" bindtap="sendPumpOn">
+    <view class="status-dot" style="background-color: {{pumpStatus ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">开启水泵</text>
+  </view>
+
+  <view class="btn" bindtap="sendPumpOff">
+    <view class="status-dot" style="background-color: {{!pumpStatus ? '#cc3333' : '#ccc'}}"></view>
+    <text class="btn-text">关闭水泵</text>
+  </view>
+
+  <view class="btn" bindtap="turnOnRealLED">
+    <view class="status-dot" style="background-color: {{ledStateValue === ledon ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">开灯</text>
+  </view>
+
+  <view class="btn" bindtap="turnOffRealLED">
+    <view class="status-dot" style="background-color: {{ledStateValue === ledoff ? '#cc3333' : '#ccc'}}"></view>
+    <text class="btn-text">关灯</text>
+  </view>
+
+  <view class="btn" bindtap="feedOnce">
+    <view class="status-dot" style="background-color: {{feedingFlash ? '#ff9900' : '#ccc'}}"></view>
+    <text class="btn-text">加少量食物</text>
+  </view>
+
+  <view class="btn" bindtap="setDailyAmount">
+    <view class="status-dot"></view>
+    <text class="btn-text">设置每日进食量</text>
+  </view>
+
+  <view wx:if="{{showInput}}">
+    <input type="number" 
+           placeholder="请输入每日最大喂食量(g)" 
+           bindinput="onInputMaxAmount" 
+           confirm-type="done" 
+           bindconfirm="confirmMaxAmount"
+           class="input-box" />
+  </view>
+
+  <view class="btn" bindtap="setAutoFeedMode">
+    <view class="status-dot" style="background-color: {{autoFeed ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">自动喂食模式</text>
+  </view>
+
+  <view class="btn" bindtap="setManualFeedMode">
+    <view class="status-dot" style="background-color: {{!autoFeed ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">手动喂食模式</text>
+  </view>
+
+  <view class="btn" bindtap="toggleGuardian">
+    <view class="status-dot" style="background-color: {{guardianMode ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">守护模式</text>
+  </view>
+
+  <view class="btn" bindtap="turnOnBuzzer">
+    <view class="status-dot" style="background-color: {{buzzerActive ? '#00cc66' : '#ccc'}}"></view>
+    <text class="btn-text">蜂鸣器开</text>
+  </view>
+
+  <view class="btn" bindtap="turnOffBuzzer">
+    <view class="status-dot" style="background-color: {{!buzzerActive ? '#cc3333' : '#ccc'}}"></view>
+    <text class="btn-text">蜂鸣器关</text>
+  </view>
+
+  <view class="btn goBack" bindtap="goBack">🔙 返回上一页</view>
+</view>

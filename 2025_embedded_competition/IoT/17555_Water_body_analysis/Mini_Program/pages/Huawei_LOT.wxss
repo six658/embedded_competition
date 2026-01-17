@@ -1,0 +1,116 @@
+/* pages/Huawei_LOT.wxss */
+.header {
+  padding: 40rpx 30rpx;
+  background: linear-gradient(90deg, #2D8CF0 0%, #19BE6B 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}
+
+.status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+}
+
+.online-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #19BE6B;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+/* 数据卡片 */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  padding: 30rpx;
+}
+
+.card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(45, 140, 240, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 15rpx;
+}
+
+.value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 报警栏 */
+.alarm-bar {
+  background: #FFF2F2;
+  padding: 20rpx;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.alarm-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 15rpx;
+}
+
+.close-alarm {
+  margin-left: auto;
+  font-size: 40rpx;
+  color: #666;
+}
+
+.alarm{
+  background: #ffe6e6;
+  color: #ff4444;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-top: 20rpx;
+}
+
+/* 浑浊度卡片样式 */
+
+.line-chart {
+  width: 100%;
+  height: 310px;
+}
+
+/* 定位卡片样式 */
+.location-value {
+  font-size: 32rpx;
+  margin-bottom: 4rpx;
+}
+
+.location-time {
+  position: static;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+}

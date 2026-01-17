@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/Huawei_LOT",
+    "pages/tutu/tutu",
+    "pages/control/control",
+    "pages/predictor/predictor"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "水质检测小程序",
+    "navigationBarBackgroundColor": "#2b4b6b",
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#efefef",
+    "onReachBottomDistance": 100
+  },
+  "style": "v2",
+  "tabBar": {
+    "list": [{
+      "pagePath": "pages/Huawei_LOT",
+      "text": "主页",
+      "iconPath": "/images/home.png",
+      "selectedIconPath": "/images/home-active.png"
+    },{
+      "pagePath": "pages/tutu/tutu",
+      "text": "信息分析图",
+      "iconPath": "/images/折线图.png",
+      "selectedIconPath": "/images/折线图.png"
+    },{
+      "pagePath": "pages/control/control",
+      "text": "control",
+      "iconPath": "/images/控制.png",
+      "selectedIconPath": "/images/控制.png"
+    },{
+      "pagePath": "pages/predictor/predictor",
+      "text": "预测",
+      "iconPath": "/images/预测.png",
+      "selectedIconPath": "/images/预测.png"
+    }]
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

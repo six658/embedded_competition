@@ -1,0 +1,260 @@
+/* pages/map/map.wxss */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f9f9f9;
+  }
+  
+  /* 主按钮区域样式 */
+  .main-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 40rpx;
+    background: #ffffff;
+  }
+  
+  .app-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 80rpx;
+  }
+  
+  .app-logo {
+    width: 150rpx;
+    height: 150rpx;
+    margin-bottom: 30rpx;
+    border-radius: 50%;
+    box-shadow: 0 5rpx 15rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .app-name {
+    font-size: 42rpx;
+    font-weight: 500;
+    color: #333;
+    letter-spacing: 2rpx;
+  }
+  
+  .status-info {
+    display: flex;
+    align-items: center;
+    background: #f0f4f8;
+    padding: 20rpx 30rpx;
+    border-radius: 50rpx;
+    margin-bottom: 80rpx;
+  }
+  
+  .huawei-logo {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 15rpx;
+  }
+  
+  .status-text {
+    font-size: 30rpx;
+    color: #4a6572;
+  }
+  
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    gap: 40rpx;
+    margin-bottom: 60rpx;
+  }
+  
+  .action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200rpx;
+    border-radius: 25rpx;
+    background: #ffffff;
+    color: #5a6d80;
+    font-size: 34rpx;
+    font-weight: 500;
+    box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.05);
+    border: 1rpx solid #eaeff4;
+    transition: all 0.3s ease;
+  }
+  
+  .action-btn.active {
+    background: #f8fafc;
+    box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.08);
+    transform: translateY(-5rpx);
+  }
+  
+  .btn-icon {
+    width: 75rpx;
+    height: 75rpx;
+    margin-bottom: 20rpx;
+    opacity: 0.8;
+  }
+  
+  .location-btn .btn-icon {
+    filter: invert(50%) sepia(20%) saturate(1000%) hue-rotate(170deg);
+  }
+  
+  .navigate-btn .btn-icon {
+    filter: invert(50%) sepia(20%) saturate(1000%) hue-rotate(130deg);
+  }
+  
+  .alert-btn .btn-icon {
+    filter: invert(50%) sepia(20%) saturate(1000%) hue-rotate(340deg);
+  }
+  
+  .alert-btn[disabled] {
+    opacity: 0.6;
+  }
+  
+  .app-footer {
+    position: absolute;
+    bottom: 60rpx;
+    font-size: 28rpx;
+    color: #a0aec0;
+  }
+  
+  /* 地图区域样式 */
+  .map-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .back-btn {
+    position: absolute;
+    top: 40rpx;
+    left: 30rpx;
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 5rpx 15rpx rgba(0, 0, 0, 0.08);
+  }
+  
+  .back-icon {
+    width: 38rpx;
+    height: 38rpx;
+    opacity: 0.7;
+  }
+  
+  .info-panel {
+    position: absolute;
+    bottom: 200rpx;
+    left: 30rpx;
+    right: 30rpx;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20rpx;
+    padding: 25rpx;
+    box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.08);
+  }
+  
+  .status-line {
+    display: flex;
+    align-items: center;
+    font-size: 28rpx;
+    margin-bottom: 15rpx;
+    flex-wrap: wrap;
+    color: #4a5568;
+  }
+  
+  .status-online {
+    color: #38a169;
+    font-weight: 500;
+    margin: 0 10rpx;
+  }
+  
+  .status-offline {
+    color: #e53e3e;
+    font-weight: 500;
+    margin: 0 10rpx;
+  }
+  
+  .refresh-btn {
+    margin-left: auto;
+    font-size: 24rpx;
+    padding: 5rpx 15rpx;
+    background: #f7fafc;
+    border: 1rpx solid #e2e8f0;
+    color: #4a5568;
+  }
+  
+  .address {
+    font-size: 30rpx;
+    color: #2d3748;
+    margin-bottom: 10rpx;
+    word-wrap: break-word;
+    line-height: 1.4;
+  }
+  
+  .action-buttons {
+    position: absolute;
+    bottom: 40rpx;
+    left: 30rpx;
+    right: 30rpx;
+    display: flex;
+    gap: 30rpx;
+  }
+  
+  .nav-button, .alert-button {
+    flex: 1;
+    height: 90rpx;
+    border-radius: 50rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34rpx;
+    font-weight: 500;
+    color: white;
+    box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .nav-button {
+    background: #4299e1;
+  }
+  
+  .alert-button {
+    background: #e53e3e;
+  }
+  
+  .alert-button[disabled] {
+    opacity: 0.7;
+  }
+  
+  /* 报警状态栏 */
+  .alert-bar {
+    position: absolute;
+    top: 40rpx;
+    left: 30rpx;
+    right: 30rpx;
+    background: #fff5f5;
+    border-radius: 20rpx;
+    padding: 20rpx;
+    display: flex;
+    align-items: center;
+    border: 1rpx solid #fed7d7;
+    z-index: 100;
+    box-shadow: 0 5rpx 15rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .alert-icon {
+    font-size: 40rpx;
+    margin-right: 15rpx;
+    color: #e53e3e;
+  }
+  
+  .alert-text {
+    font-size: 30rpx;
+    color: #e53e3e;
+    font-weight: 500;
+  }

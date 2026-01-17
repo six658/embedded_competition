@@ -1,0 +1,203 @@
+{
+    "document": {
+        "VisualVersion": "12",
+        "type": "FORM",
+        "custom": false,
+        "path": "/entry/src/main/supervisual/widget/pages/index/index"
+    },
+    "visualModel": {
+        "dataType": "VisualModel",
+        "value": {
+            "propertyStorage": {
+                "dataType": "Map",
+                "value": {}
+            },
+            "dynamicPropertyStorage": {
+                "dataType": "Map",
+                "value": {}
+            },
+            "mediaPropertyStorage": {
+                "dataType": "Map",
+                "value": {}
+            },
+            "dynamicMediaPropertyStorage": {
+                "dataType": "Map",
+                "value": {}
+            },
+            "property": {
+                "dataType": "Map",
+                "value": {
+                    "flex-direction": "column"
+                }
+            },
+            "dynamicProperty": {
+                "dataType": "Map",
+                "value": {}
+            },
+            "children": [
+                {
+                    "dataType": "VisualModel",
+                    "value": {
+                        "propertyStorage": {
+                            "dataType": "Map",
+                            "value": {}
+                        },
+                        "dynamicPropertyStorage": {
+                            "dataType": "Map",
+                            "value": {}
+                        },
+                        "mediaPropertyStorage": {
+                            "dataType": "Map",
+                            "value": {}
+                        },
+                        "dynamicMediaPropertyStorage": {
+                            "dataType": "Map",
+                            "value": {}
+                        },
+                        "property": {
+                            "dataType": "Map",
+                            "value": {
+                                "z-index": 0,
+                                "width": "100%",
+                                "height": "100%",
+                                "justify-content": "center",
+                                "align-items": "center",
+                                "onclick": "routerEvent",
+                                "background-color": "#a2be80"
+                            }
+                        },
+                        "dynamicProperty": {
+                            "dataType": "Map",
+                            "value": {}
+                        },
+                        "children": [
+                            {
+                                "dataType": "VisualModel",
+                                "value": {
+                                    "propertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "dynamicPropertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "mediaPropertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "dynamicMediaPropertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "property": {
+                                        "dataType": "Map",
+                                        "value": {
+                                            "width": "40%",
+                                            "height": "90px",
+                                            "src": "/common/fengmian.png",
+                                            "border-radius": "30px"
+                                        }
+                                    },
+                                    "dynamicProperty": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "children": [],
+                                    "id": "image1",
+                                    "type": "image"
+                                }
+                            },
+                            {
+                                "dataType": "VisualModel",
+                                "value": {
+                                    "propertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "dynamicPropertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "mediaPropertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "dynamicMediaPropertyStorage": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "property": {
+                                        "dataType": "Map",
+                                        "value": {
+                                            "width": "30%",
+                                            "height": "30%",
+                                            "value": "进入",
+                                            "text-color": "#337559",
+                                            "font-size": "12px",
+                                            "font-weight": "bolder",
+                                            "opacity": "1",
+                                            "background-color": "#8cae61",
+                                            "margin-left": "5px"
+                                        }
+                                    },
+                                    "dynamicProperty": {
+                                        "dataType": "Map",
+                                        "value": {}
+                                    },
+                                    "children": [],
+                                    "id": "button1",
+                                    "type": "button"
+                                }
+                            }
+                        ],
+                        "id": "div1",
+                        "type": "div"
+                    }
+                }
+            ],
+            "id": "wrapper",
+            "type": "div"
+        }
+    },
+    "formData": {
+        "data": {
+            "dataType": "Map",
+            "value": {
+                "title": "Hello World"
+            }
+        },
+        "actions": {
+            "dataType": "Map",
+            "value": {
+                "routerEvent": {
+                    "action": "router",
+                    "params": {
+                        "dataType": "Map",
+                        "value": {}
+                    },
+                    "abilityName": "EntryAbility",
+                    "want": {
+                        "dataType": "Map",
+                        "value": {
+                            "abilityName": "EntryAbility",
+                            "parameters": {
+                                "message": "add detail"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "customData": {
+        "property": {
+            "dataType": "Map",
+            "value": {}
+        },
+        "event": {
+            "dataType": "Map",
+            "value": {}
+        }
+    }
+}

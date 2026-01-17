@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "*.gn": "bat",
+        "osd_img.h": "c",
+        "string.h": "c",
+        "posix_help.h": "c",
+        "stdbool.h": "c",
+        "stdio.h": "c"
+    }
+}

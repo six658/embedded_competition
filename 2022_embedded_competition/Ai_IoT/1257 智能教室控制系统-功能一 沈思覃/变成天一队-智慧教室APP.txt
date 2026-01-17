@@ -1,0 +1,59 @@
+利用已有项目修改APP，变成天一队-智慧教室APP
+1、修改appkistrings.xml里面的
+<resources>
+    android:icon="@drawable/ic_logo"   右上角的查找：ic_logo，可以看到APP在手机上的安装图标，替换它即可。
+    <string name="app_name">天一队-智慧教室</string>
+为APP的名称
+2、修改res/layout/activity_gos_control.xml里面的按钮名称为智慧教室，单击右上角的split可以看到XML文件的文字和图像模式， android:text="智慧教室"
+3、修改res/layout/activity_traffic_light.xml四个按钮的text为教室门锁，教室灯，教室空调，教室投影机
+4、打开res/layout/activity_traffic_manual.control.xml的按钮为教室门锁，右击activity_traffic_manual.control.xml找到find usages,双击下面的文件，进入trafficmanualcontrolactivity.java，把//status = "green_on";下面加 status = "red_on";
+ private String switchStatus (){
+        String status = "off";
+        if(traffic_manual_led_status.equals("off")) {
+            status = "red_on";
+        }
+        if(traffic_manual_led_status.equals("red_on")) {
+             status = "yellow_on";
+        }
+        if(traffic_manual_led_status.equals("yellow_on")) {
+            //status = "green_on";
+            status = "red_on";
+         }
+        if(traffic_manual_led_status.equals("green_on")) {
+            status = "yellow_on";
+        }
+复制red_on，查找它，双击第二个， 
+<string name="red_on">教室门锁打开</string>，      
+<string name="Traffic_reg">教室门锁打开</string>
+<string name="Traffic_yellow">教室门锁打开</string>
+<string name="Traffic_green">教室门锁关闭</string>
+
+对应的Pegasus程序在histreaming_demo的app_demo_histreaming.c中，把下面这段程序修改：
+
+     if (strcmp(property, "tl_s") == 0) {
+        if (strcmp(value, "red_on") == 0) {
+            OledShowStr(OLED_X_POSITION_0, OLED_Y_POSITION_7, "1.Red On       ",
+                        OLED_DISPLAY_STRING_TYPE_1);  /* 0, 7, xx, 1 */
+            GpioControl(IOT_GPIO_INDEX_10, IOT_GPIO_INDEX_10,
+                        IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE1, IO_FUNC_GPIO_OUT);
+            GpioControl(IOT_GPIO_INDEX_11, IOT_GPIO_INDEX_11,
+                        IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE0, IO_FUNC_GPIO_OUT);
+        }
+        if (strcmp(value, "yellow_on") == 0) {
+            OledShowStr(OLED_X_POSITION_0, OLED_Y_POSITION_7, "2.Yellow On     ",
+                        OLED_DISPLAY_STRING_TYPE_1); /* 0, 7, xx, 1 */
+            GpioControl(IOT_GPIO_INDEX_10, IOT_GPIO_INDEX_10,
+                        IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE0, IO_FUNC_GPIO_OUT);
+            GpioControl(IOT_GPIO_INDEX_12, IOT_GPIO_INDEX_12,
+                        IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE0, IO_FUNC_GPIO_OUT);
+        }
+        if (strcmp(value, "green_on") == 0) {
+            OledShowStr(OLED_X_POSITION_0, OLED_Y_POSITION_7, "3.Green On      ",
+                        OLED_DISPLAY_STRING_TYPE_1); /* 0, 7, xx, 1 */
+            GpioControl(IOT_GPIO_INDEX_12, IOT_GPIO_INDEX_12,
+                        IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE0, IO_FUNC_GPIO_OUT);
+            GpioControl(IOT_GPIO_INDEX_11, IOT_GPIO_INDEX_11,
+                        IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE0, IO_FUNC_GPIO_OUT);
+        }
+    }
+主要的目的是red on是开锁，yellow on是关锁，但是原来程序一起动就是开锁状态，所以要查找IOT_GPIO_INDEX_10, IOT_GPIO_INDEX_10，把这目录里面的所有C语言的程序相关的 IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE1全部变成 IOT_GPIO_DIR_OUT, IOT_GPIO_VALUE0，这样确保启动时锁不是打开状态。

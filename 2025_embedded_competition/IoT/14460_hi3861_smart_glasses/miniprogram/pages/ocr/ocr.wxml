@@ -1,0 +1,18 @@
+<view class="container">
+  <!-- 地图显示 -->
+  <map
+    id="map"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    markers="{{markers}}"
+    class="map-container"
+  ></map>
+
+  <!-- 原始数据显示 -->
+  <view class="data-box">
+    <text class="label">原始数据包：</text>
+    <text class="data">{{rawData || '等待数据...'}}</text>
+    <text class="label">解析结果：</text>
+    <text class="data">{{displayText || '正在解析...'}}</text>
+  </view>
+</view>

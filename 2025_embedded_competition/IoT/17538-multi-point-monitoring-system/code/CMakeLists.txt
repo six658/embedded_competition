@@ -1,0 +1,11 @@
+if(DEFINED CONFIG_SAMPLE_SUPPORT_WS63E_01_MAIN)
+    add_subdirectory_if_exist(WS63e_01_main)
+endif()
+if(DEFINED CONFIG_SAMPLE_SUPPORT_WS63E_02_MPU6050)
+    add_subdirectory_if_exist(WS63e_02_mpu6050)
+endif()
+if(DEFINED CONFIG_SAMPLE_SUPPORT_WS63E_03_MAX)
+    add_subdirectory_if_exist(WS63e_03_max)
+endif()
+
+set(SOURCES "${SOURCES}" PARENT_SCOPE)

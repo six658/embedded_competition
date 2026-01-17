@@ -1,0 +1,168 @@
+<!-- 弹窗组件 -->
+<!-- NFC配网设置 -->
+<van-action-sheet 
+  show="{{ nfc_show }}" 
+  title="NFC配网设置"
+  bind:close="bind_wifi_nfc_button"
+  bind:select="bind_wifi_nfc_button">
+  <!-- 嵌套弹窗的布局 -->
+  <view class="nfc-root">
+    <view class="nfc-left-wrapper">
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi名称:</text> 
+        <input bindinput="bind_wifi_ssid_Input" placeholder="请输入WiFi名称"/>
+      </view>
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi密码:</text>
+        <input bindinput="bind_wifi_passwd_Input" placeholder="请输入WiFi密码"/>
+      </view>
+    </view>
+    <view class="nfc-right-wrapper">
+      <button style="width: 120px;" bindtap="bind_wifi_start_set_button" >开始配置</button>
+    </view>
+  </view>
+</van-action-sheet>
+
+
+<!-- 主体组件 -->
+<view class="root">
+  <view class="title-wrapper">
+    <!-- 提示条幅 -->
+    <van-notice-bar 
+      scrollable text="提示：没有连接附近WiFi时，请先进行NFC配网" />
+    <!-- 标题和NFC配网按钮 自定义NFC弹窗-->
+    <text>设备网络连接状态：{{ status.device_online }}</text>
+    <button type="primary" bindtap="bind_wifi_nfc_button" >NFC配网</button>
+  </view>
+
+  <view class="body-wrapper">
+  <!-- 外层容器设置为 flex 布局 -->
+  <view class="body-status-wrapper" style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+    <!-- 风扇图标 -->
+    <image style="height: 200px; width: 200px;" wx:if="{{ status.fan }}" src="../image/fangif.gif"></image>
+    <image style="height: 200px; width: 200px;" wx:else src="../image/fanoff.png"></image>
+
+    <!-- lamp图标 -->
+    <image style="height: 200px; width: 200px;" wx:if="{{ led_control_status }}" src="../image/lampon.png"></image>
+    <image style="height: 200px; width: 200px;" wx:else src="../image/lampoff.png"></image>
+  </view>
+
+
+
+
+
+    <!-----------------------------------1. 温度和湿度显示 ----------------------------------->
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">湿度</text>
+          <text>{{ sensor.humi }}%</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 10px;" src="../image/humi.png"></image>
+        </view>
+      </view>
+      <view class="body-timer-style" >
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">温度</text>
+          <text>{{ sensor.temp }}℃</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 10px;" src="../image/temp.png"></image>
+        </view>
+      </view>
+    </view>
+
+
+
+
+
+
+
+    <!-----------------------------------2. 风扇手动控制和定时器控制 ----------------------------------->
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">风扇</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_fan_control_change" style="margin-top:12px; margin-right: 5px;" checked="{{ fan_control_status }}"></switch>
+        </view>
+      </view>
+
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">蜂鸣器</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_auto_control_change" style="margin-top:12px; margin-right: 5px;" checked="{{ Beep_control_status }}"></switch>
+        </view>
+      </view>
+    </view>
+<!-----------------------------------3. 灯光开启和颜色设置 ----------------------------------->
+<view class="body-timer-wrapper">
+  <view class=".body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 18px;">灯光</text>
+          <text style="font-size: 18px;">{{ led_control_text }}</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_led_control_change" style="margin-top: 15px; margin-right: 5px;" checked="{{ led_control_status }}"></switch>
+        </view>
+      </view>
+
+      <view class=".body-timer-style" bindtap="bind_set_color_top">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">颜色</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 36px; height: 36px; margin-top: 11px; margin-right: 10px;" src="../image/select_color.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-----------------------------------4. 亮度调节和光照显示  ----------------------------------->
+    <view class="body-timer-wrapper">
+      <view class=".body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">CO2</text>
+          <text>{{ sensor.CO2 }}%</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 11px; margin-right: 10px;" src="../image/CO.jpg"></image>
+        </view>
+      </view>
+      <!-- 光照强度 -->
+      <view class=".body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">光照</text>
+          <text>{{ light_sensor_value }}Lux</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 11px; margin-right: 10px;" src="../image/light.png"></image>
+        </view>
+      </view>
+    </view>
+
+  
+    
+  </view>
+  
+</view>
+

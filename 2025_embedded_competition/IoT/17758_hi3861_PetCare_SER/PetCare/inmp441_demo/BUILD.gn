@@ -1,0 +1,19 @@
+prebuilt_static_library("libi2s") {
+    source = "//device/hisilicon/hispark_pegasus/sdk_liteos/build/libs/libi2s.a"
+}
+
+static_library("inmp441_demo") {
+    sources = [
+        "inmp441_demo.c",
+    ]
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/include",
+        "//device/hisilicon/hispark_pegasus/hi3861_adapter/kal/cmsis",
+    ]
+    deps = [
+        ":libi2s"
+    ]
+}

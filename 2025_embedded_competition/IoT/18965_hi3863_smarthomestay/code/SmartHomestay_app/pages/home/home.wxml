@@ -1,0 +1,181 @@
+<!-- pages/home/home.wxml -->
+<van-action-sheet 
+  show="{{ nfc_show }}" 
+  title="NFC配网设置"
+  bind:close="bind_wifi_nfc_button"
+  bind:select="bind_wifi_nfc_button">
+  <view class="nfc-root">
+    <view class="nfc-left-wrapper">
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi名称:</text> 
+        <input bindinput="bind_wifi_ssid_Input" placeholder="请输入WiFi名称"/>
+      </view>
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi密码:</text>
+        <input bindinput="bind_wifi_passwd_Input" placeholder="请输入WiFi密码" password/>
+      </view>
+    </view>
+    <view class="nfc-right-wrapper">
+      <button style="width: 120px;" bindtap="bind_wifi_start_set_button">开始配置</button>
+    </view>
+  </view>
+</van-action-sheet>
+
+<view class="root">
+  <view class="title-wrapper">
+    <van-notice-bar scrollable text="提示：没有连接附近WiFi时，请先进行NFC配网" />
+    <text>设备网络连接状态：{{ status.device_online }}</text>
+    <button type="primary" bindtap="bind_wifi_nfc_button">NFC配网</button>
+  </view>
+
+  <view class="body-wrapper">
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">湿度</text>
+          <text>{{ sensor.humidity }}%</text>
+        </view>
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 20px;" src="../image/humidity.png"></image>
+        </view>
+      </view>
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">温度</text>
+          <text>{{ sensor.temperature }}℃</text>
+        </view>
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 20px;" src="../image/temperature.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">人体</text>
+          <text>{{ status.is_Body ? '有人' : '无人' }}</text>
+        </view>
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 18px;"  
+                 src="{{ status.is_Body ? '../image/body_on.png' : '../image/body_off.png' }}"></image>
+        </view>
+      </view>
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">气压</text>
+          <text>{{ sensor.pressure }}hPa</text>
+        </view>
+        <view class="body-timer-right">
+		<image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 20px;" src="../image/pressure.png"></image>
+		</view> 
+      </view>
+    </view>
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">自动模式</text>
+        </view>
+        <view class="body-timer-right">
+          <switch bindchange="bind_auto_mode_change" 
+                  style="margin-top:12px; margin-right: 5px;" 
+                  checked="{{ status.autoMode }}"
+                  loading="{{ autoModeLoading }}"></switch>
+        </view>
+      </view>
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">蜂鸣器</text>
+          <!-- 添加自动模式提示 -->
+          <text wx:if="{{status.autoMode}}">(自动控制中)</text>
+        </view>
+        <view class="body-timer-right">
+          <switch bindchange="bind_beep_change" 
+                  style="margin-top:12px; margin-right: 5px;" 
+                  checked="{{ status.beep }}"
+                  loading="{{ beepLoading }}"
+                  disabled="{{ status.autoMode }}"></switch>
+        </view>
+      </view>
+    </view>
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">风扇</text>
+          <text wx:if="{{status.autoMode}}">(自动控制中)</text>
+        </view>
+        <view class="body-timer-right">
+          <switch bindchange="bind_fan_control_change" 
+                  style="margin-top:12px; margin-right: 5px;" 
+                  checked="{{ status.fan }}"
+                  loading="{{ fanLoading }}"
+                  disabled="{{ status.autoMode }}"></switch>
+        </view>
+      </view>
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">灯光</text>
+          <text wx:if="{{status.autoMode}}">(自动控制中)</text>
+        </view>
+        <view class="body-timer-right">
+          <switch bindchange="bind_lamp_control_change" 
+                  style="margin-top:12px; margin-right: 5px;" 
+                  checked="{{ status.lamp }}"
+                  loading="{{ lampLoading }}"
+                  disabled="{{ status.autoMode }}"></switch>
+        </view>
+      </view>
+    </view>
+    
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+       <view class="body-timer-left">
+         <text style="font-size: 20px;">语音助手</text>
+       </view>
+       <view class="body-timer-right">
+         <switch bindchange="bind_voice_control_change" 
+                 style="margin-top:12px; margin-right: 5px;" 
+                 checked="{{ status.voice_control }}"
+                 loading="{{ voiceLoading }}"></switch>
+       </view>
+      </view>
+      <view class="body-timer-style">
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">窗户</text>
+          <!-- 添加自动模式提示 -->
+          <text wx:if="{{status.autoMode}}">(自动控制中)</text>
+        </view>
+        <view class="body-timer-right">
+          <switch bindchange="bind_servo_control_change" 
+                  style="margin-top:12px; margin-right: 5px;" 
+                  checked="{{ status.servo }}"
+                  disabled="{{ status.autoMode }}"></switch>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="body-timer-wrapper">
+    <view class="body-timer-style">
+      <view class="body-timer-left">
+        <text style="font-size: 20px;">卧室风扇</text>
+        <text wx:if="{{status.autoMode}}">(自动控制中)</text>
+      </view>
+      <view class="body-timer-right">
+        <switch bindchange="bind_lfan_control_change" 
+                style="margin-top:12px; margin-right: 5px;" 
+                checked="{{ status.lfan }}"
+                loading="{{ lfanLoading }}"
+                disabled="{{ status.autoMode }}"></switch>
+      </view>
+    </view>
+    <view class="body-timer-style">
+     <view class="body-timer-left">
+       <text style="font-size: 20px;">更多</text>
+      
+     </view>
+    </view>
+  </view>
+</view>

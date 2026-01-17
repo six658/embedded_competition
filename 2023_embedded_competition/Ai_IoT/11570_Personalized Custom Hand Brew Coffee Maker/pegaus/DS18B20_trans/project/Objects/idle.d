@@ -1,0 +1,9 @@
+.\objects\idle.o: ..\rt-thread\src\idle.c
+.\objects\idle.o: ..\rt-thread\include\rthw.h
+.\objects\idle.o: ..\rt-thread\include\rtthread.h
+.\objects\idle.o: ..\rt-thread\bsp\rtconfig.h
+.\objects\idle.o: ..\rt-thread\include\rtthread.h
+.\objects\idle.o: ..\rt-thread\include\rtdebug.h
+.\objects\idle.o: ..\rt-thread\include\rtdef.h
+.\objects\idle.o: F:\stm32\software\Keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+.\objects\idle.o: ..\rt-thread\include\rtservice.h

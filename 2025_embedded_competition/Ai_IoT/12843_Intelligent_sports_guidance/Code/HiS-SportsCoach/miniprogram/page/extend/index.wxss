@@ -1,0 +1,13 @@
+/*!
+ * WeUI v2.3.0 (https://github.com/weui/weui-wxss)
+ * Copyright 2020 Tencent, Inc.
+ * Licensed under the MIT license
+ */
+ .picker{
+  padding: 10px 13px;
+  background-color: #FFFFFF;
+}
+
+slider {
+  margin: 5;
+}

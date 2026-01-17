@@ -1,0 +1,38 @@
+static_library("wifi_Demo") {
+  sources = [
+    "wifi.c",
+    "cjson_init.c",
+    "hal_iot_adc.c",
+    "hal_iot_gpio_ex.c",
+    "iot_hmac.c",
+    "iot_log.c",
+    "iot_main.c",
+    "iot_profile.c",
+    "iot_sta.c",
+    "app_demo_config.c",
+    "app_demo_environment.c",
+    "app_demo_i2c_oled.c",
+    "app_demo_mq2.c",
+    "app_demo_aht20.c",
+    "task_start.c",
+    "sim900a.c",
+    "pwm_servo.c",
+  ]
+
+  include_dirs = [
+    
+    "./",
+    "//utils/native/lite/include",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/lwip_sack/include/lwip",
+    "//third_party/cJSON",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/mbedtls/include/mbedtls",
+    "//foundation/communication/wifi_lite/interfaces/wifiservice",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/paho.mqtt.c/include/mqtt",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/libcoap/include/coap2",
+   "//commonlibrary/utils_lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iothardware/peripheral/interfaces/inner_api",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/include",
+  ]
+}

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 课堂注意力分析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .status-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #48bb78;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        select, input[type="checkbox"] {
+            padding: 0.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .chart-section, .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #4299e1;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-container {
+            position: relative;
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            min-height: 400px;
+            margin-bottom: 1rem;
+        }
+
+        #timeline-points {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .chart-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .student-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .student-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .student-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left-color: #4299e1;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-id {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .student-stats {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .attention-score {
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .score-high { background: #48bb78; }
+        .score-medium { background: #ed8936; }
+        .score-low { background: #f56565; }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎓 课堂注意力分析系统</h1>
+        <div class="subtitle">实时监控学生注意力状态，提升教学效果</div>
+        <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span id="connection-status">系统在线</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 控制面板 -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="time-range">时间范围:</label>
+                <select id="time-range">
+                    <option value="1">近1小时</option>
+                    <option value="2" selected>近2小时</option>
+                    <option value="6">近6小时</option>
+                    <option value="24">近24小时</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="auto-refresh">自动刷新:</label>
+                <input type="checkbox" id="auto-refresh" checked>
+            </div>
+            <button class="btn" onclick="refreshData()">🔄 立即刷新</button>
+            <button class="btn" onclick="generateTestDataForChart()">📊 生成测试数据</button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total-students">0</div>
+                <div class="stat-label">在线学生</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-attention">--</div>
+                <div class="stat-label">平均注意力</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="high-attention-rate">--%</div>
+                <div class="stat-label">高注意力比例</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-records">0</div>
+                <div class="stat-label">记录数量</div>
+            </div>
+        </div>
+
+        <!-- 主要内容 -->
+        <div class="main-content">
+            <!-- 图表区域 -->
+            <div class="chart-section">
+                <h2 class="section-title">📈 注意力趋势图表</h2>
+                <div class="chart-container">
+                    <div class="chart-placeholder">📊 注意力趋势图表加载中...</div>
+                    <div id="timeline-points"></div>
+                </div>
+            </div>
+
+            <!-- 侧边栏 -->
+            <div class="sidebar">
+                <h2 class="section-title">👥 学生列表</h2>
+                <div class="student-list" id="student-list">
+                    <div class="chart-placeholder">学生数据加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 配置
+        const API_BASE = window.location.origin;
+        let currentTimeRange = 2;
+        let isAutoRefresh = true;
+        let refreshTimer = null;
+
+        // 页面加载时初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('🎓 课堂注意力分析系统初始化...');
+            initializeSystem();
+        });
+
+        // 初始化系统
+        function initializeSystem() {
+            // 设置事件监听器
+            document.getElementById('time-range').addEventListener('change', function() {
+                currentTimeRange = parseInt(this.value);
+                refreshData();
+            });
+
+            document.getElementById('auto-refresh').addEventListener('change', function() {
+                isAutoRefresh = this.checked;
+                if (isAutoRefresh) {
+                    startAutoRefresh();
+                } else {
+                    stopAutoRefresh();
+                }
+            });
+
+            // 首次加载数据
+            refreshData();
+            
+            // 开始自动刷新
+            startAutoRefresh();
+            
+            // 检查系统健康状态
+            checkSystemHealth();
+        }
+
+        // 刷新所有数据
+        async function refreshData() {
+            console.log('🔄 刷新数据...');
+            
+            try {
+                await Promise.all([
+                    loadSummaryData(),
+                    loadStudentStats(),
+                    loadTimelineData()
+                ]);
+                
+                updateConnectionStatus('在线', true);
+            } catch (error) {
+                console.error('❌ 数据刷新失败:', error);
+                updateConnectionStatus('离线', false);
+                showAlert('数据加载失败，请检查网络连接', 'warning');
+            }
+        }
+
+        // 加载概览数据
+        async function loadSummaryData() {
+            try {
+                let response = await fetch(`${API_BASE}/api/test/status`);
+                let data = await response.json();
+                
+                if (data.status === 'success' && data.has_data) {
+                    console.log('✅ 使用测试数据统计:', data);
+                    updateSummaryCardsWithTestData(data);
+                    return;
+                }
+                
+                console.log('⚠️ 测试数据统计不可用，使用正常数据');
+                response = await fetch(`${API_BASE}/api/attention/summary?hours=${currentTimeRange}`);
+                data = await response.json();
+                
+                if (data.status === 'success') {
+                    updateSummaryCards(data.summary);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('加载概览数据失败:', error);
+                throw error;
+            }
+        }
+
+        // 使用测试数据更新概览卡片
+        function updateSummaryCardsWithTestData(testStatus) {
+            document.getElementById('total-students').textContent = testStatus.student_count || 0;
+            
+            const avgScore = testStatus.avg_score ? Math.round(testStatus.avg_score) : 0;
+            document.getElementById('avg-attention').textContent = avgScore ? `${avgScore}分` : '--';
+            
+            const highRate = testStatus.high_score_rate ? Math.round(testStatus.high_score_rate) : 0;
+            document.getElementById('high-attention-rate').textContent = `${highRate}%`;
+            
+            document.getElementById('total-records').textContent = testStatus.total_records || 0;
+        }
+
+        // 加载学生统计数据
+        async function loadStudentStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/attention/stats?hours=${currentTimeRange}`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    updateStudentList(data.stats);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('加载学生数据失败:', error);
+                document.getElementById('student-list').innerHTML = 
+                    '<div class="chart-placeholder">学生数据加载失败</div>';
+                throw error;
+            }
+        }
+
+        // 加载时间线数据
+        async function loadTimelineData() {
+            try {
+                console.log('🔄 开始加载图表数据...');
+                
+                // 首先尝试加载测试数据
+                let response = await fetch(`${API_BASE}/api/test/chart-data?hours=${currentTimeRange}`);
+                let data = await response.json();
+                
+                console.log('📊 API响应:', data);
+                
+                if (data.status === 'success' && data.data && data.data.students) {
+                    console.log('✅ 使用测试数据渲染图表');
+                    updateTimelineChartWithTestData(data.data);
+                    return;
+                }
+                
+                console.log('⚠️ 测试数据不可用，尝试正常数据');
+                response = await fetch(`${API_BASE}/api/attention/timeline?hours=${currentTimeRange}`);
+                data = await response.json();
+                
+                if (data.status === 'success') {
+                    updateTimelineChart(data.timeline);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('❌ 加载时间线数据失败:', error);
+                const placeholder = document.querySelector('.chart-placeholder');
+                if (placeholder) {
+                    placeholder.innerHTML = '📊 图表数据加载失败。<br><button onclick="generateTestDataForChart()" style="margin-top:10px;padding:5px 10px;background:#4299e1;color:white;border:none;border-radius:4px;cursor:pointer;">生成测试数据</button>';
+                }
+                throw error;
+            }
+        }
+
+        // 使用测试数据更新时间线图表
+        function updateTimelineChartWithTestData(testData) {
+            console.log('🎯 开始渲染图表，数据:', testData);
+            
+            const container = document.getElementById('timeline-points');
+            const placeholder = document.querySelector('.chart-placeholder');
+            
+            if (!testData.students || Object.keys(testData.students).length === 0) {
+                console.log('❌ 没有学生数据');
+                if (placeholder) {
+                    placeholder.innerHTML = '📊 没有测试数据。<button onclick="generateTestDataForChart()" style="margin-top:10px;padding:5px 10px;background:#4299e1;color:white;border:none;border-radius:4px;cursor:pointer;">生成测试数据</button>';
+                    placeholder.style.display = 'block';
+                }
+                return;
+            }
+
+            // 隐藏占位符
+            if (placeholder) {
+                placeholder.style.display = 'none';
+            }
+            
+            // 清空现有内容
+            container.innerHTML = '';
+            
+            // 获取时间线
+            const timeline = testData.timeline || [];
+            if (timeline.length === 0) {
+                console.log('❌ 没有时间线数据');
+                return;
+            }
+            
+            // 创建多条线的图表
+            const colors = ['#4299e1', '#48bb78', '#ed8936', '#f56565', '#9f7aea'];
+            const students = Object.keys(testData.students);
+            
+            console.log(`📈 准备绘制图表: ${students.length}个学生, ${timeline.length}个时间点`);
+            
+            // 设置固定尺寸
+            const containerWidth = 800;
+            const containerHeight = 350;
+            
+            // 创建SVG元素
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', containerWidth);
+            svg.setAttribute('height', containerHeight);
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            
+            // 找出所有分数的范围
+            let allScores = [];
+            students.forEach(studentId => {
+                const studentData = testData.students[studentId].data;
+                allScores = allScores.concat(studentData.map(d => d.score));
+            });
+            
+            const minScore = Math.min(...allScores);
+            const maxScore = Math.max(...allScores);
+            const scoreRange = maxScore - minScore || 1;
+            
+            console.log('📊 分数范围:', { min: minScore, max: maxScore, range: scoreRange });
+            
+            // 为每个学生绘制趋势线
+            students.forEach((studentId, index) => {
+                const studentData = testData.students[studentId].data;
+                const color = colors[index % colors.length];
+                const studentName = testData.students[studentId].name;
+                
+                console.log(`🎨 绘制学生 ${studentName}, 颜色: ${color}, 数据点: ${studentData.length}`);
+                
+                // 创建路径字符串
+                let pathData = '';
+                studentData.forEach((point, i) => {
+                    const x = (i / (studentData.length - 1)) * (containerWidth - 40) + 20;
+                    const y = containerHeight - 20 - ((point.score - minScore) / scoreRange) * (containerHeight - 40);
+                    
+                    if (i === 0) {
+                        pathData += `M ${x} ${y}`;
+                    } else {
+                        pathData += ` L ${x} ${y}`;
+                    }
+                });
+                
+                // 创建路径元素
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('stroke', color);
+                path.setAttribute('stroke-width', '3');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(path);
+                
+                // 添加数据点
+                studentData.forEach((point, i) => {
+                    const x = (i / (studentData.length - 1)) * (containerWidth - 40) + 20;
+                    const y = containerHeight - 20 - ((point.score - minScore) / scoreRange) * (containerHeight - 40);
+                    
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('cx', x);
+                    circle.setAttribute('cy', y);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('fill', color);
+                    circle.setAttribute('stroke', 'white');
+                    circle.setAttribute('stroke-width', '2');
+                    circle.style.cursor = 'pointer';
+                    
+                    // 添加tooltip
+                    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+                    title.textContent = `${studentName}: ${point.score}分 (${point.time})`;
+                    circle.appendChild(title);
+                    
+                    svg.appendChild(circle);
+                });
+            });
+            
+            container.appendChild(svg);
+            
+            // 添加图例
+            const legend = document.createElement('div');
+            legend.style.cssText = 'position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.95);padding:10px;border-radius:8px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.1);';
+            
+            students.forEach((studentId, index) => {
+                const color = colors[index % colors.length];
+                const studentName = testData.students[studentId].name;
+                const legendItem = document.createElement('div');
+                legendItem.style.cssText = 'display:flex;align-items:center;margin-bottom:5px;';
+                legendItem.innerHTML = `
+                    <div style="width:16px;height:16px;background:${color};margin-right:8px;border-radius:3px;"></div>
+                    <span style="font-weight:500;">${studentName}</span>
+                `;
+                legend.appendChild(legendItem);
+            });
+            
+            container.appendChild(legend);
+            
+            console.log(`✅ 图表渲染完成: ${students.length}个学生, ${timeline.length}个时间点`);
+        }
+
+        // 生成测试图表数据
+        async function generateTestDataForChart() {
+            try {
+                console.log('🔄 开始生成测试数据...');
+                showAlert('正在生成测试数据...', 'info');
+                
+                const response = await fetch(`${API_BASE}/api/test/generate-data`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ hours: currentTimeRange, student_count: 5 })
+                });
+                
+                const data = await response.json();
+                console.log('📊 生成结果:', data);
+                
+                if (data.status === 'success') {
+                    showAlert('测试数据生成成功!', 'success');
+                    setTimeout(() => {
+                        refreshData();
+                    }, 1000);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('❌ 生成测试数据失败:', error);
+                showAlert('生成测试数据失败: ' + error.message, 'error');
+            }
+        }
+
+        // 更新学生列表
+        function updateStudentList(stats) {
+            const container = document.getElementById('student-list');
+            
+            if (!stats || stats.length === 0) {
+                container.innerHTML = '<div class="chart-placeholder">暂无学生数据</div>';
+                return;
+            }
+
+            const html = stats.map(student => {
+                const avgScore = Math.round(student.avg_score || 0);
+                let scoreClass = 'score-low';
+                if (avgScore >= 80) scoreClass = 'score-high';
+                else if (avgScore >= 60) scoreClass = 'score-medium';
+
+                return `
+                    <div class="student-item">
+                        <div class="student-info">
+                            <div class="student-id">👤 学号: ${student.student_id}</div>
+                            <div class="student-stats">
+                                记录: ${student.record_count} | 
+                                低注意力: ${student.low_attention_count || 0}次
+                            </div>
+                        </div>
+                        <div class="attention-score ${scoreClass}">
+                            ${avgScore}分
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        // 检查系统健康状态
+        async function checkSystemHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    updateConnectionStatus('系统健康', true);
+                } else {
+                    updateConnectionStatus('系统异常', false);
+                }
+            } catch (error) {
+                console.error('健康检查失败:', error);
+                updateConnectionStatus('连接失败', false);
+            }
+        }
+
+        // 更新连接状态
+        function updateConnectionStatus(status, isOnline) {
+            const statusElement = document.getElementById('connection-status');
+            const dotElement = document.querySelector('.status-dot');
+            
+            statusElement.textContent = status;
+            
+            if (isOnline) {
+                dotElement.style.background = '#48bb78';
+                dotElement.style.animation = 'pulse 2s infinite';
+            } else {
+                dotElement.style.background = '#f56565';
+                dotElement.style.animation = 'none';
+            }
+        }
+
+        // 显示警告信息
+        function showAlert(message, type = 'info') {
+            const alertColors = {
+                info: '#4299e1',
+                success: '#48bb78',
+                warning: '#ed8936',
+                error: '#f56565'
+            };
+            
+            const alert = document.createElement('div');
+            alert.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${alertColors[type] || alertColors.info};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 1000;
+                max-width: 300px;
+                font-weight: 500;
+            `;
+            alert.textContent = message;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+
+        // 自动刷新
+        function startAutoRefresh() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            
+            refreshTimer = setInterval(() => {
+                if (isAutoRefresh) {
+                    refreshData();
+                }
+            }, 30000);
+        }
+
+        function stopAutoRefresh() {
+            if (refreshTimer) {
+                clearInterval(refreshTimer);
+                refreshTimer = null;
+            }
+        }
+
+        // 页面卸载时清理
+        window.addEventListener('beforeunload', function() {
+            stopAutoRefresh();
+        });
+    </script>
+</body>
+</html> 

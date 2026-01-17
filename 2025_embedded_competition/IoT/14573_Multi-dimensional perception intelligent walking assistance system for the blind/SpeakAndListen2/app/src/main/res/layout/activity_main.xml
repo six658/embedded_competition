@@ -1,0 +1,61 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activity.MainActivity"
+    android:background="@drawable/first_in">
+
+   <Button
+       android:id="@+id/scan_dev_btn"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+         android:visibility="gone"
+       />
+
+   <TextView
+       android:id="@+id/rfid_tv"
+       android:layout_width="fill_parent"
+       android:layout_height="40dp"
+       android:layout_alignParentTop="true"
+       android:layout_alignParentEnd="true"
+       android:layout_marginStart="60dp"
+       android:layout_marginTop="10dp"
+       android:layout_marginEnd="30dp"
+       android:layout_marginBottom="60dp"
+       android:gravity="center"
+       android:text="RFID标签识别码"
+       android:textSize="18sp"
+       android:textColor="#FF0000"/>
+
+   <TextView
+       android:id="@+id/rev_tv"
+       android:layout_width="fill_parent"
+       android:layout_height="40dp"
+       android:layout_below="@+id/rfid_tv"
+       android:layout_alignParentStart="true"
+       android:layout_alignParentEnd="true"
+       android:layout_marginStart="60dp"
+       android:layout_marginTop="0dp"
+       android:layout_marginEnd="30dp"
+       android:gravity="center"
+       android:textSize="18sp"
+       android:textColor="#FF0000"/>
+    <Button
+        android:id="@+id/exit"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="@android:color/transparent"
+        android:theme="@android:style/Theme.Translucent"/>
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/photo_btn"
+        android:onClick="IdentifyTakePhotoImage"
+        android:text="识别拍照图片" />
+    <ProgressBar
+        android:visibility="gone"
+        android:id="@+id/pb_loading"
+        android:layout_centerInParent="true"
+        android:layout_width="60dp"
+        android:layout_height="60dp"/>
+</RelativeLayout>

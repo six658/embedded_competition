@@ -1,0 +1,74 @@
+config LORA
+    bool
+    prompt "lora config."
+    default y
+    depends on SAMPLE_GREENHOUSE_TEST
+    help
+        lora配置
+config LORA_UART_BUS
+    int
+    prompt "Set the Lora UART BUS."
+    default 0
+    depends on LORA
+
+config LORA_TXD_PIN
+    int
+    prompt "Choose Lora UART TXD pin."
+    depends on LORA
+    default 17
+
+config LORA_RXD_PIN
+    int
+    prompt "Choose Lora UART RXD pin."
+    depends on LORA
+    default 18
+
+config OLED
+    bool
+    prompt "OLED config."
+    default y
+    depends on SAMPLE_GREENHOUSE_TEST
+    help
+        OLED配置
+config OLED_UART_BUS
+    int
+    prompt "Set the OLED UART BUS."
+    default 1
+    depends on OLED
+
+config OLED_TXD_PIN
+    int
+    prompt "Choose OLED UART TXD pin."
+    depends on OLED
+    default 15
+
+config OLED_RXD_PIN
+    int
+    prompt "Choose OLED UART RXD pin."
+    depends on OLED
+        default 16
+
+config SU03T
+    bool
+    prompt "SU03T config."
+    default y
+    depends on SAMPLE_GREENHOUSE_TEST
+    help
+        SU03T
+config SU03T_UART_BUS
+    int
+    prompt "Set the SU03T UART BUS."
+    default 2
+    depends on SU03T
+
+config SU03T_TXD_PIN
+    int
+    prompt "Choose SU03T UART TXD pin."
+    depends on SU03T
+    default 7
+
+config SU03T_RXD_PIN
+    int
+    prompt "Choose SU03T UART RXD pin."
+    depends on SU03T
+        default 8

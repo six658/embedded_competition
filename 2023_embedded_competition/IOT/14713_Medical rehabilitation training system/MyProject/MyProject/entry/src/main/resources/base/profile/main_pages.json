@@ -1,0 +1,13 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/Enter",
+    "pages/Home",
+    "pages/Forgetpwd",
+    "pages/LoginPage",
+    "pages/SetFontSizePage",
+    "pages/SimpleVideoIndex",
+    "pages/SimpleVideoPlay",
+    "pages/MusicPage"
+  ]
+}

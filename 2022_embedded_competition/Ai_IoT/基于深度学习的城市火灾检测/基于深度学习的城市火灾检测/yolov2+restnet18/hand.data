@@ -1,0 +1,5 @@
+classes=1
+train =/ai/sample/fire_detect/training_dataset/list/fire_train.txt
+valid =/ai/sample/fire_detect/test_dataset/list/fire_test.txt
+names =/home/work/darknet-master/fire_detect.names
+backup =/home/hs132******/backup

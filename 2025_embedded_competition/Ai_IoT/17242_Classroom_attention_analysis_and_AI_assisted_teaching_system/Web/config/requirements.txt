@@ -1,0 +1,17 @@
+# 课堂注意力分析系统依赖包
+
+# MySQL数据库连接
+mysql-connector-python>=8.2.0
+
+# 环境变量处理
+python-dotenv>=1.0.0
+
+# HTTP请求处理
+requests>=2.31.0
+
+# 时间处理
+python-dateutil>=2.8.2
+
+# 华为云IoT设备接入SDK
+huaweicloudsdkiotda>=3.1.154
+huaweicloudsdkcore>=3.1.154 

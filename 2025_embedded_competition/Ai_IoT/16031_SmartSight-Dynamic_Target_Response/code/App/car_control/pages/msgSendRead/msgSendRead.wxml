@@ -1,0 +1,69 @@
+<view>
+		<!-- <button type="default" bindtap="SendMsg">SendMsg</button> -->
+		<text class="center">电磁炮</text>
+		
+    <view class='headerItem'>
+        <text>IP地址：</text>
+        <input type='text' bindinput='addIp'>
+        value="{{inputIp}}"
+        <!-- placeholder="192.168.xx.xx" -->
+        </input>
+      </view>
+  
+  <view class='content'>
+    <block wx:for="{{messageList}}" wx:key="index">
+        <view wx:if="{{item.from === 1}}" class='fromLeft'>
+          <text>{{item.text}}</text>
+        </view>
+        <view wx:else class='fromRight'>
+          <text>{{item.text}}</text>
+        </view>
+      </block>
+  </view>
+  <view class='UP_ENGINE'>
+    <button class="upengine-button" bindtouchstart="startSending"  data-dir="up_e" hover-class="button-hover">
+        <image class="upengine-image" src="/static/向上.png"></image>
+    </button>
+  </view>
+  <view class='SEND'>
+    <image class = "auto-image" src="/static/自动匹配.png"></image>
+    <switch class = "auto-switch" bindchange='SendAuto'/>
+    <button class = "send-button" bindtouchstart="startSending"  data-dir="send_e">
+        <image class="send-image" src="/static/发射-02.png"></image>
+    </button>
+  </view>
+  <view class='DOWN_ENGINE'>
+    <button class="downengine-button" bindtouchstart="startSending" bindtouchend="stopSending" data-dir="down_e">
+        <image class="downengine-image" src="/static/向下.png"></image>
+    </button>
+  </view>
+  <view class='UP'>
+    <button class = "up-button"bindtouchstart="startSending" bindtouchend="stopSending" data-dir="up">
+        <image class="up-image" src="/static/向上3.png"></image>
+    </button>
+  </view>
+  <view class='MIDDLE'>
+    <button class="left-button" bindtouchstart="startSending" bindtouchend="stopSending" data-dir="left">
+        <image class="left-image" src="/static/向左2.png"></image>
+    </button>
+    <button class="right-button" bindtouchstart="startSending" bindtouchend="stopSending" data-dir="right">
+        <image class="right-image" src="/static/向右2.png"></image>
+    </button>
+  </view>
+  <view class='DOWN'>
+    <button class = "down-button" bindtouchstart="startSending" bindtouchend="stopSending" data-dir="down" >
+        <image class = "down-image" src="/static/向下5.png"></image>
+    </button>
+  </view>
+  <!-- <view wx:if="{{sty==0}}">
+  <view class="score" style="background-color:{{score}};" catchtap='score'>
+    <text>按钮一</text>
+  </view> -->
+</view>
+
+<!-- <button class='btn1' open-type='openSetting'>
+    <image class='btnImg' src='../../images/wechat.png'></image>
+    <view>确定</view>
+ </button> -->
+
+<!-- </view> -->

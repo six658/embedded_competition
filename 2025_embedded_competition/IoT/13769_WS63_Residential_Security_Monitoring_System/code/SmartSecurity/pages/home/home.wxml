@@ -1,0 +1,220 @@
+<!-- 弹窗组件 -->
+<!-- NFC配网设置 -->
+<van-action-sheet 
+  show="{{ nfc_show }}" 
+  title="NFC配网设置"
+  bind:close="bind_wifi_nfc_button"
+  bind:select="bind_wifi_nfc_button">
+  <!-- 嵌套弹窗的布局 -->
+  <view class="nfc-root">
+    <view class="nfc-left-wrapper">
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi名称:</text> 
+        <input bindinput="bind_wifi_ssid_Input" placeholder="请输入WiFi名称"/>
+      </view>
+      <view class="nfc-wifi-wrapper">
+        <text>WiFi密码:</text>
+        <input bindinput="bind_wifi_passwd_Input" placeholder="请输入WiFi密码"/>
+      </view>
+    </view>
+    <view class="nfc-right-wrapper">
+      <button style="width: 120px;" bindtap="bind_wifi_start_set_button" >开始配置</button>
+    </view>
+  </view>
+</van-action-sheet>
+
+<!-- 主体组件 -->
+<view class="root">
+  <view class="title-wrapper">
+    <!-- 提示条幅 -->
+    <van-notice-bar 
+      scrollable text="提示：没有连接附近WiFi时，请先进行NFC配网" />
+    <!-- 标题和NFC配网按钮 自定义NFC弹窗-->
+    <text>设备网络连接状态：{{ status.device_online }}</text>
+    <button type="primary" bindtap="bind_wifi_nfc_button" >NFC配网</button>
+  </view>
+
+  <view class="body-wrapper">
+    <!-- 新增温湿度显示区域 -->
+    <view class="sensor-data-wrapper">
+      <view class="sensor-item">
+        <image src="../image/tempure.png" class="sensor-icon"></image>
+        <text class="sensor-value">{{ temperature !== null ? temperature : '--.-' }}°C</text>
+        <text class="sensor-label">温度</text>
+      </view>
+      <view class="sensor-item">
+        <image src="../image/humidity.png" class="sensor-icon"></image>
+        <text class="sensor-value">{{ humidity !== null ? humidity : '--.-' }}%</text>
+        <text class="sensor-label">湿度</text>
+      </view>
+    </view>
+
+<!--    <view class="body-status-wrapper">
+      <image style="height: 200px; width: 200px;" wx:if="{{ status.baojing }}" src="../image/baojing_on.png"></image>
+      <image style="height: 200px; width: 200px;" wx:else src="../image/baojing_off.png"></image>
+    </view> -->
+<!-- 漏水状态 -->
+<view class="leak-status-row">
+  <view class="leak-col">
+    <view class="leak-inner">
+      <text class="leak-label">漏水状态</text>
+    </view>
+  </view>
+  <view class="leak-col">
+    <view class="leak-inner leak-inner-icon">
+      <image src="../image/{{ leak_status === '漏水' ? 'water1.png' : 'water2.png' }}" class="sensor-icon"></image>
+    </view>
+  </view>
+  <view class="leak-col">
+    <view class="leak-inner">
+      <text class="leak-status-text" style="color: {{ leak_status === '漏水' ? '#3075d1' : '#2ecc71' }};">
+        {{ leak_status }}
+      </text>
+    </view>
+  </view>
+</view>
+
+
+<!-- 室内烟雾状态 -->
+<view class="leak-status-row">
+  <view class="leak-col">
+    <view class="leak-inner">
+      <text class="leak-label">烟雾状态</text>
+    </view>
+  </view>
+  <view class="leak-col">
+    <view class="leak-inner leak-inner-icon">
+      <image src="../image/{{ smoke_status === '异常' ? 'smoke12.png' : 'smoke11.png' }}" class="sensor-icon"></image>
+    </view>
+  </view>
+  <view class="leak-col">
+    <view class="leak-inner">
+      <text class="leak-status-text" style="color: {{ smoke_status === '异常' ? '#ffaa00' : '#2ecc71' }};">
+        {{ smoke_status }}
+      </text>
+    </view>
+  </view>
+</view>
+
+<!-- 火灾示警 -->
+<view class="leak-status-row">
+  <view class="leak-col">
+    <view class="leak-inner">
+      <text class="leak-label">火灾示警</text>
+    </view>
+  </view>
+  <view class="leak-col">
+    <view class="leak-inner leak-inner-icon">
+      <image src="../image/{{ fire_status === '异常' ? 'fire2.png' : 'fire.png' }}" class="sensor-icon"></image>
+    </view>
+  </view>
+  <view class="leak-col">
+    <view class="leak-inner">
+      <text class="leak-status-text" style="color: {{ fire_status === '异常' ? '#e74c3c' : '#2ecc71' }};">
+        {{ fire_status }}
+      </text>
+    </view>
+  </view>
+</view>
+
+
+
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">人体</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 10px;"  wx:if="{{ status.body }}" src="../image/body_on.png"></image>
+          <image style="width: 40px; height: 40px; margin-top: 8px; margin-right: 10px;"  wx:else src="../image/body_off.png"></image>
+        </view>
+      </view>
+      
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">自动</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_auto_control_change" style="margin-top:12px; margin-right: 5px;" checked="{{ status.auto }}"></switch>
+        </view>
+      </view>
+    </view>
+
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">蜂鸣器</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <switch bindchange="bind_buzzer_control_change" style="margin-top:12px; margin-right: 5px;" checked="{{ status.buzzer }}"></switch>
+        </view>
+      </view>
+      
+      <!-- 灯光控制组件 -->
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">风扇</text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <view class="flex items-center">
+            <switch bindchange="bind_light_switch_change" style="margin-top:12px; margin-right: 5px;" checked="{{ status.light }}"></switch>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 灯光详细控制面板 -->
+<!--    <view class="light-control-panel" wx:if="{{ status.light }}">
+      <view class="light-control-item">
+        <text>亮度:</text>
+        <slider bindchange="bind_light_brightness_change" min="0" max="100" value="{{ status.brightness }}" />
+        <text>{{ status.brightness }}%</text>
+      </view>
+      <view class="light-control-item">
+        <text>色温:</text>
+        <slider bindchange="bind_light_temperature_change" min="2700" max="6500" step="100" value="{{ status.temperature }}" />
+        <text>{{ status.temperature }}K</text>
+      </view>
+    </view> -->
+  </view>
+</view>
+<!-- 地址设置区域 -->
+<!-- 底部中间悬浮按钮 -->
+<view class="upload-location-btn-wrapper">
+  <button class="upload-location-btn" bindtap="onShowLocationModal">上传位置</button>
+</view>
+
+<!-- 自定义弹窗 -->
+<view wx:if="{{ showLocationModal }}" class="location-modal-mask">
+  <view class="location-modal">
+    <view class="modal-title">上传/确认家庭位置</view>
+    <view class="modal-item">
+      <text>地址：</text>
+      <input placeholder="请输入家庭地址" value="{{ modal_address }}" bindinput="onModalAddressInput"/>
+    </view>
+    <view class="modal-item">
+      <text>时间：</text>
+		<picker mode="datetime" value="{{ modal_time }}" bindchange="onModalTimeChange">
+		  <view class="picker-view">{{ modal_time || '请选择时间' }}</view>
+		</picker>
+    </view>
+    <view class="modal-btns">
+      <button size="mini" bindtap="onHideLocationModal">取消</button>
+      <button size="mini" type="primary" bindtap="onSaveLocationModal">保存并上传</button>
+    </view>
+  </view>
+</view>
+
+<!-- 火灾横幅警告 -->
+<view wx:if="{{ fire_alert_shown }}" class="fire-alert-bar">
+  【警告】检测到火灾！请立即查看家庭地址：{{ home_address }}，上报时间：{{ home_time }}
+</view>

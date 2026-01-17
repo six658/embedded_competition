@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <title>Heartbeat Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+<div id="main" style="width: 100%;height:100vh;"></div>
+<script>
+    var heartbeatData = Array.from({length: 24}, () => null); // initialize with null values
+
+    var socket = new SockJS('http://localhost:8080/ws');
+    var stompClient = Stomp.over(socket);
+
+    stompClient.connect({}, function(frame) {
+        console.log('Connected: ' + frame);
+
+        stompClient.subscribe('/topic/iotdata', function(gpsData) {
+            console.log("Received raw data: ", gpsData.body);
+
+            gpsData = JSON.parse(gpsData.body);
+            console.log("Parsed data: ", gpsData);
+
+            if(gpsData.hasOwnProperty('heartbeat')) {
+                var heartbeat = parseFloat(gpsData.heartbeat);
+
+                if (isNaN(heartbeat)) {
+                    console.error("Received invalid heartbeat: ", gpsData.heartbeat);
+                    return;
+                }
+
+                var hour = new Date().getHours(); // get the current hour
+
+                heartbeatData[hour] = heartbeat; // update the heartbeat data for this hour
+
+                myChart.setOption({
+                    series: [{
+                        data: heartbeatData
+                    }]
+                });
+
+                console.log("Chart updated with data: ", heartbeatData);
+            } else {
+                console.error('Received data does not include a heartbeat property: ', gpsData);
+            }
+        });
+
+        stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+    });
+
+    var myChart = echarts.init(document.getElementById('main'));
+
+    var option = {
+        tooltip: {
+            trigger: 'axis',
+            position: function (pt) {
+                return [pt[0], '10%'];
+            },
+            axisPointer: {
+                type: 'cross'
+            },
+            formatter: function (params) {
+                params = params[0];
+                return params.name + ': ' + params.value;
+            }
+        },
+        title: {
+            left: 'center',
+            text: 'Heartbeat Chart'
+        },
+        toolbox: {
+            feature: {
+                restore: {},
+                saveAsImage: {}
+            }
+        },
+        xAxis: {
+            type: 'category', // changed from 'time' to 'category'
+            data: Array.from({length: 24}, (_, i) => i + 'h'), // labels for each hour
+            splitLine: {
+                show: false
+            }
+        },
+        yAxis: {
+            type:'value',
+            boundaryGap: [0, '100%']
+        },
+        series: [
+            {
+                name: 'Heartbeat Data',
+                type: 'line',
+                showSymbol: false,
+                hoverAnimation: false,
+                data: heartbeatData
+            }
+        ]
+    };
+
+    myChart.setOption(option);
+</script>
+</body>
+
+</html>

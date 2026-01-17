@@ -1,0 +1,30 @@
+requests~=2.28.2
+Flask~=3.1.0
+Werkzeug~=3.1.3
+
+
+web_ai/
+│   ├──templates
+├── app/
+│   ├── routes/
+    │   ├── auth.py    # 认证相关路由
+    │   ├── conversations.py # 对话相关路由
+    │   ├── roles.py       # 角色相关路由
+    │   ├── settings.py    #用户设定的ai max_token
+│   ├── __init__.py         # 应用工厂和扩展初始化
+│   ├── models.py          # 数据库模型
+│   ├── utils.py           # 实用工具函数
+│   ├── config.py         # 配置文件
+│   └── errors.py          # 错误处理
+├── migrations/            # 数据库迁移文件夹
+├── requirements.txt       # 依赖文件
+└── run.py                 # 启动脚本
+
+
+pandas~=1.5.3
+paho-mqtt~=1.6.1
+sympy~=1.13.1
+APScheduler~=3.11.0
+numpy~=1.24.4
+matplotlib~=3.10.1
+pytz~=2022.7.1

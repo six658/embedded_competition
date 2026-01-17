@@ -1,0 +1,38 @@
+server:
+  port: 8080
+spring:
+  profiles: #将下面的dev也变为有效的配置
+    active: dev
+  main:  #调用dev里面的对象
+    allow-circular-references: true
+  datasource:
+    driver-class-name: ${sh.datasource.driver-class-name}
+    url: jdbc:mysql://${sh.datasource.host}:${sh.datasource.port}/${sh.datasource.database}
+    username: ${sh.datasource.username}
+    password: ${sh.datasource.password}
+  redis:
+    host: ${sh.redis.host}
+    port: ${sh.redis.port}
+    database: ${sh.redis.database}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml # 指定mapper.xml文件位置
+  configuration:
+    map-underscore-to-camel-case: true #开启驼峰命名和下划线命名的自动转换
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+sh:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: sh
+    # 设置jwt过期时间 20小时
+    admin-ttl: 72000000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: sh
+    user-ttl: 72000000
+    user-token-name: Authentication
+  alioss:
+   endpoint: ${sh.alioss.endpoint}
+   access-key-id: ${sh.alioss.access-key-id}
+   access-key-secret: ${sh.alioss.access-key-secret}
+   bucket-name: ${sh.alioss.access-bucket-name}

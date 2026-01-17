@@ -1,0 +1,95 @@
+/* pages/login/login.wxss */
+.bot{
+  background-color: transparent;   /*按钮透明*/  
+  border:none;				/*设置按钮边框*/
+  width:240rpx; 
+  height:90rpx;  
+  text-align: center;
+  line-height: 38px; 
+}
+.container_1{
+  border-radius: 30rpx;
+  background-color: white;
+  padding:100rpx;
+  border-top-width: 10rpx;
+}
+
+.container_2{
+  border-radius: 30rpx;
+  background-color: white;
+  padding:100rpx;
+}
+
+.userinfo-avatar {
+  overflow: hidden;
+  width: 128rpx;
+  height: 128rpx;
+  margin: 20rpx;
+  border-radius: 50%;
+}
+
+.user_name{
+  color:rgb(61, 61, 61);
+  font-weight: bold;
+  font-size: 60rpx;
+}
+.submit{
+  margin-top: 80rpx;
+  color: white;
+  background-color:rgb(51, 96, 192);
+  font-size: 64rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.divLine{
+  background: rgb(235, 235, 235);
+  width: 100%;
+  height: 2rpx;
+ }
+ page {
+  background-color: rgb(235, 235, 235);
+}
+
+.userinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #aaa;
+}
+.userinfo-avatar {
+  overflow: hidden;
+  width: 128rpx;
+  height: 128rpx;
+  margin: 20rpx;
+  border-radius: 50%;
+}
+.usermotto {
+  margin-top: 100px;
+}
+.usertext {
+  margin-top: 100px;
+}
+.userDevice {
+  width: 128px;
+  height: 128px;
+}
+.text_device {
+  width: 100px;
+  height: 100px;
+}
+.layout_horizontal{
+  height: 250rpx;
+  display: flex;
+  flex-direction: row;
+}
+.demo-text-1{
+  background-color: green;
+}
+.demo-text-2{
+  background-color: hsl(214, 55%, 53%);
+}
+.demo-text-3{
+  background-color: hsl(214, 4%, 69%);
+}

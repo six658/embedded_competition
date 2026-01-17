@@ -1,0 +1,425 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div id="barChart" style="width: 600px;height:400px;"></div>-->
+
+<!--<script>-->
+<!--    function init() {-->
+<!--        var colorMap = {-->
+<!--            'Guide': 'red',-->
+<!--            'suxiaoge': 'blue',-->
+<!--            'zhengziming': 'purple',-->
+<!--        };-->
+
+<!--        var socket = new SockJS('http://localhost:8080/ws');-->
+<!--        var stompClient = Stomp.over(socket);-->
+
+<!--        var barChartDiv = document.getElementById('barChart');-->
+<!--        var myChart = echarts.init(barChartDiv);-->
+
+<!--        var lastHeights = { 'Guide': 0, 'suxiaoge': 0, 'zhengziming': 0 };  // 初始化每个队员的高度为0-->
+
+<!--        var option = {-->
+<!--            xAxis: {-->
+<!--                type: 'category',-->
+<!--                data: ['导游海拔', '队员1海拔', '队员2海拔']-->
+<!--            },-->
+<!--            yAxis: {-->
+<!--                type: 'value',-->
+<!--                max: 'dataMax'-->
+<!--            },-->
+<!--            series: [-->
+<!--                {-->
+<!--                    type: 'bar',-->
+<!--                    data: [-->
+<!--                        {value: 0, itemStyle: {color: 'red'}},-->
+<!--                        {value: 0, itemStyle: {color: 'blue'}},-->
+<!--                        {value: 0, itemStyle: {color: 'purple'}}-->
+<!--                    ],-->
+<!--                    label: {-->
+<!--                        show: true,-->
+<!--                        position: 'top',-->
+<!--                        valueAnimation: true-->
+<!--                    }-->
+<!--                }-->
+<!--            ],-->
+<!--            animationDuration: 3000,-->
+<!--            animationDurationUpdate: 3000,-->
+<!--            animationEasing: 'linear',-->
+<!--            animationEasingUpdate: 'linear'-->
+<!--        };-->
+
+<!--        function update(name, height) {-->
+<!--            lastHeights[name] = height; // 更新队员的高度-->
+<!--            option.series[0].data[0].value = lastHeights['Guide'];-->
+<!--            option.series[0].data[0].itemStyle.color = colorMap['Guide'];-->
+<!--            option.series[0].data[1].value = lastHeights['suxiaoge'];-->
+<!--            option.series[0].data[1].itemStyle.color = colorMap['suxiaoge'];-->
+<!--            option.series[0].data[2].value = lastHeights['zhengziming'];-->
+<!--            option.series[0].data[2].itemStyle.color = colorMap['zhengziming'];-->
+<!--            myChart.setOption(option);-->
+<!--        }-->
+
+<!--        stompClient.connect({}, function(frame) {-->
+<!--            console.log('Connected: ' + frame);-->
+
+<!--            stompClient.subscribe('/topic/iotdata', function(gpsData) {-->
+<!--                gpsData = JSON.parse(gpsData.body);-->
+<!--                update(gpsData.name, parseFloat(gpsData.height)); // 每次只更新一个队员的高度-->
+<!--            });-->
+
+<!--            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));-->
+<!--        });-->
+<!--    }-->
+
+<!--    init(); // Call the init function when the script loads-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div id="barChart" style="width: 600px;height:400px;"></div>-->
+
+<!--<script>-->
+<!--    function init() {-->
+<!--        var socket = new SockJS('http://localhost:8080/ws');-->
+<!--        var stompClient = Stomp.over(socket);-->
+
+<!--        var barChartDiv = document.getElementById('barChart');-->
+<!--        var myChart = echarts.init(barChartDiv);-->
+
+<!--        var option = {-->
+<!--            xAxis: {-->
+<!--                type: 'category',-->
+<!--                data: ['红色导游', '蓝色队员1', '紫色队员2'],  // Now three categories-->
+<!--                animationDuration: 300,-->
+<!--                animationDurationUpdate: 300,-->
+<!--            },-->
+<!--            yAxis: {-->
+<!--                type: 'value',-->
+<!--                max: 'dataMax'-->
+<!--            },-->
+<!--            series: [-->
+<!--                {-->
+<!--                    name: '红色导游',-->
+<!--                    type: 'bar',-->
+<!--                    data: [[0, 0]],  // Initialize with one bar at position 0 with height 0-->
+<!--                    itemStyle: {-->
+<!--                        color: 'red'-->
+<!--                    },-->
+<!--                    label: {-->
+<!--                        show: true,-->
+<!--                        position: 'top',-->
+<!--                        valueAnimation: true-->
+<!--                    },-->
+<!--                    barWidth: '50%',-->
+<!--                    barGap: '20%'-->
+<!--                },-->
+<!--                {-->
+<!--                    name: '蓝色队员1',-->
+<!--                    type: 'bar',-->
+<!--                    data: [[1, 0]],  // Initialize with one bar at position 1 with height 0-->
+<!--                    itemStyle: {-->
+<!--                        color: 'blue'-->
+<!--                    },-->
+<!--                    label: {-->
+<!--                        show: true,-->
+<!--                        position: 'top',-->
+<!--                        valueAnimation: true-->
+<!--                    },-->
+<!--                    barWidth: '50%',-->
+<!--                    barGap: '20%'-->
+<!--                },-->
+<!--                {-->
+<!--                    name: '紫色队员2',-->
+<!--                    type: 'bar',-->
+<!--                    data: [[2, 0]],  // Initialize with one bar at position 2 with height 0-->
+<!--                    itemStyle: {-->
+<!--                        color: 'purple'-->
+<!--                    },-->
+<!--                    label: {-->
+<!--                        show: true,-->
+<!--                        position: 'top',-->
+<!--                        valueAnimation: true-->
+<!--                    },-->
+<!--                    barWidth: '50%',-->
+<!--                    barGap: '20%'-->
+<!--                }-->
+<!--            ],-->
+<!--            animationDuration: 3000,-->
+<!--            animationDurationUpdate: 3000,-->
+<!--            animationEasing: 'linear',-->
+<!--            animationEasingUpdate: 'linear'-->
+<!--        };-->
+
+<!--        function update(height1, height2, height3) {-->
+<!--            option.series[0].data = [[0, height1]];  // Update the height of the first bar-->
+<!--            option.series[1].data = [[1, height2]];  // Update the height of the second bar-->
+<!--            option.series[2].data = [[2, height3]];  // Update the height of the third bar-->
+<!--            myChart.setOption(option);-->
+<!--        }-->
+
+<!--        stompClient.connect({}, function(frame) {-->
+<!--            console.log('Connected: ' + frame);-->
+
+<!--            stompClient.subscribe('/topic/iotdata', function(gpsData) {-->
+<!--                gpsData = JSON.parse(gpsData.body);-->
+<!--                update(parseFloat(gpsData.height), parseFloat(gpsData.height2), parseFloat(gpsData.height3));-->
+<!--            });-->
+
+<!--            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));-->
+<!--        });-->
+<!--    }-->
+
+<!--    init(); // Call the init function when the script loads-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div id="barChart" style="width: 600px;height:400px;"></div>-->
+
+<!--<script>-->
+<!--    function init() {-->
+<!--        var socket = new SockJS('http://localhost:8080/ws');-->
+<!--        var stompClient = Stomp.over(socket);-->
+
+<!--        var barChartDiv = document.getElementById('barChart');-->
+<!--        var myChart = echarts.init(barChartDiv);-->
+
+<!--        var option = {-->
+<!--            xAxis: {-->
+<!--                type: 'category',-->
+<!--                data: ['海拔1', '海拔2', '海拔3'],  // Now three categories-->
+<!--                animationDuration: 300,-->
+<!--                animationDurationUpdate: 300,-->
+<!--            },-->
+<!--            yAxis: {-->
+<!--                type: 'value',-->
+<!--                max: 'dataMax'-->
+<!--            },-->
+<!--            series: [-->
+<!--                {-->
+<!--                    realtimeSort: true,-->
+<!--                    name: 'X',-->
+<!--                    type: 'bar',-->
+<!--                    barWidth: '20%',//设置柱条粗细-->
+<!--                    data: [0, 0, 0],  // Initialize with three bars with height 0-->
+<!--                    label: {-->
+<!--                        show: true,-->
+<!--                        position: 'top',-->
+<!--                        valueAnimation: true-->
+<!--                    }-->
+<!--                }-->
+<!--            ],-->
+<!--            legend: {-->
+<!--                show: true-->
+<!--            },-->
+<!--            animationDuration: 3000,-->
+<!--            animationDurationUpdate: 3000,-->
+<!--            animationEasing: 'linear',-->
+<!--            animationEasingUpdate: 'linear'-->
+<!--        };-->
+
+<!--        function update(height1, height2, height3) {-->
+<!--            option.series[0].data[0] = height1;  // Update the height of the first bar-->
+<!--            option.series[0].data[1] = height2;  // Update the height of the second bar-->
+<!--            option.series[0].data[2] = height3;  // Update the height of the third bar-->
+<!--            myChart.setOption(option);-->
+<!--        }-->
+
+<!--        stompClient.connect({}, function(frame) {-->
+<!--            console.log('Connected: ' + frame);-->
+
+<!--            stompClient.subscribe('/topic/iotdata', function(gpsData) {-->
+<!--                gpsData = JSON.parse(gpsData.body);-->
+<!--                update(parseFloat(gpsData.height), parseFloat(gpsData.height2), parseFloat(gpsData.height3));-->
+<!--            });-->
+
+<!--            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));-->
+<!--        });-->
+<!--    }-->
+
+<!--    init(); // Call the init function when the script loads-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+<div id="barChart" style="width: 300px;height:400px;"></div>
+
+<script>
+    function init() {
+        var socket = new SockJS('http://localhost:8080/ws');
+        var stompClient = Stomp.over(socket);
+
+        var barChartDiv = document.getElementById('barChart');
+        var myChart = echarts.init(barChartDiv);
+
+        var option = {
+            xAxis: {
+                type: 'category',
+                data: ['海拔'],  // Only one category
+                animationDuration: 300,
+                animationDurationUpdate: 300,
+            },
+            yAxis: {
+                type: 'value',
+                max: 'dataMax'
+            },
+            series: [
+                {
+                    realtimeSort: true,
+                    name: 'X',
+                    type: 'bar',
+                    barWidth: '20%',//设置柱条粗细
+                    data: [0],  // Initialize with one bar with height 0
+                    label: {
+                        show: true,
+                        position: 'top',
+                        valueAnimation: true
+                    }
+                }
+            ],
+            legend: {
+                show: true
+            },
+            animationDuration: 3000,
+            animationDurationUpdate: 3000,
+            animationEasing: 'linear',
+            animationEasingUpdate: 'linear'
+        };
+
+        function update(height) {
+            option.series[0].data[0] = height;  // Update the height of the single bar
+            myChart.setOption(option);
+        }
+
+        stompClient.connect({}, function(frame) {
+            console.log('Connected: ' + frame);
+
+            stompClient.subscribe('/topic/iotdata', function(gpsData) {
+                gpsData = JSON.parse(gpsData.body);
+                update(parseFloat(gpsData.height));
+            });
+
+            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+        });
+    }
+
+    init(); // Call the init function when the script loads
+</script>
+</body>
+</html>
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>-->
+<!--    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div id="barChart" style="width: 600px;height:400px;"></div>-->
+
+<!--<script>-->
+<!--    function init() {-->
+<!--        var socket = new SockJS('http://localhost:8080/ws');-->
+<!--        var stompClient = Stomp.over(socket);-->
+
+<!--        var barChartDiv = document.getElementById('barChart');-->
+<!--        var myChart = echarts.init(barChartDiv);-->
+
+<!--        var option = {-->
+<!--            xAxis: {-->
+<!--                max: 'dataMax'-->
+<!--            },-->
+<!--            yAxis: {-->
+<!--                type: 'category',-->
+<!--                data: ['height'],  // Only one category-->
+<!--                inverse: true,-->
+<!--                animationDuration: 300,-->
+<!--                animationDurationUpdate: 300,-->
+<!--            },-->
+<!--            series: [-->
+<!--                {-->
+<!--                    realtimeSort: true,-->
+<!--                    name: 'X',-->
+<!--                    type: 'bar',-->
+<!--                    data: [0],  // Initialize with one bar with height 0-->
+<!--                    label: {-->
+<!--                        show: true,-->
+<!--                        position: 'right',-->
+<!--                        valueAnimation: true-->
+<!--                    }-->
+<!--                }-->
+<!--            ],-->
+<!--            legend: {-->
+<!--                show: true-->
+<!--            },-->
+<!--            animationDuration: 3000,-->
+<!--            animationDurationUpdate: 3000,-->
+<!--            animationEasing: 'linear',-->
+<!--            animationEasingUpdate: 'linear'-->
+<!--        };-->
+
+<!--        function update(height) {-->
+<!--            option.series[0].data[0] = height;  // Update the height of the single bar-->
+<!--            myChart.setOption(option);-->
+<!--        }-->
+
+<!--        stompClient.connect({}, function(frame) {-->
+<!--            console.log('Connected: ' + frame);-->
+
+<!--            stompClient.subscribe('/topic/iotdata', function(gpsData) {-->
+<!--                gpsData = JSON.parse(gpsData.body);-->
+<!--                update(gpsData.height);-->
+<!--            });-->
+
+<!--            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));-->
+<!--        });-->
+<!--    }-->
+
+<!--    init(); // Call the init function when the script loads-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->

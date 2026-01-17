@@ -1,0 +1,26 @@
+--cpu Cortex-M3
+"a\startup_stm32f103x6.o"
+"a\usart.o"
+"a\main.o"
+"a\stm32f1xx_it.o"
+"a\stm32f1xx_hal_msp.o"
+"a\stm32f1xx_hal_gpio_ex.o"
+"a\stm32f1xx_hal_spi.o"
+"a\stm32f1xx_hal.o"
+"a\stm32f1xx_hal_rcc.o"
+"a\stm32f1xx_hal_rcc_ex.o"
+"a\stm32f1xx_hal_gpio.o"
+"a\stm32f1xx_hal_dma.o"
+"a\stm32f1xx_hal_cortex.o"
+"a\stm32f1xx_hal_pwr.o"
+"a\stm32f1xx_hal_flash.o"
+"a\stm32f1xx_hal_flash_ex.o"
+"a\stm32f1xx_hal_exti.o"
+"a\stm32f1xx_hal_tim.o"
+"a\stm32f1xx_hal_tim_ex.o"
+"a\stm32f1xx_hal_uart.o"
+"a\system_stm32f1xx.o"
+--strict --scatter "A\A.sct"
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "A.map" -o A\A.axf

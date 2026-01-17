@@ -1,0 +1,7 @@
+ config SAMPLE_SUPPORT_bear_01_TASK
+    bool
+    prompt "Support bear_01_TASK Sample."
+    default n
+    depends on ENABLE_bear_SAMPLE
+    help
+        This option means support bear_01_TASK Sample.

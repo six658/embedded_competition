@@ -1,0 +1,44 @@
+<!-- 电量显示条 -->
+<view style="margin-top: 10px;">
+  <van-progress color="#66cdaa" pivot-text="电量{{ Value.power }}%" percentage="{{ Value.power }}" />
+</view>
+
+<view style="margin-top: 10px; display: flex; flex-direction: row; ">
+  <view style="margin: auto;">
+    <switch bindchange="onbutton_startCar">小车电机</switch>
+  </view>
+  <view style="margin: auto;">
+    <switch bindchange="onbutton_bizhang">避障功能</switch>
+  </view>
+
+  <view style="margin: auto;">
+    <van-cell-group>
+      <van-field placeholder="请输入小车的IP地址" left-icon="sort" border="true" clickable="true" maxlength="15" error="true" bind:change="onChange_setCarIP" />
+    </van-cell-group>
+  </view>
+</view>
+
+
+<view class="control-root">
+  <view class="control-1" style="font-size: 20px;" bindtouchstart="onbutton_trunLeft_start" bindtouchend="onbutton_trunLeft_end">
+    <text style="margin: auto;">左转</text>
+  </view>
+
+  <view class="control-2" style="font-size: 20px;" bindtouchstart="onbutton_trunRight_start" bindtouchend="onbutton_trunRight_end">
+    <text style="margin: auto;">右转</text>
+  </view>
+  <view class="control-3">
+    <van-circle value="100" text="速度{{ Value.speed }}cm/s" size="100" />
+  </view>
+  <view class="control-4" style="font-size: 20px;" bindtouchstart="onbutton_trunRun_start" bindtouchend="onbutton_trunRun_end">
+    <text style="margin: auto;">前\n进</text>
+  </view>
+  <view class="control-5" style="font-size: 20px;" bindtouchstart="onbutton_trunBack_start" bindtouchend="onbutton_trunBack_end">
+    <text style="margin: auto;">后\n退</text>
+  </view>
+  <view class="control-6" style="font-size: 20px;">
+    <view style="height: 150px;">
+      <van-slider vertical bind:change="onChange_setGears" max="2" />
+    </view>
+  </view>
+</view>

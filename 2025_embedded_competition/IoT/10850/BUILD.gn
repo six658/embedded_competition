@@ -1,0 +1,41 @@
+# Copyright (c) 2020 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+static_library("all") {
+    sources = [
+        "DS18B20.c",
+        "water.c",
+        "TDS.c",
+        "hun.c",
+        "main.c",
+        "ph_sensor_demo.c",
+        "buzzer.c",
+        "motor.c",
+    ]
+
+    include_dirs = [
+        "//applications/BearPi/BearPi-HM_Nano/sample",
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//utils/native/lite/include",
+        "//base/iot_hardware/interfaces/kits/wifiiot_lite",
+        "//vendor/hisi/hi3861/hi3861/include",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//kernel/liteos_m/kernel/include",
+        "//base/iot_hardware/interfaces/kits/wifiiot_lite",
+        "//vendor/hisi/hi3861/hi3861/platform/os/Huawei_LiteOS/targets/hi3861v100/include",
+        "//kernel/liteos_m/arch/arm/cortex-m/include",
+        "//ohos_bundles/@bearpi/hm_nano_hi3861/include",
+        "//ohos_bundles/@bearpi/hm_nano_hi3861/platform/os/Huawei_LiteOS/components/lib/libc/musl/include",
+    ]
+
+}

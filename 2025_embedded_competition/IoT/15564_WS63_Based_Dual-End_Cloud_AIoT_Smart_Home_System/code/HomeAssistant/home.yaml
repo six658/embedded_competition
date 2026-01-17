@@ -1,0 +1,111 @@
+type: picture-elements
+image: /local/home/black.png
+elements:
+  - type: image
+    entity: switch.switch2
+    tap_action:
+      action: none
+    style:
+      pointer-events: none
+      top: 50%
+      left: 50%
+      width: 100%
+      mix_blend_mode: lighten
+    state_image:
+      "off": /local/home/wu.png
+      "on": /local/home/center.png
+  - type: image
+    entity: switch.switch3
+    tap_action:
+      action: none
+    style:
+      pointer-events: none
+      top: 50%
+      left: 50%
+      width: 100%
+      mix_blend_mode: lighten
+    state_image:
+      "off": /local/home/wu.png
+      "on": /local/home/left.png
+  - type: image
+    entity: light.light1
+    tap_action:
+      action: none
+    style:
+      pointer-events: none
+      top: 50%
+      left: 50%
+      width: 100%
+      mix_blend_mode: lighten
+    state_image:
+      "off": /local/home/wu.png
+      "on": /local/home/right.png
+  - type: image
+    entity: switch.switch2
+    tap_action:
+      action: toggle
+    style:
+      top: 50%
+      left: 45%
+      width: 11%
+    state_image:
+      "off": /local/home/灯全关.png
+      "on": /local/home/灯开.png
+  - type: image
+    entity: switch.switch3
+    tap_action:
+      action: toggle
+    style:
+      top: 70%
+      left: 20%
+      width: 9%
+    state_image:
+      "off": /local/home/灯全关.png
+      "on": /local/home/灯开.png
+  - type: image
+    entity: fan.fan2
+    tap_action:
+      action: more-info
+    style:
+      top: 25%
+      left: 15%
+      width: 8%
+    state_image:
+      "on": /local/home/空调冷.gif
+      "off": /local/home/空调关.png
+  - type: image
+    entity: fan.fan1
+    tap_action:
+      action: more-info
+    style:
+      top: 70%
+      left: 75%
+      width: 8%
+    state_image:
+      "on": /local/home/空调无AC.gif
+      "off": /local/home/空调无AC关.png
+  - type: image
+    entity: fan.motor
+    tap_action:
+      action: more-info
+    style:
+      top: 45%
+      left: 85%
+      width: 8%
+    state_image:
+      "on": /local/home/窗帘开.png
+      "off": /local/home/窗帘关.png
+  - type: image
+    entity: light.light1
+    tap_action:
+      action: more-info
+    style:
+      top: 55%
+      left: 78%
+      width: 8%
+    state_image:
+      "off": /local/home/射灯关.png
+      "on": /local/home/射灯开.png
+grid_options:
+  columns: 42
+  rows: 18

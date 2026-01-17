@@ -1,0 +1,17 @@
+static_library("test_board_example") {
+    sources = [
+        "test_board_example.c",
+        "//base/iot_hardware/bsp/src/hal_bsp_pcf8574.c",
+        "//base/iot_hardware/bsp/src/hal_bsp_sht20.c",
+        "//base/iot_hardware/bsp/src/hal_bsp_ap3216c.c",
+        "//base/iot_hardware/bsp/src/hal_bsp_aw2013.c",
+        "//base/iot_hardware/bsp/src/hal_bsp_ssd1306.c",
+    ]
+
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//base/iot_hardware/bsp/include"
+    ]
+}

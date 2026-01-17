@@ -1,0 +1,2 @@
+void buz();
+void stop();

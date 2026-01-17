@@ -1,0 +1,1 @@
+code/hi3861_code/test_lfs.a filter=lfs diff=lfs merge=lfs -text

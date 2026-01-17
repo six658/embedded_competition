@@ -1,0 +1,41 @@
+#===============================================================================
+# @brief    Kconfig file.
+# Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+#===============================================================================
+
+config SLE_SERVER_NAME
+    string
+    prompt "Set the name of the current SLE service.[<=32]"
+    default "SLE_SHIPSYSTEM"
+    depends on ENABLE_COMPREHENSIVE_SHIPSYSTEM_CASE
+    help
+        This option means the name of the SLE service.
+
+choice
+    prompt "Select compilation node"
+    default SAMPLE_SHIPSYSTEM_SLE_GATEWAY
+    config SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+        bool "Compilation Ship System sample gateway node."
+    config SAMPLE_SHIPSYSTEM_CONTROL_NODE
+        bool "Compilation Ship System sample control node."   
+    config SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+        bool "Compilation Ship System sample Environmental-collection node."
+endchoice
+
+if SAMPLE_SHIPSYSTEM_GATEWAY_NODE
+menu "Ship System Gateway_Node Configuration"
+    osource "application/samples/Comprehensive/ShipSystem/Gateway_Node/Kconfig"
+endmenu
+endif
+
+if SAMPLE_SHIPSYSTEM_CONTROL_NODE
+menu "Ship System Control_Node Configuration"
+    osource "application/samples/Comprehensive/ShipSystem/Control_Node/Kconfig"
+endmenu
+endif
+
+if SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+menu "Ship System Environmental-collection_node Configuration"
+    osource "application/samples/Comprehensive/ShipSystem/Collection_Node/Kconfig"
+endmenu
+endif

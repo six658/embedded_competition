@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能流水线云端控制系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">智能流水线云端控制系统</a>
+            <div class="d-flex align-items-center">
+                <span class="me-3">服务器连接: <span id="server-status" class="status-dot"></span></span>
+                <span>控制机连接: <span id="board-status" class="status-dot"></span></span>
+                <button id="btn-logout" class="btn btn-sm btn-outline-light ms-3">退出登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="container mt-5 pt-4">
+
+        <!-- 区域一：运行监控 -->
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header"><h5>运行监控</h5></div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="card text-white bg-dark">
+                            <div class="card-body">
+                                <h6 class="card-title">物品0</h6>
+                                <p id="count-0" class="display-4">0个</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-white bg-dark">
+                            <div class="card-body">
+                                <h6 class="card-title">物品1</h6>
+                                <p id="count-1" class="display-4">0个</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-white bg-dark">
+                            <div class="card-body">
+                                <h6 class="card-title">物品2</h6>
+                                <p id="count-2" class="display-4">0个</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 text-center">
+                    <button id="btn-refresh" class="btn btn-info me-2">刷新</button>
+                    <button id="btn-clear" class="btn btn-warning">清空</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 区域二：动作机构 -->
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header"><h5>动作机构 (仅手动模式可用)</h5></div>
+            <div class="card-body">
+                <button id="btn-mode-toggle" class="btn btn-primary mb-3">切换: 自动/手动</button>
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h6>弹出器0</h6>
+                        <button id="btn-gate0-on" class="btn btn-info">动作</button>
+                        <button id="btn-gate0-off" class="btn btn-light">复位</button>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>弹出器1</h6>
+                        <button id="btn-gate1-on" class="btn btn-info">动作</button>
+                        <button id="btn-gate1-off" class="btn btn-light">复位</button>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>阻拦器</h6>
+                        <button id="btn-blocker-on" class="btn btn-info">动作</button>
+                        <button id="btn-blocker-off" class="btn btn-light">复位</button>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>机械臂</h6>
+                        <button id="btn-arm-down" class="btn btn-info">下压</button>
+                        <button id="btn-arm-up" class="btn btn-light">抬起</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 区域三：传送带和印章 -->
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header"><h5>传送带和印章</h5></div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>传送带调速</h6>
+                        <button id="btn-speed-stop" class="btn btn-danger">停车</button>
+                        <button id="btn-speed-low" class="btn btn-success">低速</button>
+                        <button id="btn-speed-medium" class="btn btn-warning">中速</button>
+                        <button id="btn-speed-high" class="btn btn-primary">高速</button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>使用印章</h6>
+                        <button id="btn-stamp-0" class="btn btn-primary">0号</button>
+                        <button id="btn-stamp-1" class="btn btn-primary">1号</button>
+                        <button id="btn-stamp-2" class="btn btn-primary">2号</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 区域四：机械臂姿态设置 -->
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header"><h5>机械臂姿态设置 (设置0-100)</h5></div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>下压姿态</h6>
+                        <form id="form-pose-down">
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">底部</span>
+                                <input type="number" id="pose-down-0" class="form-control" min="0" max="100" value="48">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">中部</span>
+                                <input type="number" id="pose-down-1" class="form-control" min="0" max="100" value="5">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">前部</span>
+                                <input type="number" id="pose-down-2" class="form-control" min="0" max="100" value="33">
+                            </div>
+                            <button type="submit" class="btn btn-primary">设置</button>
+                        </form>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>抬起姿态</h6>
+                        <form id="form-pose-up">
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">底部</span>
+                                <input type="number" id="pose-up-0" class="form-control" min="0" max="100" value="48">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">中部</span>
+                                <input type="number" id="pose-up-1" class="form-control" min="0" max="100" value="20">
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">前部</span>
+                                <input type="number" id="pose-up-2" class="form-control" min="0" max="100" value="33">
+                            </div>
+                            <button type="submit" class="btn btn-primary">设置</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 操作反馈提示 -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="operationToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">操作反馈</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                操作已执行
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html> 

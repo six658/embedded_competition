@@ -1,0 +1,9 @@
+.\objects\scheduler.o: ..\rt-thread\src\scheduler.c
+.\objects\scheduler.o: ..\rt-thread\include\rtthread.h
+.\objects\scheduler.o: ..\rt-thread\bsp\rtconfig.h
+.\objects\scheduler.o: ..\rt-thread\include\rtthread.h
+.\objects\scheduler.o: ..\rt-thread\include\rtdebug.h
+.\objects\scheduler.o: ..\rt-thread\include\rtdef.h
+.\objects\scheduler.o: F:\stm32\software\Keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+.\objects\scheduler.o: ..\rt-thread\include\rtservice.h
+.\objects\scheduler.o: ..\rt-thread\include\rthw.h

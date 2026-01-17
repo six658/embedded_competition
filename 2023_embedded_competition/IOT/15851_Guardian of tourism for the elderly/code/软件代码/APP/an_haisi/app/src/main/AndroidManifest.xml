@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.zzm.haisi">
+
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.An_haisi"
+        tools:targetApi="31" >
+        <activity android:name="com.zzm.haisi.ChartUnion" />
+        <activity android:name="com.zzm.haisi.chart.MessageActivity" />
+        <activity android:name="com.zzm.haisi.setting.SendLocationActivity" />
+        <activity android:name="com.zzm.haisi.setting.SmartConfigActivity" />
+        <activity android:name="com.zzm.haisi.setting.UserInfoActivity" />
+        <!-- 添加权限声明 -->
+        <activity android:name="com.zzm.haisi.chart.BarChartActivity" />
+        <activity android:name="com.zzm.haisi.chart.PieChartActivity" />
+        <activity android:name="com.zzm.haisi.chart.LineChartActivity" />
+        <activity android:name="com.zzm.haisi.Main1Activity" />
+        <activity android:name="com.zzm.haisi.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="com.baidu.lbsapi.API_KEY"
+            android:value="hlUUBR4HEpqdGPQ1t3diVUlSunwfq3My" />
+    </application>
+
+</manifest>
+
+

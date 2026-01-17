@@ -1,0 +1,10 @@
+<view class="login-container">
+  <view class="login-box">
+    <text class="login-title">🐱 宠物平台登录</text>
+
+    <input class="login-input" placeholder="请输入账号" bindinput="onUsernameInput" />
+    <input class="login-input" placeholder="请输入密码" password bindinput="onPasswordInput" />
+
+    <button class="login-button" bindtap="handleLogin">登录</button>
+  </view>
+</view>

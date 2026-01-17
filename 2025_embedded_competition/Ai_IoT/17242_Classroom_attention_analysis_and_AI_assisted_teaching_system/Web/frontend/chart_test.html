@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图表测试页面</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .chart-container { width: 100%; height: 400px; border: 1px solid #ddd; border-radius: 8px; position: relative; background: #fafafa; margin: 20px 0; }
+        .btn { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .info { background: #e9ecef; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.loading { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 图表功能测试</h1>
+        
+        <div class="info">
+            <h3>测试步骤：</h3>
+            <ol>
+                <li>点击"生成测试数据"按钮</li>
+                <li>点击"加载图表数据"按钮</li>
+                <li>检查图表是否正确显示</li>
+            </ol>
+        </div>
+
+        <div>
+            <button class="btn" onclick="generateTestData()">🎯 生成测试数据</button>
+            <button class="btn" onclick="loadChartData()">📈 加载图表数据</button>
+            <button class="btn" onclick="clearChart()">🗑️ 清空图表</button>
+        </div>
+
+        <div id="status" class="status">准备就绪</div>
+
+        <div class="chart-container" id="chart-container">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #666;">
+                📊 等待图表数据...
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>调试信息：</h3>
+            <pre id="debug-info" style="background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 12px;"></pre>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        function updateStatus(message, type = 'loading') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = \`status \${type}\`;
+        }
+
+        function addDebugInfo(info) {
+            const debugElement = document.getElementById('debug-info');
+            const timestamp = new Date().toLocaleTimeString();
+            debugElement.textContent += \`[\${timestamp}] \${info}\\n\`;
+            debugElement.scrollTop = debugElement.scrollHeight;
+        }
+
+        async function generateTestData() {
+            updateStatus('正在生成测试数据...', 'loading');
+            addDebugInfo('开始生成测试数据');
+
+            try {
+                const response = await fetch(\`\${API_BASE}/api/test/generate-data\`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ hours: 2, student_count: 5 })
+                });
+
+                const data = await response.json();
+                addDebugInfo(\`生成数据响应: \${JSON.stringify(data, null, 2)}\`);
+
+                if (data.status === 'success') {
+                    updateStatus('测试数据生成成功！', 'success');
+                } else {
+                    throw new Error(data.message || '生成失败');
+                }
+            } catch (error) {
+                updateStatus(\`生成失败: \${error.message}\`, 'error');
+                addDebugInfo(\`错误: \${error.message}\`);
+            }
+        }
+
+        async function loadChartData() {
+            updateStatus('正在加载图表数据...', 'loading');
+            addDebugInfo('开始加载图表数据');
+
+            try {
+                const response = await fetch(\`\${API_BASE}/api/test/chart-data?hours=2\`);
+                const data = await response.json();
+                
+                addDebugInfo(\`图表数据响应: \${JSON.stringify(data, null, 2)}\`);
+
+                if (data.status === 'success' && data.data && data.data.students) {
+                    updateStatus('数据加载成功，开始渲染图表...', 'loading');
+                    renderChart(data.data);
+                } else {
+                    throw new Error(data.message || '没有可用数据');
+                }
+            } catch (error) {
+                updateStatus(\`加载失败: \${error.message}\`, 'error');
+                addDebugInfo(\`错误: \${error.message}\`);
+            }
+        }
+
+        function renderChart(testData) {
+            addDebugInfo('开始渲染图表');
+            
+            const container = document.getElementById('chart-container');
+            
+            if (!testData.students || Object.keys(testData.students).length === 0) {
+                updateStatus('没有学生数据', 'error');
+                return;
+            }
+
+            container.innerHTML = '';
+            
+            const students = Object.keys(testData.students);
+            const colors = ['#4299e1', '#48bb78', '#ed8936', '#f56565', '#9f7aea'];
+            
+            addDebugInfo(\`学生数量: \${students.length}\`);
+
+            const containerWidth = 900;
+            const containerHeight = 350;
+            
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', containerWidth);
+            svg.setAttribute('height', containerHeight);
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            
+            let allScores = [];
+            students.forEach(studentId => {
+                const studentData = testData.students[studentId].data;
+                allScores = allScores.concat(studentData.map(d => d.score));
+            });
+            
+            const minScore = Math.min(...allScores);
+            const maxScore = Math.max(...allScores);
+            const scoreRange = maxScore - minScore || 1;
+            
+            addDebugInfo(\`分数范围: \${minScore} - \${maxScore}\`);
+            
+            students.forEach((studentId, index) => {
+                const studentData = testData.students[studentId].data;
+                const color = colors[index % colors.length];
+                const studentName = testData.students[studentId].name;
+                
+                addDebugInfo(\`绘制学生: \${studentName}, 数据点: \${studentData.length}\`);
+                
+                let pathData = '';
+                studentData.forEach((point, i) => {
+                    const x = (i / (studentData.length - 1)) * (containerWidth - 60) + 30;
+                    const y = containerHeight - 30 - ((point.score - minScore) / scoreRange) * (containerHeight - 60);
+                    
+                    if (i === 0) {
+                        pathData += \`M \${x} \${y}\`;
+                    } else {
+                        pathData += \` L \${x} \${y}\`;
+                    }
+                });
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('stroke', color);
+                path.setAttribute('stroke-width', '3');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(path);
+                
+                studentData.forEach((point, i) => {
+                    const x = (i / (studentData.length - 1)) * (containerWidth - 60) + 30;
+                    const y = containerHeight - 30 - ((point.score - minScore) / scoreRange) * (containerHeight - 60);
+                    
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('cx', x);
+                    circle.setAttribute('cy', y);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('fill', color);
+                    circle.setAttribute('stroke', 'white');
+                    circle.setAttribute('stroke-width', '2');
+                    
+                    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+                    title.textContent = \`\${studentName}: \${point.score}分 (\${point.time})\`;
+                    circle.appendChild(title);
+                    
+                    svg.appendChild(circle);
+                });
+            });
+            
+            container.appendChild(svg);
+            
+            const legend = document.createElement('div');
+            legend.style.cssText = 'position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.9);padding:10px;border-radius:5px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.2);';
+            
+            students.forEach((studentId, index) => {
+                const color = colors[index % colors.length];
+                const studentName = testData.students[studentId].name;
+                const legendItem = document.createElement('div');
+                legendItem.style.cssText = 'display:flex;align-items:center;margin-bottom:5px;';
+                legendItem.innerHTML = \`
+                    <div style="width:15px;height:15px;background:\${color};margin-right:8px;border-radius:2px;"></div>
+                    <span>\${studentName}</span>
+                \`;
+                legend.appendChild(legendItem);
+            });
+            
+            container.appendChild(legend);
+            
+            updateStatus(\`图表渲染完成！显示了\${students.length}个学生的数据\`, 'success');
+            addDebugInfo(\`图表渲染完成: \${students.length}个学生\`);
+        }
+
+        function clearChart() {
+            const container = document.getElementById('chart-container');
+            container.innerHTML = '<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #666;">📊 等待图表数据...</div>';
+            updateStatus('图表已清空', 'success');
+            addDebugInfo('图表已清空');
+        }
+
+        window.addEventListener('DOMContentLoaded', async function() {
+            addDebugInfo('页面加载完成');
+            updateStatus('检查API连接...', 'loading');
+            
+            try {
+                const response = await fetch(\`\${API_BASE}/health\`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    updateStatus('API连接正常', 'success');
+                    addDebugInfo('API连接测试成功');
+                } else {
+                    updateStatus('API连接异常', 'error');
+                    addDebugInfo('API连接测试失败');
+                }
+            } catch (error) {
+                updateStatus('API连接失败', 'error');
+                addDebugInfo(\`API连接错误: \${error.message}\`);
+            }
+        });
+    </script>
+</body>
+</html>

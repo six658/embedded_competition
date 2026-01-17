@@ -1,0 +1,155 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 192.168.85.135
+
+
+mqtt:
+  switch:
+    - unique_id: switch1          #设备ID
+      name: "switch1"             #设备名称
+      state_topic: "switch"      #订阅端口
+      command_topic: "switch"    #同上
+      payload_on: "{\"state\":\"OFF\"}"        #开灯的指令
+      payload_off: "{\"state\":\"ON\"}"      #关灯的指令
+      optimistic: false              #是否使用乐观模式，false 表示依赖设备报告状态
+      retain: false                   #消息是否保留，适合开关状态需要持久化的情况
+    - unique_id: switch2          #设备ID
+      name: "switch2"             #设备名称
+      state_topic: "switch2"      #订阅端口
+      command_topic: "switch2"    #同上
+      payload_on: "{\"state\":\"OFF\"}"        #开灯的指令
+      payload_off: "{\"state\":\"ON\"}"      #关灯的指令
+      optimistic: false              #是否使用乐观模式，false 表示依赖设备报告状态
+      retain: false                   #消息是否保留，适合开关状态需要持久化的情况
+    - unique_id: switch3          #设备ID
+      name: "switch3"             #设备名称
+      state_topic: "switch3"      #订阅端口
+      command_topic: "switch3"    #同上
+      payload_on: "{\"state\":\"OFF\"}"        #开灯的指令
+      payload_off: "{\"state\":\"ON\"}"      #关灯的指令
+      optimistic: false              #是否使用乐观模式，false 表示依赖设备报告状态
+      retain: false                   #消息是否保留，适合开关状态需要持久化的情况
+      
+  light:
+    - unique_id: Light1
+      name: "Light1"
+      schema: json
+      state_topic: "pub_topic"
+      command_topic: "pub_topic"
+      brightness: true
+      effect: true
+      supported_color_modes: ["rgb"]
+      
+      
+      
+  sensor:
+    - name: "Temperature"
+      state_topic: "sensor1"
+      suggested_display_precision: 1
+      unit_of_measurement: "°C"
+      value_template: "{{ value_json.temperature }}"
+    - name: "Humidity"
+      state_topic: "sensor1"
+      unit_of_measurement: "%"
+      value_template: "{{ value_json.humidity }}"
+    - name: "Brightness"
+      state_topic: "sensor1"
+      unit_of_measurement: "%"
+      value_template: "{{ value_json.brightness }}"
+      
+      
+  fan:
+    - name: "Fan1"
+      command_topic: "fan"
+      command_template: "{ \"state\": \"{{ value }}\" }"
+      direction_command_topic: "bedroom_fan/direction/set"
+      direction_command_template: "{{ 'fwd' if value == 'forward' else 'rev' }}"
+      direction_state_topic: "bedroom_fan/direction/state"
+      direction_value_template: "{{ 'forward' if value == 'fwd' else 'reverse' }}"
+      oscillation_command_topic: "bedroom_fan/oscillation/set"
+      oscillation_command_template: "{ oscillation: '{{ value }}' }"
+      percentage_command_topic: "fan"
+      percentage_command_template: '{"percentage":{{ value }}}'
+      preset_mode_command_topic: "bedroom_fan/preset/preset_mode"
+      preset_mode_command_template: "{ preset_mode: '{{ value }}' }"
+      preset_modes:
+        - "auto"
+        - "smart"
+        - "whoosh"
+        - "eco"
+        - "breeze"
+      qos: 0
+      payload_on: "true"
+      payload_off: "false"
+      payload_oscillation_on: "true"
+      payload_oscillation_off: "false"
+      speed_range_min: 1
+      speed_range_max: 3
+      
+      
+    - name: "Fan2"
+      command_topic: "fan2"
+      command_template: "{ \"state\": \"{{ value }}\" }"
+      qos: 0
+      payload_on: "true"
+      payload_off: "false"
+      payload_oscillation_on: "true"
+      payload_oscillation_off: "false"
+      speed_range_min: 1
+      speed_range_max: 3
+      direction_command_topic: "bedroom_fan/direction/set"
+      direction_command_template: "{{ 'fwd' if value == 'forward' else 'rev' }}"
+      direction_state_topic: "bedroom_fan/direction/state"
+      direction_value_template: "{{ 'forward' if value == 'fwd' else 'reverse' }}"
+      oscillation_command_topic: "bedroom_fan/oscillation/set"
+      oscillation_command_template: "{ oscillation: '{{ value }}' }"
+      percentage_command_topic: "fan2"
+      percentage_command_template: '{"percentage":{{ value }}}'
+      preset_mode_command_topic: "bedroom_fan/preset/preset_mode"
+      preset_mode_command_template: "{ preset_mode: '{{ value }}' }"
+      preset_modes:
+        - "auto"
+        - "smart"
+        - "whoosh"
+        - "eco"
+        - "breeze"
+        
+        
+    - name: "motor"
+      command_topic: "motor"
+      command_template: "{ \"state\": \"{{ value }}\" }"
+      direction_command_topic: "bedroom_fan/direction/set"
+      direction_command_template: "{{ 'fwd' if value == 'forward' else 'rev' }}"
+      direction_state_topic: "bedroom_fan/direction/state"
+      direction_value_template: "{{ 'forward' if value == 'fwd' else 'reverse' }}"
+      oscillation_command_topic: "bedroom_fan/oscillation/set"
+      oscillation_command_template: "{ oscillation: '{{ value }}' }"
+      percentage_command_topic: "motor"
+      percentage_command_template: '{"percentage":{{ value }}}'
+      preset_mode_command_topic: "bedroom_fan/preset/preset_mode"
+      preset_mode_command_template: "{ preset_mode: '{{ value }}' }"
+      preset_modes:
+        - "auto"
+        - "smart"
+        - "whoosh"
+        - "eco"
+        - "breeze"
+      
+   
+        
+        
+    

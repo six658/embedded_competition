@@ -1,0 +1,23 @@
+<div class="container">
+    <text class="title">
+        智能看护系统
+    </text>
+    <div class="line-css">
+        <text class="text-css">姓名：</text>
+        <input class="input-css" @change="getUserName"></input>
+    </div>
+    <div class="line-css">
+        <text class="text-css" >密码：</text>
+        <input class="input-css"  @change="getAction"></input>
+    </div>
+    <div>
+        <button type="capsule" @click="writeData" class="zcdl">注册</button>
+        <button type="capsule" @click="readData" class="zcdl">登录</button>
+    </div>
+<!--    <text>{{msg}}</text>-->
+    <button type="capsule" onclick="onClickVid" class="bt">视频监控</button>
+    <button type="capsule" onclick="onTest" class="bt">网络访问</button>
+    <button type="capsule" onclick="onRequestData" class="bt">实时状态推送</button>
+    <button type="capsule" onclick="onLookAfter" class="bt">反馈建议</button>
+<!--    <button type="capsule" onclick="onClickGupiao">看看股市</button>-->
+</div>

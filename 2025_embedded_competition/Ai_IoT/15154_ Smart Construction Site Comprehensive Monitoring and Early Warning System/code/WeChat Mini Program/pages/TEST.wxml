@@ -1,0 +1,155 @@
+<!--pages/TEST.wxml-->
+<view class="container">
+  <!-- 顶部标题区域 -->
+  <view class="header">
+    <view class="title-section">
+      <text class="main-title">智慧工地管理平台</text>
+      <text class="subtitle">实时环境数据</text>
+    </view>
+    <view class="status-indicator online">
+      <view class="status-dot"></view>
+      <text class="status-text">在线</text>
+    </view>
+  </view>
+
+  <!-- 环境数据卡片 -->
+  <view class="data-grid">
+    <!-- 温度卡片 -->
+    <view class="data-card temperature-card">
+      <view class="card-header">
+        <image src="images/temperature.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">室内温度</text>
+      </view>
+      <view class="card-content">
+        <view class="value-container">
+          <text class="card-value">{{Temperature}}</text>
+        </view>
+        <view class="temperature-bar">
+          <view class="temp-fill" style="width: {{Temperature !== '-' ? Math.min(100, (parseFloat(Temperature.replace('℃', '')) - 10) / 30 * 100) : 0}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 湿度卡片 -->
+    <view class="data-card humidity-card">
+      <view class="card-header">
+        <image src="images/humidity.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">空气湿度</text>
+      </view>
+      <view class="card-content">
+        <view class="value-container">
+          <text class="card-value">{{Humidity}}</text>
+        </view>
+        <view class="humidity-circle">
+          <view class="circle-fill" style="transform: rotate({{Humidity !== '-' ? parseFloat(Humidity.replace('%', '')) * 3.6 : 0}}deg)"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 人体检测卡片 -->
+    <view class="data-card human-card {{showHumanWarning ? 'human-warning' : ''}}">
+      <view class="card-header">
+        <view class="icon-wrapper">
+          <image src="images/people.png" class="card-icon" mode="aspectFit" />
+          <view wx:if="{{HumanDetected == 1}}" class="icon-alert-dot"></view>
+        </view>
+        <text class="card-title">人体检测</text>
+      </view>
+      <view class="card-content">
+        <text class="card-value">{{HumanDetected == 1 ? '有人' : '无人'}}</text>
+      </view>
+    </view>
+
+    <!-- 计数卡片 -->
+    <view class="data-card count-card">
+      <view class="card-header">
+        <image src="images/count.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">检测次数</text>
+      </view>
+      <view class="card-content">
+        <text class="card-value">{{HumanDetectCount}}</text>
+        <text class="count-label">次</text>
+      </view>
+    </view>
+
+    <!-- 气体检测卡片 -->
+    <view class="data-card gas-card">
+      <view class="card-header">
+        <image src="images/ch4-gas.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">可燃气体</text>
+      </view>
+      <view class="card-content">
+        <text class="card-value">{{GasConcentration}}</text>
+        <view class="gas-indicator {{GasConcentration > 100 ? 'warning' : 'safe'}}">
+          <text class="gas-status">{{GasConcentration > 100 ? '注意' : '安全'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 系统状态卡片 -->
+    <view class="data-card status-card">
+      <view class="card-header">
+        <image src="images/state.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">系统状态</text>
+      </view>
+      <view class="card-content">
+        <text class="card-value status-text">{{SensorStatus}}</text>
+      </view>
+    </view>
+
+    <!-- 头盔检测卡片 -->
+    <view class="data-card helmet-card{{helmet_status == 1 && HumanDetected == 1 ? ' helmet-warning' : ''}}">
+      <view class="card-header">
+        <image src="images/toukui.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">头盔检测</text>
+      </view>
+      <view class="card-content">
+        <text class="card-value">{{helmet_status == 0 ? '已佩戴' : helmet_status == 1 ? '未佩戴' : '-'}}</text>
+      </view>
+    </view>
+
+    <!-- 反光衣检测卡片 -->
+    <view class="data-card reflective-card{{reflective_clothes_status == 1 && HumanDetected == 1 ? ' reflective-warning' : ''}}">
+      <view class="card-header">
+        <image src="images/c3.png" class="card-icon" mode="aspectFit" />
+        <text class="card-title">反光衣检测</text>
+      </view>
+      <view class="card-content">
+        <text class="card-value">{{reflective_clothes_status == 0 ? '已穿着' : reflective_clothes_status == 1 ? '未穿着' : '-'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-section-advanced">
+    <button class="action-btn-advanced refresh-btn" bindtap="getshadow">
+      <text class="btn-icon">🔄</text>
+      <text class="btn-text">刷新数据</text>
+    </button>
+    <button class="action-btn-advanced retry-btn" bindtap="retryAuth">
+      <text class="btn-icon">🔐</text>
+      <text class="btn-text">重新认证</text>
+    </button>
+  </view>
+
+  <!-- 高温预警条 -->
+  <view wx:if="{{showHighTempWarning}}" class="high-temp-warning-bar">
+    <text class="warning-icon">⚠️</text>
+    <text class="warning-text">{{highTempText}}</text>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text class="footer-text">最后更新: {{lastUpdateTime || '--'}}</text>
+  </view>
+
+  <!-- 加载状态指示器 -->
+  <view class="loading-overlay" wx:if="{{isLoading}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">数据加载中...</text>
+    </view>
+  </view>
+</view>
+
+

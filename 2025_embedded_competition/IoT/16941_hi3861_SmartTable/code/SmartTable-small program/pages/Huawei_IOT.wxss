@@ -1,0 +1,57 @@
+/* pages/Huawei_IOT.wxss */
+
+/* 背景渐变 */
+page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa 0%, #e8f8f5 100%);
+  font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+/* 按钮区域居中 */
+.center-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh; /* 让按钮区域垂直居中 */
+  margin-top: 40rpx; /* 可根据实际情况调整 */
+}
+.center-btns button {
+  width: 80vw;
+  margin: 20rpx 0;
+  background: linear-gradient(90deg, #5dade2 0%, #76e5a8 100%);
+  color: #fff;
+  font-size: 18px;
+  border: none;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(90, 173, 226, 0.15);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.center-btns button:active {
+  background: linear-gradient(90deg, #3498db 0%, #48c9b0 100%);
+  box-shadow: 0 2rpx 8rpx rgba(90, 173, 226, 0.10);
+}
+
+/* 蓝色文本优化 */
+.blue-text {
+  color: #5dade2; /* 淡蓝色 */
+  font-size: 22px;
+  margin: 12rpx 0;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+/* 信息区域美化 */
+.center-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 16rpx 0;
+  padding: 16rpx 24rpx;
+  background: rgba(118, 229, 168, 0.12);
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(118, 229, 168, 0.08);
+  color: #229954;
+  font-size: 18px;
+}

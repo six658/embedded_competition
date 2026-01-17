@@ -1,0 +1,9 @@
+.\objects\clock.o: ..\rt-thread\src\clock.c
+.\objects\clock.o: ..\rt-thread\include\rthw.h
+.\objects\clock.o: ..\rt-thread\include\rtthread.h
+.\objects\clock.o: ..\rt-thread\bsp\rtconfig.h
+.\objects\clock.o: ..\rt-thread\include\rtthread.h
+.\objects\clock.o: ..\rt-thread\include\rtdebug.h
+.\objects\clock.o: ..\rt-thread\include\rtdef.h
+.\objects\clock.o: F:\stm32\software\Keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+.\objects\clock.o: ..\rt-thread\include\rtservice.h

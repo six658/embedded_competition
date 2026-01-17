@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 教学文档智能分析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .upload-section, .analysis-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .upload-area {
+            border: 2px dashed #cbd5e0;
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #4299e1;
+            background: #ebf8ff;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+
+        .btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .file-info {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .file-info.show {
+            display: block;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-details {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4299e1, #48bb78);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .status-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .status-success {
+            background: #c6f6d5;
+            color: #2f855a;
+            border: 1px solid #9ae6b4;
+        }
+
+        .status-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fbb6ce;
+        }
+
+        .status-info {
+            background: #bee3f8;
+            color: #2b6cb0;
+            border: 1px solid #90cdf4;
+        }
+
+        .analysis-content {
+            display: none;
+        }
+
+        .analysis-section h3 {
+            color: #2d3748;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .analysis-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #4299e1;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #4a5568;
+        }
+
+        .card-content li:last-child {
+            border-bottom: none;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #4299e1;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-options {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .nav-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .upload-area {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>📚 教学文档智能分析系统</h1>
+        <div class="subtitle">上传PPT/PDF文档，AI智能分析课堂重难点，生成教学建议和练习题</div>
+    </header>
+
+    <div class="container">
+        <!-- 导航链接 -->
+        <div class="nav-links">
+            <a href="attention_dashboard.html" class="nav-link">📊 注意力监控</a>
+            <a href="teacher_dashboard.html" class="nav-link">👨‍🏫 教师仪表盘</a>
+            <a href="environment_monitor.html" class="nav-link">🌡️ 环境监控</a>
+            <a href="chart_test.html" class="nav-link">📈 图表测试</a>
+        </div>
+
+        <!-- 文档上传区域 -->
+        <div class="upload-section">
+            <h2 class="section-title">📤 文档上传</h2>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">点击选择文件或拖拽文件到此处</div>
+                <div class="upload-hint">支持 PDF, PPT, PPTX, DOC, DOCX 格式，最大 50MB</div>
+            </div>
+            
+            <input type="file" id="fileInput" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx">
+            
+            <div class="file-info" id="fileInfo">
+                <div class="file-name" id="fileName"></div>
+                <div class="file-details" id="fileDetails"></div>
+            </div>
+            
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="status-message" id="statusMessage"></div>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn" id="uploadBtn" disabled>📤 上传文档</button>
+                <button class="btn" id="analyzeBtn" disabled>🤖 AI分析</button>
+                <button class="btn" id="clearBtn">🗑️ 清空</button>
+            </div>
+        </div>
+
+        <!-- AI分析结果 -->
+        <div class="analysis-section">
+            <h2 class="section-title">🤖 AI分析结果</h2>
+            
+            <div class="analysis-content" id="analysisContent">
+                <div class="analysis-grid">
+                    <!-- 课程概览 -->
+                    <div class="analysis-card">
+                        <div class="card-title">🎯 课程概览</div>
+                        <div class="card-content">
+                            <strong>课程主题：</strong>
+                            <p id="courseTopic">等待分析...</p>
+                        </div>
+                    </div>
+
+                    <!-- 学习目标 -->
+                    <div class="analysis-card">
+                        <div class="card-title">📋 学习目标</div>
+                        <div class="card-content">
+                            <ul id="learningObjectives"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 重点知识点 -->
+                    <div class="analysis-card">
+                        <div class="card-title">⭐ 重点知识点</div>
+                        <div class="card-content">
+                            <ul id="keyPoints"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 难点分析 -->
+                    <div class="analysis-card">
+                        <div class="card-title">❗ 难点分析</div>
+                        <div class="card-content">
+                            <ul id="difficultPoints"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 教学建议 -->
+                    <div class="analysis-card">
+                        <div class="card-title">💡 教学建议</div>
+                        <div class="card-content">
+                            <ul id="teachingSuggestions"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 注意力关注点 -->
+                    <div class="analysis-card">
+                        <div class="card-title">👁️ 注意力关注点</div>
+                        <div class="card-content">
+                            <ul id="attentionPoints"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 练习题 -->
+                <h3>📝 智能生成练习题</h3>
+                <div id="practiceQuestions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let currentFileId = null;
+
+        // DOM元素
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileDetails = document.getElementById('fileDetails');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const statusMessage = document.getElementById('statusMessage');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const analysisContent = document.getElementById('analysisContent');
+
+        // 事件监听器
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', handleDragOver);
+        uploadArea.addEventListener('drop', handleDrop);
+        uploadArea.addEventListener('dragleave', handleDragLeave);
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        uploadBtn.addEventListener('click', uploadFile);
+        analyzeBtn.addEventListener('click', analyzeDocument);
+        clearBtn.addEventListener('click', clearAll);
+
+        // 拖拽处理
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        }
+
+        // 文件选择处理
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        // 处理选择的文件
+        function handleFile(file) {
+            // 检查文件类型
+            const allowedTypes = ['.pdf', '.ppt', '.pptx', '.doc', '.docx'];
+            const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+            
+            if (!allowedTypes.includes(fileExt)) {
+                showStatus('不支持的文件类型。请选择 PDF, PPT, PPTX, DOC, DOCX 格式的文件。', 'error');
+                return;
+            }
+
+            // 检查文件大小 (50MB)
+            if (file.size > 50 * 1024 * 1024) {
+                showStatus('文件过大。请选择小于 50MB 的文件。', 'error');
+                return;
+            }
+
+            // 显示文件信息
+            fileName.textContent = file.name;
+            fileDetails.textContent = `大小: ${formatFileSize(file.size)} | 类型: ${fileExt.toUpperCase()}`;
+            fileInfo.classList.add('show');
+            
+            uploadBtn.disabled = false;
+            hideStatus();
+        }
+
+        // 上传文件
+        async function uploadFile() {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            uploadBtn.disabled = true;
+            showProgress();
+            showStatus('正在上传文件...', 'info');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const response = await fetch(`${API_BASE}/api/documents/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    currentFileId = result.file_id;
+                    showStatus('文件上传成功！', 'success');
+                    analyzeBtn.disabled = false;
+                    setProgress(100);
+                } else {
+                    throw new Error(result.message || '上传失败');
+                }
+            } catch (error) {
+                showStatus('上传失败: ' + error.message, 'error');
+                uploadBtn.disabled = false;
+            } finally {
+                hideProgress();
+            }
+        }
+
+        // 分析文档
+        async function analyzeDocument() {
+            if (!currentFileId) return;
+
+            analyzeBtn.disabled = true;
+            showStatus('AI正在分析文档内容，请稍候...', 'info');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/documents/analyze`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        file_id: currentFileId
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    displayAnalysisResult(result.ai_analysis);
+                    showStatus('AI分析完成！', 'success');
+                } else {
+                    throw new Error(result.message || '分析失败');
+                }
+            } catch (error) {
+                showStatus('分析失败: ' + error.message, 'error');
+            } finally {
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        // 显示分析结果
+        function displayAnalysisResult(analysis) {
+            // 课程主题
+            document.getElementById('courseTopic').textContent = analysis.course_topic || '未分析出具体主题';
+
+            // 学习目标
+            const objectivesList = document.getElementById('learningObjectives');
+            objectivesList.innerHTML = '';
+            analysis.learning_objectives?.forEach(obj => {
+                const li = document.createElement('li');
+                li.textContent = obj;
+                objectivesList.appendChild(li);
+            });
+
+            // 重点知识点
+            const keyPointsList = document.getElementById('keyPoints');
+            keyPointsList.innerHTML = '';
+            analysis.key_points?.forEach(point => {
+                const li = document.createElement('li');
+                li.textContent = point;
+                keyPointsList.appendChild(li);
+            });
+
+            // 难点分析
+            const difficultPointsList = document.getElementById('difficultPoints');
+            difficultPointsList.innerHTML = '';
+            analysis.difficult_points?.forEach(point => {
+                const li = document.createElement('li');
+                li.textContent = point;
+                difficultPointsList.appendChild(li);
+            });
+
+            // 教学建议
+            const suggestionsList = document.getElementById('teachingSuggestions');
+            suggestionsList.innerHTML = '';
+            analysis.teaching_suggestions?.forEach(suggestion => {
+                const li = document.createElement('li');
+                li.textContent = suggestion;
+                suggestionsList.appendChild(li);
+            });
+
+            // 注意力关注点
+            const attentionPointsList = document.getElementById('attentionPoints');
+            attentionPointsList.innerHTML = '';
+            analysis.attention_focus_points?.forEach(point => {
+                const li = document.createElement('li');
+                li.textContent = point;
+                attentionPointsList.appendChild(li);
+            });
+
+            // 练习题
+            const questionsContainer = document.getElementById('practiceQuestions');
+            questionsContainer.innerHTML = '';
+            analysis.practice_questions?.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                
+                let content = `
+                    <div class="question-type">${question.type}</div>
+                    <div class="question-text">${question.question}</div>
+                `;
+                
+                if (question.options) {
+                    content += `<div class="question-options">${question.options.join('<br>')}</div>`;
+                }
+                
+                if (question.points) {
+                    content += `<div class="question-options">参考要点：${question.points.join('；')}</div>`;
+                }
+                
+                questionDiv.innerHTML = content;
+                questionsContainer.appendChild(questionDiv);
+            });
+
+            // 显示分析内容
+            analysisContent.style.display = 'block';
+        }
+
+        // 清空所有内容
+        function clearAll() {
+            fileInput.value = '';
+            fileInfo.classList.remove('show');
+            hideStatus();
+            hideProgress();
+            
+            uploadBtn.disabled = true;
+            analyzeBtn.disabled = true;
+            currentFileId = null;
+            
+            analysisContent.style.display = 'none';
+        }
+
+        // 工具函数
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message status-${type}`;
+            statusMessage.style.display = 'block';
+        }
+
+        function hideStatus() {
+            statusMessage.style.display = 'none';
+        }
+
+        function showProgress() {
+            progressBar.style.display = 'block';
+            setProgress(0);
+        }
+
+        function hideProgress() {
+            progressBar.style.display = 'none';
+        }
+
+        function setProgress(percent) {
+            progressFill.style.width = percent + '%';
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📚 教学文档智能分析系统已初始化');
+        });
+    </script>
+</body>
+</html> 

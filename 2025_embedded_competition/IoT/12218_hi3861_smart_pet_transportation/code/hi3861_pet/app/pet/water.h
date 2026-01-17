@@ -1,0 +1,2 @@
+void Addwater();
+void stopAdd();

@@ -1,0 +1,54 @@
+/**index.wxss**/
+.page-container {
+  height: 100vh;
+  padding: 40rpx;
+}
+.page-container {
+  padding-top: 0rpx; /* 根据导航栏高度调整 */
+ 
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 100rpx;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  color: var(--primary-dark);
+}
+
+.connection-status.connected {
+  color: #4CAF50;
+}
+
+.iconfont {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+}
+
+.obstacle-card {
+  background: linear-gradient(135deg, #EDE7F6, #FFFFFF);
+}
+
+.distance-text {
+  font-size: 36rpx;
+  color: var(--primary-dark);
+  margin: 20rpx 0;
+}
+
+.quick-actions {
+  position: fixed;
+  bottom: 80rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.emergency-btn {
+  background: linear-gradient(135deg, #FF5252, #D32F2F) !important;
+}

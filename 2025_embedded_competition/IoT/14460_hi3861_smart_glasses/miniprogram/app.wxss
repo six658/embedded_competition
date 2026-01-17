@@ -1,0 +1,42 @@
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+} 
+/* 主色调定义 */
+:root {
+  --primary-dark: #6A1B9A;
+  --primary-light: #9C27B0;
+  --background: #EDE7F6;
+}
+
+/* 通用按钮样式 */
+.purple-btn {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+  color: #fff;
+  border-radius: 32rpx;
+  padding: 20rpx 40rpx;
+  box-shadow: 0 8rpx 16rpx rgba(106,27,154,0.2);
+  transition: all 0.3s;
+}
+
+.purple-btn:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+/* 状态卡片 */
+.status-card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  border: 2rpx solid var(--primary-light);
+}
+

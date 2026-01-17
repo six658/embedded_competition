@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/enter/index",
+    "pages/login/login",
+    "pages/main/main",
+    "pages/index/index",
+    "pages/type/type",
+    "pages/msgSendRead/msgSendRead",
+    "pages/TencentCloud/TencentCloud",
+    "pages/help/help",
+    "pages/logs/logs"
+  ],
+
+  "usingComponents": {
+    "fui-text":"components/firstui/fui-text/fui-text",
+    "fui-button": "components/firstui/fui-button/fui-button"
+ },
+
+  "window": {
+      "backgroundColor": "#15151e",
+      "backgroundTextStyle": "light",
+      "navigationBarBackgroundColor": "#15151e",
+      "navigationBarTitleText": "MotorEye",
+      "navigationBarTextStyle": "white",
+      "onReachBottomDistance": 50
+    },
+
+    "tabBar":{ 
+      "backgroundColor": "#fff",
+      "selectedColor": "#4472c4",
+      "color": "#15151e",
+      "list": [
+        {
+          "pagePath": "pages/enter/index",
+          "text":"Home",
+          "iconPath": "/image/tab/Home.png",
+          "selectedIconPath": "/image/tab/Home-active.png"
+        },
+        {
+          "pagePath": "pages/login/login",
+          "text":"Mine",
+          "iconPath": "/image/tab/Mine.png",
+          "selectedIconPath": "/image/tab/Mine-active.png"
+        }
+      ]
+    },
+
+    "permission": {
+    "scope.userLocation": {
+      "desc": "wifi列表需要获取您的授权信息"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

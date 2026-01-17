@@ -1,0 +1,138 @@
+<!-- pages/Huawei_IOT.wxml -->
+<view class="tech-container">
+    <image src="/img/1.jpg" mode="widthFix" class="tech-image"></image>
+</view>
+
+<view class="tech-container">
+  <!-- 顶部居中标题 -->
+  <view class="tech-header">
+    <text class="tech-title">IoT 智能控制中心</text>
+    <view class="tech-divider"></view>
+  </view>
+  
+  <!-- 数据展示区域 -->
+  <view class="tech-data-grid">
+    <!-- 温度展示 -->
+    <view class="tech-data-card">
+      <view class="tech-data-icon">🌡️</view>
+      <text class="tech-data-label">温度</text>
+      <text class="tech-data-value">{{Temperture}}<text class="tech-data-unit">℃</text></text>
+      <view class="tech-data-glow"></view>
+    </view>
+    <!-- 湿度展示 -->
+    <view class="tech-data-card">
+      <view class="tech-data-icon">💧</view>
+      <text class="tech-data-label">湿度</text>
+      <text class="tech-data-value">{{Humidity}}<text class="tech-data-unit">%</text></text>
+      <view class="tech-data-glow"></view>
+    </view>
+    <!-- 经度展示 -->
+    <view class="tech-data-card">
+      <view class="tech-data-icon">🌐</view>
+      <text class="tech-data-label">经度</text>
+      <text class="tech-data-value">{{Latitude}}<text class="tech-data-unit">°</text></text>
+      <view class="tech-data-glow"></view>
+    </view>
+    <!-- 纬度展示 -->
+    <view class="tech-data-card">
+      <view class="tech-data-icon">🌐</view>
+      <text class="tech-data-label">纬度</text>
+      <text class="tech-data-value">{{Longitude}}<text class="tech-data-unit">°</text></text>
+      <view class="tech-data-glow"></view>
+    </view>
+    <!-- 光强度 -->
+    <view class="tech-data-card">
+      <view class="tech-data-icon">💡</view>
+      <text class="tech-data-label">光强度</text>
+      <text class="tech-data-value">{{Light}}<text class="tech-data-unit">Lux</text></text>
+      <view class="tech-data-glow"></view>
+    </view>
+    <!-- 警报 -->
+    <view class="tech-data-card {{Warn === 'ON' || Warn === 1 ? 'tech-alarm-active' : ''}}">
+      <view class="tech-data-icon">🚨</view>
+      <text class="tech-data-label">警报</text>
+      <text class="tech-data-value">{{Warn === 'ON' || Warn === 1 ? '触发' : '正常'}}</text>
+      <view class="tech-data-glow"></view>
+    </view>
+  </view>
+  
+  <!-- 控制区域 -->
+  <view class="tech-control-panel">
+    <text class="tech-section-title">设备控制</text>
+    <view class="tech-divider-small"></view>
+    
+<!-- 修改后的警报控制 -->
+<view class="tech-control-item">
+  <view class="tech-control-left">
+    <view class="tech-control-icon">🚨</view>
+    <text class="tech-control-label">警报开关</text>
+    <text class="tech-control-status {{Warn == 1 ? 'tech-alarm-status' : ''}}">
+      {{Warn == 1 ? '触发中' : '已关闭'}}
+    </text>
+  </view>
+  <switch 
+    checked="{{Warn == 1}}" 
+    bindchange="alarmSwitchChange" 
+    class="tech-switch {{Warn == 1 ? 'tech-alarm-switch' : ''}}" 
+  />
+</view>
+
+    <!-- 灯控制 -->
+    <view class="tech-control-item">
+      <view class="tech-control-left">
+        <view class="tech-control-icon">💡</view>
+        <text class="tech-control-label">灯光</text>
+        <text class="tech-control-status">{{Led == 1 ? '在线 | 开启' : '在线 | 关闭'}}</text>
+      </view>
+      <switch checked="{{Led === 1}}" bindchange="ledSwitchChange" class="tech-switch" color="#1890ff" />
+    </view>
+    
+    <!-- 门控制 -->
+    <view class="tech-control-item">
+      <view class="tech-control-left">
+        <view class="tech-control-icon">🚪</view>
+        <text class="tech-control-label">门锁</text>
+        <text class="tech-control-status">{{Door == 1 ? '在线 | 开启' : '在线 | 关闭'}}</text>
+      </view>
+      <switch checked="{{Door === 1}}" bindchange="doorSwitchChange" class="tech-switch" color="#1890ff" />
+    </view>
+    
+    <!-- 窗控制 -->
+    <view class="tech-control-item">
+      <view class="tech-control-left">
+        <view class="tech-control-icon">🪟</view>
+        <text class="tech-control-label">窗户</text>
+        <text class="tech-control-status">{{Window == 1 ? '在线 | 开启' : '在线 | 关闭'}}</text>
+      </view>
+      <switch checked="{{Window === 1}}" bindchange="windowSwitchChange" class="tech-switch" color="#1890ff" />
+    </view>
+    
+    <!-- 风扇控制 -->
+    <view class="tech-control-item">
+      <view class="tech-control-left">
+        <view class="tech-control-icon">🌀</view>
+        <text class="tech-control-label">风扇</text>
+        <text class="tech-control-status">{{Fan == 1 ? '在线 | 开启' : '在线 | 关闭'}}</text>
+      </view>
+      <switch checked="{{Fan === 1}}" bindchange="fanSwitchChange" class="tech-switch" color="#1890ff" />
+    </view>
+    
+    <!-- 水控制 -->
+    <view class="tech-control-item">
+      <view class="tech-control-left">
+        <view class="tech-control-icon">💦</view>
+        <text class="tech-control-label">雾化器</text>
+        <text class="tech-control-status">{{Wet == 1 ? '在线 | 开启' : '在线 | 关闭'}}</text>
+      </view>
+      <switch checked="{{Wet === 1}}" bindchange="wetSwitchChange" class="tech-switch" color="#1890ff" />
+    </view>
+  </view>
+  
+  <!-- 状态显示 -->
+  <view class="tech-status-area">
+    <text class="tech-status-title">系统状态</text>
+    <view class="tech-divider-small"></view>
+    <text class="tech-status-text">{{result || '系统运行正常'}}</text>
+    <view class="tech-pulse"></view>
+  </view>
+</view>

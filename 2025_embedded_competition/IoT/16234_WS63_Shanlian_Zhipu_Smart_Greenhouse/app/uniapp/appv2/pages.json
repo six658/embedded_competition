@@ -1,0 +1,200 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "闪联智圃"
+			}
+		},
+		{
+			"path" : "pages/LineChartTemp/LineChartTemp",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path" : "pages/LineChartHumi/LineChartHumi",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path" : "pages/LineChartPH/LineChartPH",
+			"style" : 
+			{
+				"navigationBarTitleText" : "co2值图表",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path" : "pages/LineChartUV/LineChartUV",
+			"style" : 
+			{
+				"navigationBarTitleText" : "紫外线图表",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path" : "pages/LineChartSoil/LineChartSoil",
+			"style" : 
+			{
+				"navigationBarTitleText" : "土壤湿度图表",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path" : "pages/LineChartRain/LineChartRain",
+			"style" : 
+			{
+				"navigationBarTitleText" : "雨水图表",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path" : "pages/LineChartLight/LineChartLight",
+			"style" : 
+			{
+				"navigationBarTitleText" : "光照数据图表",
+				"enablePullDownRefresh" : false,
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/DataHistory/DataHistory",
+			"style": {
+				"navigationBarTitleText": "历史数据查询"
+			}
+		},
+		{
+			"path": "pages/DataManage/DataManage",
+			"style": {
+				"navigationBarTitleText": "数据管理"
+			}
+		},
+		{
+			"path": "pages/Charts/Charts",
+			"style": {
+				"navigationBarTitleText": "数据图表"
+			}
+		},
+		{
+			"path": "pages/DataEdit/DataEdit",
+			"style": {
+				"navigationBarTitleText": "数据编辑"
+			}
+		},
+		{
+			"path": "pages/NodeManage/NodeManage",
+			"style": {
+				"navigationBarTitleText": "节点ID管理",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+		  "path" : "pages/aichart/aichart",
+		  "style" : 
+		  {
+		    "navigationBarTitleText" : "AI助手"
+		  }
+		},
+		{
+			"path": "pages/userManage/userManage",
+			"style": {
+				"navigationBarTitleText": "用户管理"
+			}
+		},
+		{
+			"path": "pages/userEdit/userEdit",
+			"style": {
+				"navigationBarTitleText": "用户编辑"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"app-plus": {
+					"titleNView": false
+				},
+				"h5": {
+					"titleNView": false
+				},
+				"mp-weixin": {
+					"navigationStyle": "custom"
+				}
+			}
+		},
+		{
+			"path": "pages/register/register",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"app-plus": {
+					"titleNView": false
+				},
+				"h5": {
+					"titleNView": false
+				},
+				"mp-weixin": {
+					"navigationStyle": "custom"
+				}
+			}
+		},
+		{
+			"path": "pages/profile/profile",
+			"style": {
+				"navigationBarTitleText": "个人中心",
+				"navigationBarBackgroundColor": "#667eea",
+				"navigationBarTextStyle": "white"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#3cc51f",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tabbar/index.png",
+				"selectedIconPath": "static/tabbar/index_cur.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/Charts/Charts",
+				"iconPath": "static/tabbar/chart.png",
+				"selectedIconPath": "static/tabbar/chart_cur.png",
+				"text": "数据图表"
+			},
+			{
+				"pagePath": "pages/aichart/aichart",
+				"iconPath": "static/tabbar/ai.png",
+				"selectedIconPath": "static/tabbar/ai_cur.png",
+				"text": "AI助手"
+			},
+			{
+				"pagePath": "pages/profile/profile",
+				"iconPath": "/static/tabbar/person.png",
+				"selectedIconPath": "static/tabbar/person_cur.png",
+				"text": "个人中心"
+			}
+		]
+	},
+	"uniIdRouter": {}
+}

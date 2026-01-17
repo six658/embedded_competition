@@ -1,0 +1,1 @@
+sample_ai_main是程序的主入口，.给出c文件和.h文件，其余mpp_hlep,ai_infer_process等文件见官方提供

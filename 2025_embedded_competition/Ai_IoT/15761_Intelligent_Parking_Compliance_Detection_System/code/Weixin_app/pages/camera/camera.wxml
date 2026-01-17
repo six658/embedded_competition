@@ -1,0 +1,131 @@
+<!-- pages/camera/camera.wxml -->
+<view class="camera-container">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <text class="title">停车规范性检测</text>
+    <text class="subtitle">实时图片检测</text>
+  </view>
+  
+  <!-- 截图显示区域 -->
+  <view class="image-container">
+    <view wx:if="{{loading}}" class="loading-container">
+      <image src="/images/screenshot-icon.png" class="loading-icon"></image>
+      <text class="loading-text">正在获取图片...</text>
+    </view>
+    
+    <!-- 修复：确保 snapshotUrl 正确绑定 -->
+    <image 
+      wx:if="{{!loading && snapshotUrl}}" 
+      src="{{snapshotUrl}}" 
+      class="snapshot-image"
+      mode="aspectFit"
+      bindload="onImageLoad"
+    />
+    
+    <view wx:if="{{!loading && !snapshotUrl}}" class="placeholder">
+      <image src="/images/car-icon.png" class="placeholder-icon"></image>
+      <text class="placeholder-text">点击下方按钮获取车辆位置图片</text>
+    </view>
+  </view>
+
+<!-- 车辆状态显示区域 -->
+<view class="status-container">
+  <view class="status-indicator {{detectionStatus === '检测到车辆' ? 'active' : ''}}"></view>
+  <view class="status-content">
+    <text class="status-text">{{detectionStatus}}</text>
+    <text class="status-icon">{{detectionStatus === '检测到车辆' ? '🚗' : '🚫'}}</text>
+  </view>
+</view>
+  
+  <!-- 多车角度显示区域 -->
+<view wx:if="{{analysisResult && analysisResult.vehicles}}" class="vehicles-container">
+  <view class="vehicles-header">
+    <text>检测到 {{analysisResult.total_vehicles}} 辆车</text>
+    <text class="overall-status {{analysisResult.all_proper ? 'proper' : 'improper'}}">
+      {{analysisResult.all_proper ? '全部合规' : '有不规范停车'}}
+    </text>
+  </view>
+  
+  <view class="vehicles-list">
+    <view wx:for="{{analysisResult.vehicles}}" wx:key="index" class="vehicle-item">
+      <text class="vehicle-index">第{{index+1}}辆车:</text>
+      <text class="vehicle-angle">{{item.formattedAngle}}</text>
+      <text class="vehicle-status {{item.statusClass}}">
+        {{item.is_proper ? '合规' : '不合规'}}
+      </text>
+    </view>
+  </view>
+</view>
+
+ <!-- AI分析结果区域 -->
+<view class="analysis-container" wx:if="{{analysisLoading || analysisResult || analysisTimeout || analysisError}}">
+  <view class="analysis-header">
+    <text class="analysis-title">智能分析结果</text>
+    <view class="analysis-status">
+      <text wx:if="{{analysisLoading}}">分析中... ({{pollCount}}/{{maxPollCount}})</text>
+      <text wx:elif="{{analysisTimeout}}">分析超时</text>
+      <text wx:elif="{{analysisError}}">分析失败</text>
+      <text wx:else class="analysis-angle">
+        {{analysisResult.all_proper ? '规范停车' : '有不规范停车'}}
+      </text>
+    </view>
+  </view>
+    
+   <!-- 进度条 -->
+  <view class="progress-container" wx:if="{{analysisLoading}}">
+    <view class="progress-bar" style="width: {{analysisProgress}}"></view>
+  </view>
+  
+  <!-- 分析内容 -->
+  <view class="analysis-content" wx:if="{{analysisResult}}">
+    <text>{{analysisResult.analysis}}</text>
+    <text class="analysis-timestamp">分析时间: {{analysisResult.timestamp}}</text>
+  </view>
+    
+    <!-- 超时提示 -->
+    <view class="analysis-timeout" wx:if="{{analysisTimeout}}">
+      <image src="/images/timeout-icon.png" class="timeout-icon"></image>
+      <text>分析超时，服务器未返回结果</text>
+      <button class="retry-button" bindtap="retryPhoto">重新分析</button>
+    </view>
+    
+  
+    
+    <!-- 加载动画 -->
+    <view class="analysis-loading" wx:if="{{analysisLoading && !analysisResult}}">
+      <image src="/images/ai-icon.png" class="ai-icon"></image>
+      <text>AI正在分析停车行为...</text>
+    </view>
+  </view>
+  
+  <!-- 控制按钮区域 -->
+  <view class="control-container">
+    <button 
+      class="screenshot-button"
+      bindtap="takeSnapshot"
+      disabled="{{loading}}"
+    >
+      <image src="/images/screenshot-icon.png" class="button-icon"></image>
+      <text>{{loading ? '获取图片中...' : '上传图片'}}</text>
+    </button>
+    
+    <button 
+      wx:if="{{analysisError || analysisTimeout}}"
+      class="retry-button"
+      bindtap="retryPhoto"
+    >
+      <image src="/images/retry-icon.png" class="button-icon"></image>
+      <text>重新分析</text>
+    </button>
+  </view>
+  
+  <!-- 底部信息 -->
+  <view class="info-container">
+    <text wx:if="{{snapshotUrl}}" class="info-text">
+      获取图片时间: {{timestamp}}
+    </text>
+    <text wx:else class="info-text">
+      连接服务器: {{serverAddress}}
+    </text>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+
+config SAMPLE_GREENHOUSE_TEST
+    bool
+    prompt "Support GH SYS TEST2."
+    default n
+    depends on ENABLE_GREENSYS_SAMPLE
+    help
+        test2s
+
+if SAMPLE_GREENHOUSE_TEST
+menu "GreenHouse Sys test2 Configuration"
+    osource "application/samples/myPro/test1/Kconfig"
+endmenu
+endif

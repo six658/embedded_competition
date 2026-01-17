@@ -1,0 +1,18 @@
+<view class="page-bg">
+<view class="header">
+  <text class="head">录音机</text>
+  <button class="get-files-btn" bindtap="getRecordings">获取文件</button>
+</view>
+  <view class="record-list">
+    <block wx:for="{{records}}" wx:key="id">
+      <view class="record-item" hover-class="record-item-hover" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="record-title">{{item.name}}</view>
+        <view class="record-duration">{{item.duration}}</view>
+        <view class="twobutton">
+         <button class="delete-btn" catchtap="deleteRecord" data-id="{{item.id}}">删除</button>
+         <button class="rename-btn" catchtap="renameRecord" data-id="{{item.id}}" data-name="{{item.name}}">重命名</button>
+         </view>
+      </view>
+    </block>
+</view>
+</view>

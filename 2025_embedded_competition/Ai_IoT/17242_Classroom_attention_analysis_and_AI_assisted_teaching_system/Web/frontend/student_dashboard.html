@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生学习平台 - 课堂注意力分析系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover, .nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .main-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .study-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-item {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .status-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4299e1;
+        }
+
+        .status-label {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4299e1, #48bb78);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .learning-chart {
+            height: 300px;
+            position: relative;
+        }
+
+        .course-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .course-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .course-item:hover {
+            background: #edf2f7;
+            transform: translateY(-2px);
+        }
+
+        .course-info h4 {
+            margin-bottom: 0.25rem;
+            color: #2d3748;
+        }
+
+        .course-meta {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .course-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-completed {
+            background: #bee3f8;
+            color: #2a4365;
+        }
+
+        .status-pending {
+            background: #feebc8;
+            color: #744210;
+        }
+
+        .quick-actions {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary {
+            background: #718096;
+        }
+
+        .action-btn.secondary:hover {
+            background: #4a5568;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .notification-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4299e1;
+            margin-top: 0.5rem;
+        }
+
+        .notification-content h5 {
+            margin-bottom: 0.25rem;
+            color: #2d3748;
+        }
+
+        .notification-content p {
+            font-size: 0.9rem;
+            color: #718096;
+            line-height: 1.4;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #a0aec0;
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .study-status {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 智能学习平台</h1>
+            <nav class="nav">
+                <a href="student_dashboard.html" class="active">🏠 学习中心</a>
+                <a href="#courses">📖 我的课程</a>
+                <a href="#assignments">📝 作业管理</a>
+                <a href="#performance">📊 学习分析</a>
+                <a href="#help">❓ 帮助中心</a>
+            </nav>
+            <div class="header-right">
+                <div class="user-info">
+                    <div style="width: 8px; height: 8px; background: #48bb78; border-radius: 50%; margin-right: 0.5rem;"></div>
+                    <span id="studentName">学生</span>
+                    <span>CS2022班</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- 学习状态概览 -->
+            <div class="card">
+                <h2 class="section-title">📊 学习状态概览</h2>
+                <div class="study-status">
+                    <div class="status-item">
+                        <div class="status-value" id="attentionScore">85</div>
+                        <div class="status-label">当前注意力</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-value" id="studyTime">2.5</div>
+                        <div class="status-label">今日学习时长 (小时)</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 62%"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-value" id="completedTasks">3/5</div>
+                        <div class="status-label">今日任务完成</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-value" id="weekRank">7</div>
+                        <div class="status-label">班级排名</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习趋势图表 -->
+            <div class="card">
+                <h2 class="section-title">📈 学习趋势分析</h2>
+                <div class="learning-chart">
+                    <canvas id="learningChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 当前课程 -->
+            <div class="card">
+                <h2 class="section-title">📚 当前课程</h2>
+                <div class="course-list" id="courseList">
+                    <div class="course-item" onclick="enterCourse('computer-science')">
+                        <div class="course-info">
+                            <h4>计算机科学基础</h4>
+                            <div class="course-meta">王老师 • 上课中 • 课时 3/5</div>
+                        </div>
+                        <div class="course-status status-active">进行中</div>
+                    </div>
+                    <div class="course-item" onclick="enterCourse('mathematics')">
+                        <div class="course-info">
+                            <h4>高等数学</h4>
+                            <div class="course-meta">李老师 • 明日上课 • 课时 2/4</div>
+                        </div>
+                        <div class="course-status status-pending">待上课</div>
+                    </div>
+                    <div class="course-item" onclick="enterCourse('english')">
+                        <div class="course-info">
+                            <h4>英语听说</h4>
+                            <div class="course-meta">张老师 • 已结束 • 课时 4/4</div>
+                        </div>
+                        <div class="course-status status-completed">已完成</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <!-- 快速操作 -->
+            <div class="card">
+                <h3 class="section-title">⚡ 快速操作</h3>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="joinLiveClass()">
+                        🎥 加入直播课堂
+                    </button>
+                    <button class="action-btn secondary" onclick="viewAssignments()">
+                        📝 查看作业
+                    </button>
+                    <button class="action-btn secondary" onclick="askQuestion()">
+                        🙋 提问互动
+                    </button>
+                    <button class="action-btn secondary" onclick="takeBreak()">
+                        ☕ 课间休息
+                    </button>
+                </div>
+            </div>
+
+            <!-- 今日任务 -->
+            <div class="card">
+                <h3 class="section-title">✅ 今日任务</h3>
+                <div id="todayTasks">
+                    <div class="notification-item">
+                        <div class="notification-icon" style="background: #48bb78;"></div>
+                        <div class="notification-content">
+                            <h5>完成算法作业</h5>
+                            <p>提交二分搜索算法实现</p>
+                            <div class="notification-time">截止今日 18:00</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon" style="background: #ed8936;"></div>
+                        <div class="notification-content">
+                            <h5>复习数据结构</h5>
+                            <p>准备明日测验：栈和队列</p>
+                            <div class="notification-time">建议用时 1小时</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon" style="background: #4299e1;"></div>
+                        <div class="notification-content">
+                            <h5>参与课堂讨论</h5>
+                            <p>分享学习心得和疑问</p>
+                            <div class="notification-time">随时可参与</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习提醒 -->
+            <div class="card">
+                <h3 class="section-title">🔔 学习提醒</h3>
+                <div id="notifications">
+                    <div class="notification-item">
+                        <div class="notification-icon"></div>
+                        <div class="notification-content">
+                            <h5>注意力提醒</h5>
+                            <p>检测到注意力轻微下降，建议适当休息或调整学习环境</p>
+                            <div class="notification-time">2分钟前</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon" style="background: #48bb78;"></div>
+                        <div class="notification-content">
+                            <h5>学习成就</h5>
+                            <p>连续学习30分钟，获得"专注学习者"徽章</p>
+                            <div class="notification-time">15分钟前</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        const API_BASE = window.location.origin;
+        let userInfo = null;
+        let learningChart = null;
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            initializeStudentDashboard();
+        });
+
+        function checkAuth() {
+            const sessionId = sessionStorage.getItem('sessionId');
+            const userInfoStr = sessionStorage.getItem('userInfo');
+            
+            if (!sessionId || !userInfoStr) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            try {
+                userInfo = JSON.parse(userInfoStr);
+                if (userInfo.role !== 'student') {
+                    window.location.href = '/teacher_dashboard.html';
+                    return;
+                }
+                
+                document.getElementById('studentName').textContent = userInfo.real_name || '学生';
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        function initializeStudentDashboard() {
+            // 初始化学习趋势图表
+            initializeLearningChart();
+            
+            // 加载学习数据
+            loadStudentData();
+            
+            // 开始定时更新
+            setInterval(updateDashboard, 30000);
+        }
+
+        function initializeLearningChart() {
+            const ctx = document.getElementById('learningChart').getContext('2d');
+            
+            // 模拟过去7天的学习数据
+            const labels = [];
+            const attentionData = [];
+            const studyTimeData = [];
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('zh-CN', {month: '2-digit', day: '2-digit'}));
+                
+                // 模拟注意力数据 (60-95分)
+                attentionData.push(Math.round(70 + Math.random() * 25));
+                
+                // 模拟学习时长数据 (1-6小时)
+                studyTimeData.push(Math.round((1 + Math.random() * 5) * 10) / 10);
+            }
+            
+            learningChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '注意力指数',
+                        data: attentionData,
+                        borderColor: '#4299e1',
+                        backgroundColor: 'rgba(66, 153, 225, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: '学习时长 (小时)',
+                        data: studyTimeData,
+                        borderColor: '#48bb78',
+                        backgroundColor: 'rgba(72, 187, 120, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '过去7天学习趋势',
+                            font: { size: 14, weight: 'bold' }
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            min: 0,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '注意力指数'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            min: 0,
+                            max: 8,
+                            title: {
+                                display: true,
+                                text: '学习时长 (小时)'
+                            },
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                        }
+                    },
+                    animation: {
+                        duration: 1000
+                    }
+                }
+            });
+        }
+
+        async function loadStudentData() {
+            try {
+                // 这里可以调用真实的API获取学生数据
+                // const response = await fetch(`${API_BASE}/api/student/dashboard?student_id=${userInfo.user_id}`);
+                // const data = await response.json();
+                
+                // 目前使用模拟数据
+                updateStudentStats({
+                    attention_score: 85,
+                    daily_study_time: 2.5,
+                    completed_tasks: 3,
+                    total_tasks: 5,
+                    class_rank: 7
+                });
+                
+            } catch (error) {
+                console.error('加载学生数据失败:', error);
+            }
+        }
+
+        function updateStudentStats(stats) {
+            document.getElementById('attentionScore').textContent = stats.attention_score;
+            document.getElementById('studyTime').textContent = stats.daily_study_time;
+            document.getElementById('completedTasks').textContent = `${stats.completed_tasks}/${stats.total_tasks}`;
+            document.getElementById('weekRank').textContent = stats.class_rank;
+            
+            // 更新进度条
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars[0].style.width = `${stats.attention_score}%`;
+            progressBars[1].style.width = `${(stats.daily_study_time / 4) * 100}%`;
+            progressBars[2].style.width = `${(stats.completed_tasks / stats.total_tasks) * 100}%`;
+            progressBars[3].style.width = `${Math.max(0, (20 - stats.class_rank) / 20 * 100)}%`;
+        }
+
+        function updateDashboard() {
+            // 定期更新数据
+            loadStudentData();
+        }
+
+        // 功能函数
+        function joinLiveClass() {
+            const currentClass = '计算机科学基础';
+            if (confirm(`确定要加入 "${currentClass}" 的直播课堂吗？\n\n当前课程状态：进行中\n任课教师：王老师\n预计剩余时间：45分钟`)) {
+                alert(`✅ 正在连接直播课堂...\n\n• 视频连接中\n• 音频设备检测中\n• 注意力监控已启动\n\n请稍候，即将进入课堂！`);
+                // 这里可以跳转到直播课堂页面
+                // window.location.href = '/live_classroom.html';
+            }
+        }
+
+        function viewAssignments() {
+            alert(`📝 作业管理中心\n\n待完成作业：\n• 算法作业 - 截止今日18:00\n• 数据结构复习 - 建议1小时\n\n已完成作业：\n• C语言程序设计 - 已评分：95分\n• 数学建模报告 - 已评分：88分\n\n正在开发专用作业管理页面...`);
+        }
+
+        function askQuestion() {
+            const question = prompt('请输入您的问题：\n\n可以询问：\n• 课程内容相关问题\n• 作业疑难解答\n• 学习方法建议\n• 技术实现问题');
+            
+            if (question) {
+                alert(`🙋 问题已提交！\n\n您的问题：${question}\n\n• AI助手正在分析您的问题\n• 预计回复时间：2-5分钟\n• 如需急需帮助，可联系在线老师\n\n感谢您的提问！`);
+            }
+        }
+
+        function takeBreak() {
+            const breakTime = prompt('建议休息时长（分钟）：', '10');
+            if (breakTime && !isNaN(breakTime)) {
+                alert(`☕ 开始休息模式\n\n休息时长：${breakTime}分钟\n\n休息建议：\n• 离开屏幕，眺望远方\n• 做简单的伸展运动\n• 喝水补充水分\n• 深呼吸放松身心\n\n休息结束后系统将提醒您继续学习。`);
+                
+                // 模拟休息倒计时
+                setTimeout(() => {
+                    alert('⏰ 休息时间结束！\n\n欢迎回来！准备继续高效学习吧！\n\n检测到您的精神状态很好，建议继续当前的学习计划。');
+                }, parseInt(breakTime) * 1000); // 演示用，实际为毫秒
+            }
+        }
+
+        function enterCourse(courseId) {
+            const courses = {
+                'computer-science': {
+                    name: '计算机科学基础',
+                    teacher: '王老师',
+                    status: '进行中',
+                    description: '正在学习算法与数据结构'
+                },
+                'mathematics': {
+                    name: '高等数学',
+                    teacher: '李老师', 
+                    status: '待上课',
+                    description: '明日将学习微积分应用'
+                },
+                'english': {
+                    name: '英语听说',
+                    teacher: '张老师',
+                    status: '已完成',
+                    description: '本周课程已全部结束'
+                }
+            };
+            
+            const course = courses[courseId];
+            if (course) {
+                alert(`📚 ${course.name}\n\n任课教师：${course.teacher}\n当前状态：${course.status}\n课程进度：${course.description}\n\n${course.status === '进行中' ? '点击确定进入课堂' : '课程详情页面开发中...'}`);
+            }
+        }
+
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                sessionStorage.removeItem('sessionId');
+                sessionStorage.removeItem('userInfo');
+                window.location.href = '/login.html';
+            }
+        }
+          </script>
+  </body>
+</html> 

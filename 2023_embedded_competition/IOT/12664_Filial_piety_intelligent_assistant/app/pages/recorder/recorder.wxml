@@ -1,0 +1,57 @@
+<van-nav-bar
+  title="孝心智能助手"
+  left-text="返回"
+  left-arrow
+  bind:click-left="onClickLeft"
+  fixed="ture"
+/>
+<!-- 简易占位 -->
+<button style="height:70px"></button>
+<view class="cu-chat">
+  <!-- 已有的聊天项 -->
+  <view class="cu-item self">
+    <view class="main">
+      <view class="content shadow">
+        <text class="cuIcon-sound text-xxl padding-right-xl" bindtap="play" data-id="{{chatList[0].id}}"></text>
+      </view>
+    </view>
+    <view class="cu-avatar radius" style="background-image:url(https://cdn-us.imgs.moe/2023/07/17/64b5022b02820.png);"></view>
+    <view class="date">2023-07-08 13:23</view>
+  </view>
+
+  <view class="cu-item">
+    <view class="cu-avatar radius" style="background-image:url(https://cdn-us.imgs.moe/2023/07/17/64b501fee8d28.png);"></view>
+    <view class="main">
+      <view class="content shadow">
+        <text class="cuIcon-sound text-xxl padding-right-xl"></text>
+      </view>
+    </view>
+    <view class="date">2023-07-08 15:36</view>
+  </view>
+
+  <!-- 新的聊天项 -->
+  <block wx:for="{{chatList}}" wx:key="index">
+    <view class="cu-item {{item.isSelf ? 'self' : ''}}">
+      <view class="cu-avatar radius" style="background-image:url({{item.avatar}});" wx:if="{{!item.isSelf}}"></view>
+      <view class="main">
+        <view class="content shadow">
+          <text class="cuIcon-sound text-xxl padding-right-xl" bindtap="play" data-id="{{item.id}}" data-isSelf="{{item.isSelf}}"></text>
+        </view>
+      </view>
+      <view class="cu-avatar radius" style="background-image:url({{item.avatar}});" wx:if="{{item.isSelf}}"></view>
+      <view class="date">{{item.date}}</view>
+    </view>
+  </block>
+</view>
+
+
+<view class="cu-bar foot input {{InputBottom!=0?'cur':''}}" style="bottom:{{InputBottom}}px">
+  <view class="action"></view>
+  <view class="action"></view>
+  <view class="action"></view>
+  <view class="action">
+    <button class="cu-btn bg-green shadow" bindtap="start">点击说话</button>
+  </view>
+</view>
+<van-dialog id="van-dialog" />
+<van-notify id="van-notify" />

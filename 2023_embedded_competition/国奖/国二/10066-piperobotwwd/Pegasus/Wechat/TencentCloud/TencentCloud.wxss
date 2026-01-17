@@ -1,0 +1,140 @@
+.body {
+  margin: 10rpx 20rpx;
+}
+
+.box {
+  padding: 0rpx 20rpx;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+.cell {
+  margin-top: 10rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  width: 50%;
+  text-align: left;
+}
+
+.right {
+  width: 40%;
+  text-align: right;
+}
+
+
+.unit {
+  width: 10%;
+  text-align: right;
+}
+.left42{
+  width: 35%;
+  text-align: left;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: #fff;
+}
+.mid42{
+  width: 35%;
+  text-align: left;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: #fff;
+}
+.right42{
+  widows: 20%;
+  text-align: right;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: #fff;
+}
+.button{
+  width: auto;
+  height: auto;
+  line-height: normal;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(236, 245, 245);
+  font-weight: bold;
+  margin-top: 5px;
+}
+.btn1 {
+  display:inline-block;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #eaeaea;
+  color: #333;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #eaeaea;
+  color: #333;
+  text-align: center;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.btn:hover {
+  background-color: #ccc;
+
+}
+
+
+.tforward {
+  width: 10%;
+  text-align:center;
+  margin-left: 40%;
+  background-color: #48bb78;
+  color: #fff;
+}
+
+.tleft {
+  width: 10%;
+  text-align:right;
+  margin-left: 25%;
+  background-color: #3182ce;
+  color: #fff;
+}
+
+.tright {
+  width: 10%;
+  text-align:left;
+  background-color: #3182ce;
+  color: #fff;
+  margin-left: 10%;
+}
+
+.tbackward {
+  width: 10%;
+  text-align:center;
+  margin-left: 5%;
+  background-color: #f56565;
+  color: #fff;
+}
+.tbackward1 {
+  width: 10%;
+  text-align:right;
+}
+
+
+.tbackward2{
+  width: 10%;
+  text-align: left;
+}

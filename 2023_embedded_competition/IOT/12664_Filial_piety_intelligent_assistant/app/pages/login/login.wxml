@@ -1,0 +1,14 @@
+<!-- index.wxml -->
+<view class="container">
+  <image mode="widthFix "class="logo" src="/images/elderlycare_round.png"></image> 
+  <!-- 在wxss设置height为auto导致图片高度为0 需要直接设置mode -->
+  <text class="title">欢迎使用智能孝心助手</text>
+  <view class="input-container">
+  <input class="input" type="text" placeholder="请输入用户名" bindinput="bindUsername" />
+</view>
+<view class="input-container">
+  <input class="input" type="password" placeholder="请输入密码" bindinput="bindPassword" />
+</view>
+<button class="login-btn" bindtap="login">登录</button>
+</view>
+

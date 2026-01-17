@@ -1,0 +1,35 @@
+config SAMPLE_SUPPORT_BMS_SLAVE
+    bool
+    prompt "Support BMS_SLAVE Sample."
+    default n
+    depends on ENABLE_BMS_SAMPLE
+    help
+        This option means support BMS_SLAVE Sample.
+
+if SAMPLE_SUPPORT_BMS_SLAVE
+menu "BMS Slave Sample Configuration"
+    osource "application/samples/BMS/bms_slave/Kconfig"
+endmenu
+endif       
+
+config SAMPLE_SUPPORT_BMS_GATEWAY
+    bool
+    prompt "Support BMS_GATEWAY Sample."
+    default n
+    depends on ENABLE_BMS_SAMPLE
+    help
+        This option means support BMS_GATEWAY Sample.
+
+config SAMPLE_SUPPORT_SLE_UART_1_VS_8
+    bool
+    prompt "Support SLE UART 1 vs 8 sample."
+    default n
+    depends on ENABLE_BMS_SAMPLE
+    help
+        This option means support SLE UART  1 vs 8  Sample.
+
+if SAMPLE_SUPPORT_SLE_UART_1_VS_8
+menu "SLE UART  1 vs 8  Sample Configuration"
+    osource "application/samples/BMS/sle_uart_1_vs_8/Kconfig"
+endmenu
+endif

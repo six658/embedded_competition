@@ -1,0 +1,1 @@
+set(SOURCES "${SOURCES}" "${CMAKE_CURRENT_SOURCE_DIR}/sensor/max30102.c" "${CMAKE_CURRENT_SOURCE_DIR}/max30102_simple_test.c" "${CMAKE_CURRENT_SOURCE_DIR}/cloud/max30102_cloud.c" "${CMAKE_CURRENT_SOURCE_DIR}/max30102_mqtt_demo.c" "${CMAKE_CURRENT_SOURCE_DIR}/wifi/wifi_connect.c" PARENT_SCOPE) 

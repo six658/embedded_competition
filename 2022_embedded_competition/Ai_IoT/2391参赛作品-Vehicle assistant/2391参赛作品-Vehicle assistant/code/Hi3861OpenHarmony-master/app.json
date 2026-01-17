@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/map/map"
+
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "车辆辅助驾驶系统",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "wifi列表需要获取您的授权信息"
+    }
+  },
+
+  "sitemapLocation": "sitemap.json"
+}

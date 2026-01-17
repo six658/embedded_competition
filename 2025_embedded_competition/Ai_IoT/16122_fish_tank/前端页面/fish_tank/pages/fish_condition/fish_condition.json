@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+  },      
+  "navigationBarBackgroundColor": "#000080", 
+  "navigationBarTextStyle": "white" ,
+  "navigationBarTitleText": "鱼类情况"
+}

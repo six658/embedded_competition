@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>旅行守护者实时监控平台</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+<div id="main-title">长者友伴实时监控平台
+    <div id="user-info">
+        <span>Hi,</span>
+        <span id="username"></span>
+        <a href="/logout">注销</a>
+    </div>
+</div>
+<div id="sidebar">
+    <a href="javascript:showPage('team-status')" class="sidebar-item">队伍旅游状态</a>
+    <a href="javascript:showPage('team-info')" class="sidebar-item">队伍信息详情</a>
+</div>
+<div id="content">
+    <div class="section" id="team-info" style="display: none;">
+        <h2>队伍信息详情</h2>
+        <div id="team-info-content" class="section-content">
+            <div class="add-button-container">
+                <button class="table-button add" data-toggle="modal" data-target="#addTeamModal">添加队伍</button>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>队伍名</th>
+                    <th>导游名字</th>
+                    <th>导游电话</th>
+                    <th>旅游地址</th>
+                    <th>队友名字</th>
+                    <th>总人数</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Replace this with your actual data -->
+                <tr>
+                    <td>HZU海思二队</td>
+                    <td>吕富源</td>
+                    <td>123456789</td>
+                    <td>Mountain 1</td>
+                    <td>Member 1</td>
+                    <td>3</td>
+                    <td>
+                        <button class="table-button edit">修改</button>
+                        <button class="table-button delete">删除</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>HZU海思一队</td>
+                    <td>null</td>
+                    <td>123456789</td>
+                    <td>Mountain 1</td>
+                    <td>Member 1</td>
+                    <td>3</td>
+                    <td>
+                        <button class="table-button edit">修改</button>
+                        <button class="table-button delete">删除</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- 添加队伍模态框 -->
+        <div class="modal fade" id="addTeamModal" tabindex="-1" role="dialog" aria-labelledby="addTeamModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addTeamModalLabel">添加队伍</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="add-team-form">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="team-name-input" placeholder="队伍名" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="guide-name-input" placeholder="导游名字" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="guide-phone-input" placeholder="导游电话" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="climbing-address-input" placeholder="旅游地址" required>
+                            </div>
+                            <div id="members-input-group">
+                                <h6>队员</h6>
+                                <div class="form-group">
+                                    <input type="text" class="form-control member-name-input" placeholder="队员名字" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="add-member">添加更多队员</button>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">关闭</button>
+                        <button type="button" class="btn btn-primary" id="save-team">保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="section" id="team-status">
+        <h2>队伍旅游状态</h2>
+        <div id="team-status-content" class="section-content">
+            <!-- Team climbing status goes here -->
+<!--            <div id="contentContainer">-->
+<!--                <div id="allmap"></div>-->
+<!--                <div id="barChart"></div>-->
+<!--            </div>-->
+
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script type="text/javascript" src="https://api.map.baidu.com/api?type=webgl&v=1.0&ak=C6UVfVUFrjyZIcAnBoj90fdVtOCS7nC7"></script>
+<script type="text/javascript" src="/scripts.js"></script>
+</body>
+</html>

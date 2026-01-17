@@ -1,0 +1,41 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\lenovo\\.ohos\\config\\auto_debug_databasetest3_2850086000498591886.cer",
+          "storePassword": "0000001BD86FD42BD7109E5A01BD6089FA9F6E195D4583D32D321A3C060EB664367E73DFC790CECA4615CD",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B114E8EDF82A5A70F7FD6619263341361DF4DF5090613CD3A47EDEA18EF34739BCC96892C2D1841",
+          "profile": "C:\\Users\\lenovo\\.ohos\\config\\auto_debug_databasetest3_2850086000498591886.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\lenovo\\.ohos\\config\\auto_debug_databasetest3_2850086000498591886.p12"
+        }
+      }
+    ],
+    "compileSdkVersion": 8,
+    "compatibleSdkVersion": 8,
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

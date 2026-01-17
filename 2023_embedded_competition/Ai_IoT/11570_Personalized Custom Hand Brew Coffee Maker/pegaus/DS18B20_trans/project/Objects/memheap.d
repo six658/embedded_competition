@@ -1,0 +1,9 @@
+.\objects\memheap.o: ..\rt-thread\src\memheap.c
+.\objects\memheap.o: ..\rt-thread\include\rthw.h
+.\objects\memheap.o: ..\rt-thread\include\rtthread.h
+.\objects\memheap.o: ..\rt-thread\bsp\rtconfig.h
+.\objects\memheap.o: ..\rt-thread\include\rtthread.h
+.\objects\memheap.o: ..\rt-thread\include\rtdebug.h
+.\objects\memheap.o: ..\rt-thread\include\rtdef.h
+.\objects\memheap.o: F:\stm32\software\Keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+.\objects\memheap.o: ..\rt-thread\include\rtservice.h

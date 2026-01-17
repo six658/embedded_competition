@@ -1,0 +1,160 @@
+/* chat.wxss */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f9fbf8;
+  font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.chat-header {
+  padding: 15px;
+  background: white;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.assistant-info {
+  display: flex;
+  align-items: center;
+}
+
+.assistant-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #4CAF50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+}
+
+.assistant-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #388E3C;
+  margin-left: 10px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  background: #f9fbf8;
+}
+
+.message {
+  margin-bottom: 15px;
+}
+
+.message-bubble {
+  max-width: 85%;
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.message.assistant {
+  text-align: left;
+}
+
+.message.assistant .message-bubble {
+  background: #F1F8E9;
+  border-bottom-left-radius: 4px;
+}
+
+.message.user {
+  text-align: right;
+}
+
+.message.user .message-bubble {
+  background: #E3F2FD;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+
+.message-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.message-time {
+  font-size: 11px;
+  color: #757575;
+  text-align: right;
+  margin-top: 5px;
+}
+
+.loading-indicator {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.loading-dot {
+  width: 8px;
+  height: 8px;
+  background: #4CAF50;
+  border-radius: 50%;
+  margin: 0 4px;
+  opacity: 0.6;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+.chat-input-area {
+  display: flex;
+  padding: 10px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  align-items: center;
+}
+
+.input-textarea {
+  flex: 1;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  font-size: 16px;
+  margin-right: 10px;
+  line-height: 1.4;
+}
+
+.send-button {
+  width: 60px;
+  height: 40px;
+  border-radius: 20px;
+  background: #4CAF50;
+  color: white;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  transition: background-color 0.3s;
+}
+
+.send-button:not(.disabled) {
+  background: #4CAF50;
+}
+
+.send-button.disabled {
+  background: #BDBDBD;
+}

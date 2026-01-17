@@ -1,0 +1,30 @@
+/* pages/nfc/nfc.wxss */
+.root{
+  display: flex;
+  margin: auto;
+  margin-top: 50px;
+  width: 370px;
+  height: 138px;
+  background: linear-gradient(180deg, rgba(152, 144, 227, 1) 0%, rgba(177, 244, 207, 1) 100%);
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, .5);
+  border-radius: 5px;
+  padding-top: 5px;
+}
+.nfc-wifi-wrapper{
+  display: flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-direction:row; /* 水平方向对齐 */
+  margin-right: 100px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  padding: 5px 5px 5px 5px;
+  background-color: rgb(250, 240, 240);
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, .5);
+  border-radius: 5px;
+}
+.nfc-right-wrapper{
+  display: flex;
+  margin-top: 10px;  
+  padding-left: 225px;
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<img src="../static/sese.jpg" alt="" width="972px" height="607px">
+<br>
+{{ date }}
+<br>
+{#{{ date['age']}}<!__取数据方式1__>#}
+{{ date.reason }} <!__取数据方式2__>
+<hr>
+<br>
+{#{{ date['列表'] | cl }}  自定义过滤器使用#}
+<br>
+{#{{ 'fbiwarning'|capitalize }} #过滤器，|后面加函数#}
+</body>
+</html>

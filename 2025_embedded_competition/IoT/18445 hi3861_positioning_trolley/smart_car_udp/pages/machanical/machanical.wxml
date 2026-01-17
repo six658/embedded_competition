@@ -1,0 +1,9 @@
+<!--pages/machanical/machanical.wxml-->
+<view class="page">
+  <view class="btn-group">
+    <button bindtap="controlArm" data-action="up">机械臂上升</button>
+    <button bindtap="controlArm" data-action="down">机械臂下降</button>
+    <button bindtap="controlArm" data-action="grab">抓取</button>
+    <button bindtap="controlArm" data-action="release">松开</button>
+  </view>
+</view>

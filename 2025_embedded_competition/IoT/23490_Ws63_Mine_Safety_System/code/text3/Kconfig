@@ -1,0 +1,17 @@
+config SAMPLE_SUPPORT_KERNEL_03_TASK
+    bool
+    prompt "Support KERNEL_03_TASK Sample."
+    default n
+    depends on ENABLE_USER3_SAMPLE
+    help
+        This option means support KERNEL_03_TASK Sample.
+
+config SAMPLE_SUPPORT_server2_03_TASK
+    bool
+    prompt "Support server2_03_TASK Sample."
+    default n
+    depends on ENABLE_USER3_SAMPLE
+    help
+        This option means support server2_03_TASK Sample.
+
+

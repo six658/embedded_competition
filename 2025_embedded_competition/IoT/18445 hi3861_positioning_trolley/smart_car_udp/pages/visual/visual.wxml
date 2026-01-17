@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card">
+    <view class="title">环境数据</view>
+    <view class="data-item">
+      <text class="label">温度：</text>
+      <text>{{sensorData.temperature}}℃</text>
+    </view>
+    <view class="data-item">
+      <text class="label">湿度：</text>
+      <text>{{sensorData.humidity}}%</text>
+    </view>
+    <view class="data-item">
+      <text class="label">电压：</text>
+      <text>{{sensorData.voltage}}V</text>
+    </view>
+  </view>
+  <view class="card">
+    <view class="title">小车状态</view>
+    <view class="data-item">
+      <text class="label">状态：</text>
+      <text>{{sensorData.car}}</text>
+    </view>
+    <view class="data-item">
+      <text class="label">人体红外：</text>
+      <text>{{sensorData.infrared}}</text>
+    </view>
+  </view>
+  <view class="card">
+    <view class="title">位置信息</view>
+    <view class="data-item">
+      <text class="label">纬度：</text>
+      <text>{{sensorData.Latitude}}</text>
+    </view>
+    <view class="data-item">
+      <text class="label">经度：</text>
+      <text>{{sensorData.Longitude}}</text>
+    </view>
+    <view class="data-item">
+      <text class="label">地址：</text>
+      <text>{{sensorData.address}}</text>
+    </view>
+  </view>
+</view>

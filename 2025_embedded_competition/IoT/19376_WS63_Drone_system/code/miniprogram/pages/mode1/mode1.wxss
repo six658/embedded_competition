@@ -1,0 +1,119 @@
+/* 数据面板样式 */
+.data-panel {
+  width: 90%;
+  margin: 40rpx auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 102, 204, 0.1);
+  padding: 30rpx;
+  border: 1rpx solid rgba(0, 102, 204, 0.1);
+}
+
+.data-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  position: relative;
+  border-bottom: 1rpx dashed rgba(0, 102, 204, 0.1);
+}
+
+.data-item:last-child {
+  border-bottom: none;
+}
+
+.data-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.data-icon image {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.data-content {
+  flex: 1;
+}
+
+.data-label {
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+  letter-spacing: 1rpx;
+}
+
+.data-value {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #003366;
+  font-family: 'Arial', sans-serif;
+}
+
+.data-unit {
+  font-size: 28rpx;
+  color: #0066cc;
+  margin-left: 8rpx;
+}
+
+
+
+.data-graph {
+  width: 60rpx;
+  height: 40rpx;
+  background: rgba(0, 102, 204, 0.1);
+  border-radius: 10rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.graph-bar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(to top, #0066ff, #00aaff);
+  transition: height 0.5s ease;
+}
+
+.data-radar {
+  width: 50rpx;
+  height: 50rpx;
+  position: relative;
+}
+
+.radar-circle {
+  width: 100%;
+  height: 100%;
+  border: 2rpx solid rgba(0, 102, 204, 0.3);
+  border-radius: 50%;
+}
+
+.radar-pointer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 2rpx;
+  background: #0066ff;
+  transform-origin: left center;
+}
+
+/* 不同数据项的特殊样式 */
+.x-axis .data-icon { background: rgba(0, 102, 255, 0.08); border-radius: 50%; }
+.y-axis .data-icon { background: rgba(0, 204, 102, 0.08); border-radius: 50%; }
+.z-axis .data-icon { background: rgba(102, 0, 204, 0.08); border-radius: 50%; }
+.altitude .data-icon { background: rgba(0, 153, 255, 0.08); border-radius: 8rpx; }
+.distance .data-icon { background: rgba(255, 153, 0, 0.08); border-radius: 8rpx; }
+/* 数据更新动画 */
+@keyframes data-flash {
+  0% { background-color: rgba(0, 102, 204, 0); }
+  50% { background-color: rgba(0, 102, 204, 0.1); }
+  100% { background-color: rgba(0, 102, 204, 0); }
+}
+
+.data-item {
+  animation: none;
+}

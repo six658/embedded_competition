@@ -1,0 +1,81 @@
+<view style="display:flex; flex-direction:column; align-items:center; padding-top: 10px;">
+  <image style="width:200px; height:60px;" src="../../image/HiSpark.png" mode="cover"></image>
+</view>
+
+<view class="body">
+
+  <!-- 设备信息 -->
+  <view style="font-weight: bold;">设备信息</view>
+  <view class="box">
+    <view class="cell">
+      <view class="left">设备ID</view>
+      <view class="right">{{Device_ID}}</view>
+    </view>
+    <view class="cell">
+      <view class="left">设备名称</view>
+      <view class="right">{{Device_name}}</view>
+    </view>
+  </view>
+
+  <!-- 云端刷新 -->
+  <view style="display:flex; justify-content: space-between; align-items: center; margin: 12rpx 20rpx;">
+    <view style="font-weight: bold;">获取云端数据</view>
+    <button type="primary" size="mini" bindtap="update">刷新</button>
+  </view>
+
+  <!-- 功能操作（仅跳转按钮） -->
+  <view class="box">
+    <view class="cell">
+      <view class="left">查看实时图像</view>
+      <view class="right">
+        <button type="primary" size="mini" bindtap="bindViewTap1">跳转</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据显示 -->
+  <view class="box">
+
+    <!-- 病虫害：无单位，空则显示“无病虫害” -->
+    <view class="cell">
+      <view class="left">病虫害</view>
+      <view class="right">
+        {{disease1 ? disease1 : '无病虫害'}}
+      </view>
+    </view>
+
+    <!-- 温度 -->
+    <view class="cell" wx:if="{{temperature}}">
+      <view class="left">温度</view>
+      <view class="right">{{temperature}}</view>
+      <view class="unit">℃</view>
+    </view>
+
+    <!-- 湿度 -->
+    <view class="cell" wx:if="{{Humidity}}">
+      <view class="left">湿度</view>
+      <view class="right">{{Humidity}}</view>
+      <view class="unit">%RH</view>
+    </view>
+
+    <!-- 可燃气体：无单位，值为"." 或空也显示“无可燃气体” -->
+    <view class="cell">
+      <view class="left">可燃气体</view>
+      <view class="right">
+        {{!Gas || Gas === '.' ? '无可燃气体' : Gas}}
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 智能建议按钮 -->
+  <view class="box1">
+    <view class="Hi">
+    
+    </view>
+    <button type="primary" size="default" bindtap="gotoHiPage" style="margin-top: 10rpx;">
+      问问小田，听听他有什么建议：
+    </button>
+  </view>
+
+</view>

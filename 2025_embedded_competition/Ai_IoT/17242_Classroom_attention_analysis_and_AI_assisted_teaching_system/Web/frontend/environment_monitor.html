@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环境监控 - 课堂注意力分析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fb;
+            color: #333;
+            padding-top: 80px; /* 为固定导航栏留出空间 */
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0; /* 统一上下padding */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed; /* 固定导航栏位置 */
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 64px; /* 固定高度 */
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem; /* 统一标题字体大小 */
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .header nav {
+            display: flex;
+            gap: 1.5rem; /* 统一间距 */
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem; /* 统一字体大小 */
+            font-weight: 500; /* 统一字体粗细 */
+            white-space: nowrap; /* 防止换行 */
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem; /* 统一用户信息字体大小 */
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-online {
+            background: #48bb78;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .control-group select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .btn {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #3182ce;
+        }
+
+        .btn-secondary {
+            background: #718096;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .env-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .env-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .env-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .env-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .env-card-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .env-card-unit {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-left: 0.5rem;
+        }
+
+        .env-card-status {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .status-normal {
+            background: #c6f6d5;
+            color: #2f855a;
+        }
+
+        .status-warning {
+            background: #fed7c3;
+            color: #c05621;
+        }
+
+        .status-alarm {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .value-temperature { color: #f56565; }
+        .value-humidity { color: #4299e1; }
+        .value-gas { color: #ed8936; }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-title {
+            color: #2d3748;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50%;
+            border-top-color: #4299e1;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .data-table {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background: #f8f9fa;
+            color: #4a5568;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 1200px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header nav {
+                display: none;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-group {
+                justify-content: space-between;
+            }
+        }
+
+        /* 温度计动画效果 */
+        .temp-indicator {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            width: 10px;
+            height: 80px;
+            background: linear-gradient(to top, #f56565 0%, #feb2b2 100%);
+            border-radius: 5px;
+            opacity: 0.3;
+        }
+
+        /* 湿度水滴动画 */
+        .humidity-indicator {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            width: 20px;
+            height: 20px;
+            background: #4299e1;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            opacity: 0.3;
+            animation: droplet 2s ease-in-out infinite;
+        }
+
+        @keyframes droplet {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.1); }
+        }
+
+        /* 气体警告动画 */
+        .gas-indicator {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            width: 15px;
+            height: 15px;
+            background: #ed8936;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 智能课堂教学系统</h1>
+            <nav>
+                <a href="teacher_dashboard.html" class="nav-link">🏠 总览</a>
+                <a href="course_management.html" class="nav-link">📚 课程管理</a>
+                <a href="student_management.html" class="nav-link">👥 学生管理</a>
+                <a href="environment_monitor.html" class="nav-link active">🌡️ 环境监控</a>
+                <a href="material_management.html" class="nav-link">📖 教学资料管理</a>
+                <a href="ai_assistant.html" class="nav-link">🤖 AI助手</a>
+                <a href="reports.html" class="nav-link">📊 数据报告</a>
+            </nav>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="status-indicator status-online"></div>
+                    <span>王老师</span>
+                    <span>CS2022班</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="classroom-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    🌡️ 教室环境监控
+                </h2>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="color: #718096; font-size: 0.9rem;">最后更新: <span id="lastUpdate">--</span></span>
+                    <div class="status-indicator status-online"></div>
+                    <span style="color: #48bb78; font-size: 0.9rem;">系统正常</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="time-range">时间范围:</label>
+                <select id="time-range">
+                    <option value="1">近1小时</option>
+                    <option value="6" selected>近6小时</option>
+                    <option value="24">近24小时</option>
+                    <option value="168">近7天</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="auto-refresh">自动刷新:</label>
+                <input type="checkbox" id="auto-refresh" checked>
+                <span>30秒</span>
+            </div>
+            <button class="btn" onclick="refreshData()">🔄 立即刷新</button>
+            <button class="btn" onclick="exportData()" style="background: #48bb78;">📊 导出数据</button>
+        </div>
+
+        <!-- 环境状态卡片 -->
+        <div class="status-grid">
+            <div class="env-card">
+                <div class="temp-indicator"></div>
+                <div class="env-card-icon">🌡️</div>
+                <div class="env-card-title">室内温度</div>
+                <div class="env-card-value value-temperature" id="current-temperature">--<span class="env-card-unit">°C</span></div>
+                <div class="env-card-status status-normal" id="temperature-status">正常</div>
+            </div>
+
+            <div class="env-card">
+                <div class="humidity-indicator"></div>
+                <div class="env-card-icon">💧</div>
+                <div class="env-card-title">相对湿度</div>
+                <div class="env-card-value value-humidity" id="current-humidity">--<span class="env-card-unit">%</span></div>
+                <div class="env-card-status status-normal" id="humidity-status">正常</div>
+            </div>
+
+            <div class="env-card">
+                <div class="gas-indicator"></div>
+                <div class="env-card-icon">⚠️</div>
+                <div class="env-card-title">可燃气体</div>
+                <div class="env-card-value value-gas" id="current-gas">--<span class="env-card-unit">ppm</span></div>
+                <div class="env-card-status status-normal" id="gas-status">安全</div>
+            </div>
+
+            <div class="env-card">
+                <div class="env-card-icon">📊</div>
+                <div class="env-card-title">数据记录</div>
+                <div class="env-card-value" id="total-records">--<span class="env-card-unit">条</span></div>
+                <div class="env-card-status status-normal">实时更新</div>
+            </div>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    📈 温湿度趋势
+                    <div class="loading" id="temp-chart-loading" style="display: none;"></div>
+                </h3>
+                <div class="chart-container">
+                    <canvas id="temp-humidity-chart" width="400" height="250"></canvas>
+                    <div id="temp-chart-placeholder" class="chart-placeholder">温湿度趋势图表加载中...</div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    ⚠️ 可燃气体监测
+                    <div class="loading" id="gas-chart-loading" style="display: none;"></div>
+                </h3>
+                <div class="chart-container">
+                    <canvas id="gas-chart" width="400" height="250"></canvas>
+                    <div id="gas-chart-placeholder" class="chart-placeholder">气体浓度图表加载中...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="history-section">
+            <h3 class="history-title">
+                📋 历史记录
+                <div class="loading" id="history-loading" style="display: none;"></div>
+            </h3>
+            <div id="history-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>温度 (°C)</th>
+                            <th>湿度 (%)</th>
+                            <th>可燃气体 (ppm)</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #a0aec0;">加载历史数据中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- AI环境优化建议 -->
+        <div style="background: white; border-radius: 15px; padding: 1.5rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.3rem; font-weight: 600; color: #4a5568; margin: 0;">
+                    🤖 AI环境优化建议
+                </h3>
+                <button class="btn" onclick="refreshAIRecommendations()" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+                    🔄 刷新建议
+                </button>
+            </div>
+            
+            <!-- 环境评分 -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem;">
+                <div style="font-size: 3rem; font-weight: 700; margin-bottom: 0.5rem;" id="environmentScore">85</div>
+                <div style="font-size: 1rem; opacity: 0.9;">环境适宜度评分</div>
+                <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">
+                    基于温度、湿度、空气质量的综合AI评估
+                </div>
+            </div>
+            
+            <!-- AI建议卡片 -->
+            <div id="aiRecommendations">
+                <div style="background: #f7fafc; border-left: 4px solid #4299e1; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <strong style="color: #2d3748;">🌡️ 温度优化建议</strong>
+                        <span style="font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; text-transform: uppercase; background: #fef5e7; color: #c05621;">中等优先级</span>
+                    </div>
+                    <div style="color: #4a5568; line-height: 1.6; margin-bottom: 0.75rem;">
+                        当前温度适宜(22°C)，建议保持现状。最佳学习温度范围为21-23°C，当前环境有利于学生注意力集中。
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button style="padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; background: #48bb78; color: white;" onclick="applyRecommendation('temperature')">应用建议</button>
+                        <button style="padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; background: #4299e1; color: white;" onclick="showRecommendationDetails('temperature')">查看详情</button>
+                    </div>
+                </div>
+                
+                <div style="background: #f7fafc; border-left: 4px solid #f56565; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <strong style="color: #2d3748;">💧 湿度调节建议</strong>
+                        <span style="font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; text-transform: uppercase; background: #fed7d7; color: #c53030;">高优先级</span>
+                    </div>
+                    <div style="color: #4a5568; line-height: 1.6; margin-bottom: 0.75rem;">
+                        检测到湿度偏高(68%)，建议开启除湿设备或增加通风。高湿度会影响学生舒适度，可能降低注意力5-10%。
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button style="padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; background: #48bb78; color: white;" onclick="applyRecommendation('humidity')">立即除湿</button>
+                        <button style="padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; background: #4299e1; color: white;" onclick="showRecommendationDetails('humidity')">查看详情</button>
+                    </div>
+                </div>
+                
+                <div style="background: #f7fafc; border-left: 4px solid #48bb78; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <strong style="color: #2d3748;">🌬️ 空气质量建议</strong>
+                        <span style="font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; text-transform: uppercase; background: #c6f6d5; color: #2f855a;">低优先级</span>
+                    </div>
+                    <div style="color: #4a5568; line-height: 1.6; margin-bottom: 0.75rem;">
+                        空气质量良好，无需特别处理。建议每2小时开窗通风5-10分钟，保持空气流通，有助于维持学生清醒状态。
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button style="padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; background: #48bb78; color: white;" onclick="applyRecommendation('air')">设置提醒</button>
+                        <button style="padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; background: #4299e1; color: white;" onclick="showRecommendationDetails('air')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 环境-注意力关联分析 -->
+            <div style="background: #f0fff4; border-left: 4px solid #48bb78; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #22543d;">📊 环境-注意力关联分析</h4>
+                <div style="font-size: 0.9rem; color: #2f855a; line-height: 1.6;">
+                    <div>• <strong>温度影响：</strong>当前温度对注意力影响为+3%（良好）</div>
+                    <div>• <strong>湿度影响：</strong>当前湿度对注意力影响为-7%（需改善）</div>
+                    <div>• <strong>整体预测：</strong>优化湿度后，预期整体注意力可提升5-8%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 警告信息 -->
+        <div id="alerts-container"></div>
+    </div>
+
+    <script>
+        // 全局变量
+        let refreshTimer;
+        let isAutoRefresh = true;
+        let currentTimeRange = 6;
+
+        // API基础URL
+        const API_BASE = window.location.origin;
+
+        // 页面加载时初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('🌡️ 环境监测系统初始化...');
+            initializeSystem();
+        });
+
+        // 初始化系统
+        function initializeSystem() {
+            // 设置事件监听器
+            document.getElementById('time-range').addEventListener('change', function() {
+                currentTimeRange = parseInt(this.value);
+                refreshData();
+            });
+
+            document.getElementById('auto-refresh').addEventListener('change', function() {
+                isAutoRefresh = this.checked;
+                if (isAutoRefresh) {
+                    startAutoRefresh();
+                } else {
+                    stopAutoRefresh();
+                }
+            });
+
+            // 首次初始化更新时间
+            updateLastUpdateTime();
+            
+            // 首次加载数据
+            refreshData();
+            
+            // 开始自动刷新
+            startAutoRefresh();
+        }
+
+        // 刷新所有数据
+        async function refreshData() {
+            console.log('🔄 刷新环境数据...');
+            
+            try {
+                await Promise.all([
+                    loadCurrentEnvironment(),
+                    loadEnvironmentHistory(),
+                    loadEnvironmentCharts()
+                ]);
+                
+                // 更新最后更新时间
+                updateLastUpdateTime();
+                showAlert('环境数据已更新', 'info');
+            } catch (error) {
+                console.error('❌ 环境数据刷新失败:', error);
+                showAlert('环境数据加载失败，请检查网络连接', 'warning');
+            }
+        }
+
+        // 更新最后更新时间
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit' 
+            });
+            document.getElementById('lastUpdate').textContent = timeString;
+        }
+
+        // 加载当前环境数据
+        async function loadCurrentEnvironment() {
+            try {
+                const response = await fetch(`${API_BASE}/api/environment/latest`);
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.data) {
+                    updateEnvironmentCards(data.data);
+                } else {
+                    // 如果没有数据，显示默认值
+                    updateEnvironmentCards({
+                        temperature: null,
+                        humidity: null,
+                        combustible_gas: null,
+                        status: 'no_data'
+                    });
+                }
+            } catch (error) {
+                console.error('加载当前环境数据失败:', error);
+                throw error;
+            }
+        }
+
+        // 加载环境历史数据
+        async function loadEnvironmentHistory() {
+            document.getElementById('history-loading').style.display = 'block';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/environment/history?hours=${currentTimeRange}&limit=20`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    updateHistoryTable(data.data || []);
+                    updateRecordCount(data.data ? data.data.length : 0);
+                } else {
+                    updateHistoryTable([]);
+                    updateRecordCount(0);
+                }
+            } catch (error) {
+                console.error('加载环境历史数据失败:', error);
+                updateHistoryTable([]);
+                throw error;
+            } finally {
+                document.getElementById('history-loading').style.display = 'none';
+            }
+        }
+
+        // 加载环境图表数据
+        async function loadEnvironmentCharts() {
+            document.getElementById('temp-chart-loading').style.display = 'block';
+            document.getElementById('gas-chart-loading').style.display = 'block';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/environment/history?hours=${currentTimeRange}&limit=50`);
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.data) {
+                    drawTemperatureHumidityChart(data.data);
+                    drawGasChart(data.data);
+                } else {
+                    drawTemperatureHumidityChart([]);
+                    drawGasChart([]);
+                }
+            } catch (error) {
+                console.error('加载环境图表数据失败:', error);
+                throw error;
+            } finally {
+                document.getElementById('temp-chart-loading').style.display = 'none';
+                document.getElementById('gas-chart-loading').style.display = 'none';
+            }
+        }
+
+        // 更新环境状态卡片
+        function updateEnvironmentCards(envData) {
+            // 更新温度
+            const tempElement = document.getElementById('current-temperature');
+            const tempStatusElement = document.getElementById('temperature-status');
+            
+            if (envData.temperature !== null && envData.temperature !== undefined) {
+                tempElement.innerHTML = `${envData.temperature}<span class="env-card-unit">°C</span>`;
+                
+                if (envData.temperature < 16 || envData.temperature > 30) {
+                    tempStatusElement.textContent = '异常';
+                    tempStatusElement.className = 'env-card-status status-alarm';
+                } else if (envData.temperature < 18 || envData.temperature > 28) {
+                    tempStatusElement.textContent = '警告';
+                    tempStatusElement.className = 'env-card-status status-warning';
+                } else {
+                    tempStatusElement.textContent = '正常';
+                    tempStatusElement.className = 'env-card-status status-normal';
+                }
+            } else {
+                tempElement.innerHTML = '--<span class="env-card-unit">°C</span>';
+                tempStatusElement.textContent = '无数据';
+                tempStatusElement.className = 'env-card-status status-warning';
+            }
+
+            // 更新湿度
+            const humidityElement = document.getElementById('current-humidity');
+            const humidityStatusElement = document.getElementById('humidity-status');
+            
+            if (envData.humidity !== null && envData.humidity !== undefined) {
+                humidityElement.innerHTML = `${envData.humidity}<span class="env-card-unit">%</span>`;
+                
+                if (envData.humidity < 30 || envData.humidity > 80) {
+                    humidityStatusElement.textContent = '异常';
+                    humidityStatusElement.className = 'env-card-status status-alarm';
+                } else if (envData.humidity < 40 || envData.humidity > 70) {
+                    humidityStatusElement.textContent = '警告';
+                    humidityStatusElement.className = 'env-card-status status-warning';
+                } else {
+                    humidityStatusElement.textContent = '正常';
+                    humidityStatusElement.className = 'env-card-status status-normal';
+                }
+            } else {
+                humidityElement.innerHTML = '--<span class="env-card-unit">%</span>';
+                humidityStatusElement.textContent = '无数据';
+                humidityStatusElement.className = 'env-card-status status-warning';
+            }
+
+            // 更新可燃气体
+            const gasElement = document.getElementById('current-gas');
+            const gasStatusElement = document.getElementById('gas-status');
+            
+            if (envData.combustible_gas !== null && envData.combustible_gas !== undefined) {
+                gasElement.innerHTML = `${envData.combustible_gas}<span class="env-card-unit">ppm</span>`;
+                
+                if (envData.combustible_gas > 1000) {
+                    gasStatusElement.textContent = '危险';
+                    gasStatusElement.className = 'env-card-status status-alarm';
+                } else if (envData.combustible_gas > 500) {
+                    gasStatusElement.textContent = '警告';
+                    gasStatusElement.className = 'env-card-status status-warning';
+                } else {
+                    gasStatusElement.textContent = '安全';
+                    gasStatusElement.className = 'env-card-status status-normal';
+                }
+            } else {
+                gasElement.innerHTML = '--<span class="env-card-unit">ppm</span>';
+                gasStatusElement.textContent = '无数据';
+                gasStatusElement.className = 'env-card-status status-warning';
+            }
+        }
+
+        // 更新记录数量
+        function updateRecordCount(count) {
+            document.getElementById('total-records').innerHTML = `${count}<span class="env-card-unit">条</span>`;
+        }
+
+        // 更新历史记录表格
+        function updateHistoryTable(historyData) {
+            const tbody = document.getElementById('history-table-body');
+            
+            if (!historyData || historyData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #a0aec0;">暂无环境数据</td></tr>';
+                return;
+            }
+
+            const html = historyData.map(record => {
+                const time = new Date(record.timestamp).toLocaleString('zh-CN');
+                const temp = record.temperature !== null ? `${record.temperature}°C` : '--';
+                const humidity = record.humidity !== null ? `${record.humidity}%` : '--';
+                const gas = record.combustible_gas !== null ? `${record.combustible_gas}ppm` : '--';
+                
+                let status = '正常';
+                let statusClass = 'status-normal';
+                
+                if (record.status === 'alarm') {
+                    status = '告警';
+                    statusClass = 'status-alarm';
+                } else if (record.status === 'warning') {
+                    status = '警告';
+                    statusClass = 'status-warning';
+                }
+
+                return `
+                    <tr>
+                        <td>${time}</td>
+                        <td>${temp}</td>
+                        <td>${humidity}</td>
+                        <td>${gas}</td>
+                        <td><span class="env-card-status ${statusClass}">${status}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        // 绘制温湿度图表
+        function drawTemperatureHumidityChart(data) {
+            const canvas = document.getElementById('temp-humidity-chart');
+            const ctx = canvas.getContext('2d');
+            
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const placeholder = document.getElementById('temp-chart-placeholder');
+            if (!data || data.length === 0) {
+                placeholder.style.display = 'flex';
+                placeholder.textContent = '暂无温湿度数据';
+                return;
+            }
+            
+            placeholder.style.display = 'none';
+
+            // 绘制图表
+            const padding = 40;
+            const chartWidth = canvas.width - 2 * padding;
+            const chartHeight = canvas.height - 2 * padding;
+            
+            // 绘制坐标轴
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            
+            // Y轴
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, canvas.height - padding);
+            ctx.stroke();
+            
+            // X轴
+            ctx.beginPath();
+            ctx.moveTo(padding, canvas.height - padding);
+            ctx.lineTo(canvas.width - padding, canvas.height - padding);
+            ctx.stroke();
+            
+            // 过滤有效数据
+            const validData = data.filter(d => d.temperature !== null || d.humidity !== null);
+            if (validData.length === 0) return;
+
+            // 绘制温度线条
+            const tempData = validData.filter(d => d.temperature !== null);
+            if (tempData.length > 0) {
+                ctx.strokeStyle = '#f56565';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                tempData.forEach((record, index) => {
+                    const x = padding + (index / (tempData.length - 1)) * chartWidth;
+                    const y = canvas.height - padding - (record.temperature / 50) * chartHeight;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                ctx.stroke();
+            }
+
+            // 绘制湿度线条
+            const humidityData = validData.filter(d => d.humidity !== null);
+            if (humidityData.length > 0) {
+                ctx.strokeStyle = '#4299e1';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                humidityData.forEach((record, index) => {
+                    const x = padding + (index / (humidityData.length - 1)) * chartWidth;
+                    const y = canvas.height - padding - (record.humidity / 100) * chartHeight;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                ctx.stroke();
+            }
+
+            // 添加图例
+            ctx.font = '12px Arial';
+            ctx.fillStyle = '#f56565';
+            ctx.fillText('温度', canvas.width - 100, 30);
+            ctx.fillStyle = '#4299e1';
+            ctx.fillText('湿度', canvas.width - 100, 50);
+        }
+
+        // 绘制气体图表
+        function drawGasChart(data) {
+            const canvas = document.getElementById('gas-chart');
+            const ctx = canvas.getContext('2d');
+            
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const placeholder = document.getElementById('gas-chart-placeholder');
+            if (!data || data.length === 0) {
+                placeholder.style.display = 'flex';
+                placeholder.textContent = '暂无气体监测数据';
+                return;
+            }
+            
+            // 过滤有效气体数据
+            const gasData = data.filter(d => d.combustible_gas !== null);
+            if (gasData.length === 0) {
+                placeholder.style.display = 'flex';
+                placeholder.textContent = '暂无可燃气体数据';
+                return;
+            }
+            
+            placeholder.style.display = 'none';
+
+            // 绘制图表
+            const padding = 40;
+            const chartWidth = canvas.width - 2 * padding;
+            const chartHeight = canvas.height - 2 * padding;
+            
+            // 绘制坐标轴
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            
+            // Y轴
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, canvas.height - padding);
+            ctx.stroke();
+            
+            // X轴
+            ctx.beginPath();
+            ctx.moveTo(padding, canvas.height - padding);
+            ctx.lineTo(canvas.width - padding, canvas.height - padding);
+            ctx.stroke();
+
+            // 找出最大值用于缩放
+            const maxGas = Math.max(...gasData.map(d => d.combustible_gas));
+            const scaleMax = Math.max(maxGas, 1000); // 至少到1000ppm
+
+            // 绘制安全区域背景
+            ctx.fillStyle = 'rgba(72, 187, 120, 0.1)';
+            ctx.fillRect(padding, canvas.height - padding - (500 / scaleMax) * chartHeight, 
+                        chartWidth, (500 / scaleMax) * chartHeight);
+
+            // 绘制警告区域背景
+            ctx.fillStyle = 'rgba(237, 137, 54, 0.1)';
+            ctx.fillRect(padding, canvas.height - padding - (1000 / scaleMax) * chartHeight, 
+                        chartWidth, (500 / scaleMax) * chartHeight);
+
+            // 绘制气体浓度线条
+            ctx.strokeStyle = '#ed8936';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            gasData.forEach((record, index) => {
+                const x = padding + (index / (gasData.length - 1)) * chartWidth;
+                const y = canvas.height - padding - (record.combustible_gas / scaleMax) * chartHeight;
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+                
+                // 绘制数据点
+                ctx.fillStyle = record.combustible_gas > 1000 ? '#f56565' : 
+                               record.combustible_gas > 500 ? '#ed8936' : '#48bb78';
+                ctx.fillRect(x - 2, y - 2, 4, 4);
+            });
+            ctx.stroke();
+
+            // 添加标签
+            ctx.font = '10px Arial';
+            ctx.fillStyle = '#718096';
+            ctx.fillText('500ppm', padding + 5, canvas.height - padding - (500 / scaleMax) * chartHeight - 5);
+            ctx.fillText('1000ppm', padding + 5, canvas.height - padding - (1000 / scaleMax) * chartHeight - 5);
+        }
+
+        // 导出数据
+        function exportData() {
+            showAlert('数据导出功能开发中...', 'info');
+        }
+
+        // 显示警告信息
+        function showAlert(message, type = 'info') {
+            const container = document.getElementById('alerts-container');
+            const alertId = 'alert-' + Date.now();
+            
+            const alert = document.createElement('div');
+            alert.id = alertId;
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <strong>${type === 'warning' ? '⚠️ 警告' : 'ℹ️ 信息'}:</strong> ${message}
+                <button onclick="closeAlert('${alertId}')" style="float: right; background: none; border: none; font-size: 1.2rem; cursor: pointer;">×</button>
+            `;
+            
+            container.appendChild(alert);
+            
+            // 3秒后自动关闭
+            setTimeout(() => closeAlert(alertId), 3000);
+        }
+
+        // 关闭警告
+        function closeAlert(alertId) {
+            const alert = document.getElementById(alertId);
+            if (alert) {
+                alert.remove();
+            }
+        }
+
+        // 开始自动刷新
+        function startAutoRefresh() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            
+            refreshTimer = setInterval(() => {
+                if (isAutoRefresh) {
+                    refreshData();
+                }
+            }, 30000); // 30秒刷新一次
+        }
+
+        // 停止自动刷新
+        function stopAutoRefresh() {
+            if (refreshTimer) {
+                clearInterval(refreshTimer);
+                refreshTimer = null;
+            }
+        }
+
+        // AI环境优化建议功能
+        function refreshAIRecommendations() {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '🔄 分析中...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // 更新环境评分
+                const score = calculateEnvironmentScore();
+                document.getElementById('environmentScore').textContent = score;
+                
+                // 更新AI建议
+                updateAIRecommendations();
+                
+                showAlert('AI建议已更新', 'info');
+            }, 2000);
+        }
+
+        function calculateEnvironmentScore() {
+            // 模拟基于环境数据计算评分
+            const tempElement = document.getElementById('current-temperature');
+            const humidityElement = document.getElementById('current-humidity');
+            const gasElement = document.getElementById('current-gas');
+            
+            let score = 100;
+            
+            // 温度评分 (假设当前22度)
+            const tempText = tempElement.textContent;
+            if (tempText.includes('22')) {
+                score -= 0; // 理想温度
+            } else {
+                score -= 10; // 温度不理想
+            }
+            
+            // 湿度评分 (假设当前68%)
+            const humidityText = humidityElement.textContent;
+            if (humidityText.includes('68') || humidityText.includes('65') || humidityText.includes('70')) {
+                score -= 15; // 湿度偏高
+            }
+            
+            // 空气质量评分
+            score += 0; // 假设空气质量良好
+            
+            return Math.max(score, 60); // 最低60分
+        }
+
+        function updateAIRecommendations() {
+            // 这里可以根据实际环境数据动态更新建议
+            console.log('🤖 AI建议已更新');
+        }
+
+        function applyRecommendation(type) {
+            const actions = {
+                'temperature': '正在调节空调温度...\n\n目标: 保持22-23°C\n预计生效时间: 5-10分钟',
+                'humidity': '正在启动除湿设备...\n\n目标: 降低湿度至50-60%\n预计生效时间: 15-20分钟\n预期注意力提升: 5-8%',
+                'air': '已设置通风提醒\n\n提醒频率: 每2小时\n通风时长: 5-10分钟\n下次提醒: ' + getNextVentilationTime()
+            };
+            
+            alert('✅ 应用环境优化建议\n\n' + actions[type]);
+        }
+
+        function showRecommendationDetails(type) {
+            const details = {
+                'temperature': `🌡️ 温度优化详情
+
+当前状态: 22°C (理想)
+理想范围: 21-23°C
+影响分析: 
+• 过低(<18°C): 学生注意力下降15-20%
+• 过高(>26°C): 学生容易疲劳，注意力下降10-15%
+• 当前影响: +3% (有利于学习)
+
+建议措施:
+1. 保持当前温度设置
+2. 定期检查空调工作状态
+3. 避免频繁调节温度`,
+
+                'humidity': `💧 湿度优化详情
+
+当前状态: 68% (偏高)
+理想范围: 45-65%
+影响分析:
+• 过高(>70%): 闷热感，注意力下降5-10%
+• 过低(<40%): 干燥不适，影响健康
+• 当前影响: -7% (需要改善)
+
+建议措施:
+1. 立即开启除湿设备
+2. 增加教室通风
+3. 监控除湿效果
+4. 预期改善后注意力提升5-8%`,
+
+                'air': `🌬️ 空气质量详情
+
+当前状态: 良好
+监测指标: CO₂浓度、可燃气体、新鲜度
+影响分析:
+• 空气清新有利于保持清醒
+• 定期通风可提升整体舒适度
+• 当前对注意力影响: 中性
+
+建议措施:
+1. 每2小时通风5-10分钟
+2. 课间开窗换气
+3. 保持空气流通
+4. 监控空气质量指标`
+            };
+            
+            alert(details[type]);
+        }
+
+        function getNextVentilationTime() {
+            const now = new Date();
+            const next = new Date(now.getTime() + 2 * 60 * 60 * 1000); // 2小时后
+            return next.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                // 清理定时器
+                stopAutoRefresh();
+                // 跳转到登录页面
+                window.location.href = 'login.html';
+            }
+        }
+
+        // 页面卸载时清理
+        window.addEventListener('beforeunload', function() {
+            stopAutoRefresh();
+        });
+    </script>
+</body>
+</html> 

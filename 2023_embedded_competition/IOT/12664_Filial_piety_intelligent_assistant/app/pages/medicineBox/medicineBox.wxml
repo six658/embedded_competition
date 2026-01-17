@@ -1,0 +1,89 @@
+<van-nav-bar
+  left-text="智能药箱"
+  left-arrow
+  bind:click-left="onClickLeft"
+/>
+
+<van-collapse value="{{ activeNames }}" bind:change="onChange">
+  <van-cell title="药品管理" is-link bindtap="medicinemanage" size="large"/>
+  <van-collapse-item title="药品库存" name="1" size="large" bindtap="setdata">
+    <view class="table">
+  <view class="row">
+    <view class="cell">存放药箱</view>
+    <view class="cell">药品名称</view>
+    <view class="cell">药品剩余</view>
+  </view>
+
+  <view wx:for="{{medicineData}}" wx:for-index="index" wx:for-item="item" wx:if="{{index%6==0}}">
+  <view class="row">
+    <view class="cell">{{medicineData[index+1]}}</view>
+    <view class="cell">{{medicineData[index+3]}}</view>
+    <view class="cell">{{medicineData[index+5]}}</view>
+  </view>
+</view>
+
+</view>
+
+
+</van-collapse-item>
+  <van-collapse-item title="药品选择" name="2" size="large">
+  <van-cell-group>
+  <block wx:for="{{ selectedData }}" wx:key="{{ index }}">
+    <van-cell title="{{ item.title }}" value="{{ item.value }}" />
+  </block>
+</van-cell-group>
+<van-button icon="minus" type="info" size="small" style="margin-left: 10%;" bindtap="onDelete">删除</van-button>
+<van-button icon="plus" type="info" size="small" style="margin-left: 40%;" bindtap="onAdd">添加</van-button>
+</van-collapse-item>
+
+
+<van-collapse-item title="用药提醒" name="3" size="large">
+    <van-cell title=" 已设置时间 " value="{{ reminderTimes }}" />
+  <van-cell title="提醒时间1" value="{{ reminderTime1 }}" is-link bind:tap="showReminderTimePicker1" />
+  <van-cell title="提醒时间2" value="{{ reminderTime2 }}" is-link bind:tap="showReminderTimePicker2" />
+  <van-cell title="提醒时间3" value="{{ reminderTime3 }}" is-link bind:tap="showReminderTimePicker3" />
+
+  <view class="mybutton">
+<button style="width: 45%;background-color:rgb(25, 137, 250);color: white;;height: auto;" bindtap="clean">清空</button>
+<button style="width: 45%;background-color:rgb(7, 193, 96);color: white;height: auto;"bindtap="yes">确认</button>
+</view>
+
+</van-collapse-item>
+</van-collapse>
+
+
+<van-popup show="{{ showPopup }}" position="bottom" bind:close="onCancel">
+<van-picker show-toolbar
+  columns="{{ columns }}" 
+  bind:cancel="onCancel"
+  bind:confirm="onConfirm"/>
+</van-popup>
+
+<van-popup show="{{ showPopup_time1 }}" position="bottom" bind:close="onCancel">
+  <van-datetime-picker type="time" 
+  bind:confirm="setReminderTime1" 
+  bind:cancel="onCancel"
+  value="{{ selectedDateTime }}">
+  </van-datetime-picker>
+</van-popup>
+
+<van-popup show="{{ showPopup_time2 }}" position="bottom" bind:close="onCancel">
+  <van-datetime-picker type="time" 
+  bind:confirm="setReminderTime2" 
+  bind:cancel="onCancel"
+  value="{{ selectedDateTime }}">
+  </van-datetime-picker>
+</van-popup>
+
+<van-popup show="{{ showPopup_time3 }}" position="bottom" bind:close="onCancel">
+  <van-datetime-picker type="time" 
+  bind:confirm="setReminderTime3" 
+  bind:cancel="onCancel"
+  value="{{ selectedDateTime }}">
+  </van-datetime-picker>
+</van-popup>
+
+<van-toast id="custom-selector" />
+<van-toast id="van-toast" />
+
+

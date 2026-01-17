@@ -1,0 +1,36 @@
+/* pages/charts/wxcharts.wxss */
+.can1{
+  display: flex;
+  justify-content: center;
+  background-color: lightgray;
+  border-radius: 20rpx;
+  width: 87%;
+  height:100%;
+  padding-left:5%;
+  padding-right:5%;
+  margin: 10rpx;
+}
+
+.can2{
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background-color: lightgray;
+  border-radius: 20rpx;
+  width: 87%;
+  height:350rpx;
+  padding:5%;
+  margin: 10rpx;
+}
+.can3{
+  background-color: lightgray;
+  border-radius: 20rpx;
+  width: 87%;
+  height:350rpx;
+  padding:5%;
+  margin: 10rpx;
+}
+canvas{
+  width: 90%;
+  height:600rpx;  
+}

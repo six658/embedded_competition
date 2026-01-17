@@ -1,0 +1,27 @@
+<!--pages/huawei_iot.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">华为云物联网控制台</text>
+  </view>
+  <view class="mode-section">
+    <text class="mode-title">当前模式为 1 2 3</text>
+  </view>
+  <view class="command-section">
+    <block wx:for="{{commands}}" wx:key="index">
+      <input class="command-input" type="text" placeholder="请输入命令{{index + 1}}" bindinput="bindInputCommand" data-index="{{index}}" value="{{item}}"/>
+      <button class="command-button" bindtap="sendCommand" data-index="{{index}}">下发命令{{index + 1}}</button>
+    </block>
+  </view>
+  <block wx:for="{{modes}}" wx:key="index">
+    <view class="mode-data-section">
+      <text class="data-title">模式{{index + 1}}设备影子数据：</text>
+      <view class="data-item">
+        <text>gx: {{item.gx_0}}</text>
+        <text>gy: {{item.gy_0}}</text>
+        <text>gz: {{item.gz_0}}</text>
+        <text>height: {{item.height_0}}</text>
+        <text>distance: {{item.distance_0}}</text>
+      </view>
+    </view>
+  </block>
+</view>

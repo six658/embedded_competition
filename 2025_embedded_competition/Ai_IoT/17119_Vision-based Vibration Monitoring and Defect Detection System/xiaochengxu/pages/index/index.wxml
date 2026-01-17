@@ -1,0 +1,33 @@
+<view class="info-section">
+  <view class="device-status-header" style="font-size: 32rpx; font-weight: bold; margin-bottom: 32rpx; text-align: center;">
+  电机状态:-- 叶片缺陷:--
+</view>
+  <view class="info-card amp">
+    <view class="info-title">
+      <image src="/images/振幅.png" class="info-icon"/>振幅
+    </view>
+    <view class="info-value">
+      {{amp}}<text class="unit">mm</text>
+    </view>
+    <canvas canvas-id="ampLine" id="ampLine" style="width: 100%; height: 220rpx; background: #fff; border-radius: 12rpx; margin: 20rpx 0;"></canvas>
+  </view>
+  <view class="info-card temp">
+    <view class="info-title">
+      <image src="/images/温度.png" class="info-icon"/>温度
+    </view>
+    <view class="info-value">
+      {{temperature}}<text class="unit">℃</text>
+    </view>
+    <canvas canvas-id="tempLine" id="tempLine" style="width: 100%; height: 220rpx; background: #fff; border-radius: 12rpx; margin: 20rpx 0;"></canvas>
+  
+  </view>
+  <view class="info-card current">
+    <view class="info-title">
+      <image src="/images/电流.png" class="info-icon"/>电流
+    </view>
+    <view class="info-value">
+      {{current}}<text class="unit">A</text>
+    </view>
+    <canvas canvas-id="currentLine" id="currentLine" style="width: 100%; height: 220rpx; background: #fff; border-radius: 12rpx; margin: 20rpx 0;"></canvas>
+  </view>
+</view>

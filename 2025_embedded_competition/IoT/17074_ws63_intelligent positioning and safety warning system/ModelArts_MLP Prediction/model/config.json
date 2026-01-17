@@ -1,0 +1,82 @@
+{
+  "model_type": "TensorFlow",
+  "model_algorithm": "predict_analysis",
+  "metrics": {
+    "f1": 0.0,
+    "accuracy": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "apis": [
+    {
+      "protocol": "https",
+      "url": "/",
+      "method": "post",
+      "request": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "req_data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "receiver-1": { "type": "number" },
+                      "receiver-2": { "type": "number" },
+                      "receiver-3": { "type": "number" },
+                      "receiver-4": { "type": "number" }
+                    },
+                    "required": ["receiver-1", "receiver-2", "receiver-3", "receiver-4"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "resp_data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "predict_result": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "installer": "pip",
+      "packages": [
+        {
+          "restraint": "EXACT",
+          "package_name": "tensorflow",
+          "package_version": "2.1.0"
+        },
+        {
+          "restraint": "EXACT",
+          "package_name": "numpy",
+          "package_version": "1.19.5"
+        }
+      ]
+    }
+  ]
+}

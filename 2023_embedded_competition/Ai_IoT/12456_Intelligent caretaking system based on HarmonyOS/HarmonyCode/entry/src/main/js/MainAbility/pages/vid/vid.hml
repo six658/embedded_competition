@@ -1,0 +1,14 @@
+<!-- xxx.hml -->
+<div class="container">
+<!--    <video id='videoId' src='http://playertest.longtailvideo.com/adaptive/bipbop/gear4/prog_index.m3u8' muted='false' autoplay='false'-->
+<!--    <video id='videoId' src='http://playertest.longtailvideo.com/adaptive/bipbop/gear4/prog_index.m3u8' muted='false' autoplay='false'-->
+    <video id='videoId' src='srt://live-push.bilivideo.com:1937?streamid=#!::h=live-push.bilivideo.com,r=live-bvc/?streamname=live_439336406_21737114,key=8aea0c4447f25119c7e11299c348a6bf,schedule=srtts,pflag=1' muted='false' autoplay='false'
+
+           controls='true' onprepared='preparedCallback' onstart='startCallback'
+           onpaues='pauesCallback' onfinish='finishCallback' onerror='errorCallback'
+           onseeking='seekingCallback' onseeked='seekedCallback'
+           ontimeupdate='timeupdateCallback'
+           style="object-fit:fill; width:80%; height:400px;"
+           onclick="change_start_pause">
+    </video>
+</div>

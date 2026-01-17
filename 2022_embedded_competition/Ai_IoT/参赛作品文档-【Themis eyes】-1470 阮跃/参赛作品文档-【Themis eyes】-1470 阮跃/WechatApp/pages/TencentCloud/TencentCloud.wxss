@@ -1,0 +1,143 @@
+.body {
+  margin: 10rpx 20rpx;
+}
+
+.box {
+  padding: 0rpx 20rpx;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+.cell {
+  margin-top: 40rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  width: 50%;
+  text-align: left;
+}
+
+.right {
+  width: 40%;
+  text-align: right;
+}
+.center {
+  width: 100%;
+  text-align: center;
+}
+.unit {
+  width: 10%;
+  text-align: right;
+}
+
+.bg_green {
+  background: green;
+  width:250px; 
+  height: 30px;
+}
+.bg_red {
+  background: red;
+  width:50px; 
+  height: 50px;
+}
+.bg_blue {
+  background: blue;
+  width:50px; 
+  height: 50px;
+}
+.cover-view {
+  position: absolute;
+  top: calc(50% - 90rpx);
+  left: calc(73% - 300rpx);
+  /* opacity: .7; */
+}
+.flex-wrp{
+  display:flex;
+}
+.flex-item{
+  width: 250rpx;
+  height: 180rpx;
+  font-size: 26rpx;
+}
+.demo-text-1 {
+  background: rgba(26, 173, 25, 0.7);
+}
+.demo-text-2 {
+  background: rgba(233, 10, 10, 0.7);
+}
+
+.demo-text-3 {
+  background: rgba(243, 161, 8, 0.7);
+}
+
+.postion{
+  display: flex; 
+  justify-content: center;
+}
+.font-setting0 {
+  /*字体设置*/
+  font-family: fantasy;
+  font-size: 45px;
+  text-align: center;/*字体位置*/
+  color: rgb(0, 0, 0);
+  /*容器设置*/
+  background-color: rgb(201, 243, 250);
+  width: 280px;
+  height: 75px;
+}
+.font-setting1 {
+  /*字体设置*/
+  font-family: fantasy;
+  font-size: 45px;
+  text-align: center;/*字体位置*/
+  color: rgb(8, 8, 8);
+  /*容器设置*/
+  background-color: rgb(27, 235, 0);
+  width: 280px;
+  height: 75px;
+}
+.font-setting2 {
+  /*字体设置*/
+  font-family: fantasy;
+  font-size: 45px;
+  text-align: center;/*字体位置*/
+  color: rgb(8, 8, 8);
+  /*容器设置*/
+  background-color: rgb(236, 0, 0);
+  width: 280px;
+  height: 75px;
+}
+.font-setting3 {
+  /*字体设置*/
+  font-family: fantasy;
+  font-size: 45px;
+  text-align: center;/*字体位置*/
+  color: rgb(8, 8, 8);
+  /*容器设置*/
+  background-color: rgb(253, 144, 54);
+  width: 280px;
+  height: 75px;
+}
+
+.font-setting9 {
+  /*字体设置*/
+  font-family: fantasy;
+  font-size: 45px;
+  text-align: center;/*字体位置*/
+  color: rgb(8, 8, 8);
+  /*容器设置*/
+  background-color: rgb(255, 170, 59);
+  width: 280px;
+  height: 75px;
+}
+
+.serif {
+  font-family: Times, "Times New Roman", Georgia, serif;
+}
+.fantasy {
+  font-family: fantasy;
+}

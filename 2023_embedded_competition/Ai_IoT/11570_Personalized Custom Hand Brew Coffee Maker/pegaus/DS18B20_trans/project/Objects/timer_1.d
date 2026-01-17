@@ -1,0 +1,9 @@
+.\objects\timer_1.o: ..\rt-thread\src\timer.c
+.\objects\timer_1.o: ..\rt-thread\include\rtthread.h
+.\objects\timer_1.o: ..\rt-thread\bsp\rtconfig.h
+.\objects\timer_1.o: ..\rt-thread\include\rtthread.h
+.\objects\timer_1.o: ..\rt-thread\include\rtdebug.h
+.\objects\timer_1.o: ..\rt-thread\include\rtdef.h
+.\objects\timer_1.o: F:\stm32\software\Keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+.\objects\timer_1.o: ..\rt-thread\include\rtservice.h
+.\objects\timer_1.o: ..\rt-thread\include\rthw.h

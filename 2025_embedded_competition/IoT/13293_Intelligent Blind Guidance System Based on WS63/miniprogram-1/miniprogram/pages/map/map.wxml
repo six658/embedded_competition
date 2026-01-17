@@ -1,0 +1,95 @@
+<!-- pages/map/map.wxml -->
+<view class="container">
+  <!-- 主按钮区域 -->
+  <view class="main-buttons" wx:if="{{!showMap}}">
+    <view class="app-title">
+      <image src="/images/logo.png" class="app-logo"></image>
+      <text class="app-name">盲人导航助手</text>
+    </view>
+    
+    <view class="status-info">
+      <image src="/images/huawei-logo.png" class="huawei-logo"></image>
+      <text class="status-text">华为云: {{connectionStatus}}</text>
+    </view>
+    
+    <view class="button-container">
+      <button 
+        class="action-btn location-btn {{buttonActive === 'location' ? 'active' : ''}}"
+        bindtap="showCurrentLocation"
+      >
+        <image src="/images/location-icon.png" class="btn-icon"></image>
+        <text>当前位置</text>
+      </button>
+      
+      <button 
+        class="action-btn navigate-btn {{buttonActive === 'navigate' ? 'active' : ''}}"
+        bindtap="onNavigateTap"
+      >
+        <image src="/images/navigate-icon.png" class="btn-icon"></image>
+        <text>一键导航</text>
+      </button>
+      
+      <button 
+        class="action-btn alert-btn {{buttonActive === 'alert' ? 'active' : ''}}"
+        bindtap="sendAlertCommand"
+        disabled="{{isAlerting || !token}}"
+      >
+        <image src="/images/alert-icon.png" class="btn-icon"></image>
+        <text>紧急报警</text>
+      </button>
+    </view>
+    
+    <view class="app-footer">
+      <text>为盲人安全出行保驾护航</text>
+    </view>
+  </view>
+  
+  <!-- 地图区域 -->
+  <view class="map-container" wx:else>
+    <map
+      id="map"
+      longitude="{{longitude}}"
+      latitude="{{latitude}}"
+      scale="{{showRoute ? 14 : 16}}"
+      markers="{{markers}}"
+      polyline="{{routePolyline}}"
+      include-points="{{includePoints}}"
+      show-location
+      style="width: 100%; height: 100%;"
+    ></map>
+    
+    <button class="back-btn" bindtap="backToMain">
+      <image src="/images/back-icon.png" class="back-icon"></image>
+    </button>
+    
+    <view class="info-panel">
+      <view class="status-line">
+        <text>设备状态: </text>
+        <text class="{{deviceStatus === '在线' ? 'status-online' : 'status-offline'}}">{{deviceStatus}}</text>
+        <text> | 更新时间: {{lastUpdateTime}}</text>
+        <button class="refresh-btn" size="mini" bindtap="onRefreshTap">刷新</button>
+      </view>
+      <view class="address">
+        <text>{{address}}</text>
+      </view>
+    </view>
+    
+    <view class="action-buttons">
+      <button class="nav-button" bindtap="onNavigateTap">一键导航</button>
+      <button 
+        class="alert-button"
+        bindtap="sendAlertCommand"
+        disabled="{{isAlerting || !token}}"
+      >
+        <text wx:if="{{!isAlerting}}">紧急报警</text>
+        <text wx:else>报警中...</text>
+      </button>
+    </view>
+  </view>
+  
+  <!-- 报警状态栏 -->
+  <view class="alert-bar" wx:if="{{isAlerting}}">
+    <view class="alert-icon">⚠️</view>
+    <view class="alert-text">紧急报警: {{alertStatus}}</view>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+# Copyright (c) 2024 www.prechin.cn
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License. 
+
+static_library("smart_glasses") {
+    sources = [
+        "smart_glasses.c",
+
+        #任务函数源文件
+        "//vendor/smart_glasses/application/Key_Task.c",
+        "//vendor/smart_glasses/application/LED_Task.c",
+        "//vendor/smart_glasses/application/Distance_Task.c",
+        "//vendor/smart_glasses/application/UDP_Task.c",
+        "//vendor/smart_glasses/application/Vision_Task.c",
+        "//vendor/smart_glasses/application/Voice_Task.c",
+        "//vendor/smart_glasses/application/Battery_Task.c",
+        "//vendor/smart_glasses/application/GPS_Task.c",
+
+        #驱动源文件   
+        "//vendor/smart_glasses/User/bsp/My_board.c",
+        "//vendor/smart_glasses/User/bsp/drv_wifi.c", 
+        "//vendor/smart_glasses/User/bsp/drv_uart0.c",
+        "//vendor/smart_glasses/User/bsp/drv_uart1.c",
+        "//vendor/smart_glasses/User/bsp/drv_uart2.c",
+        "//vendor/smart_glasses/User/bsp/drv_adc.c",
+        "//vendor/smart_glasses/User/bsp/drv_spi.c",
+        "//vendor/smart_glasses/User/bsp/drv_i2c.c",
+
+    ]
+
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+
+        "//foundation/communication/wifi_lite/interfaces/wifiservice",
+        "//vendor/smart_glasses/application",      #任务函数头文件
+        "//vendor/smart_glasses/User/bsp",         #驱动函数头文件
+        "//vendor/smart_glasses/User",             #头文件
+    ]
+}

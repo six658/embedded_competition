@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .legend {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px; // 设置每个图例项之间的间距
+        }
+
+        .legend li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .legend li:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 12px;
+            height: 12px;
+        }
+
+        .red:before {
+            background-color: red;
+        }
+
+        .blue:before {
+            background-color: blue;
+        }
+
+        .purple:before {
+            background-color: purple;
+        }
+    </style>
+</head>
+<body>
+<ul class="legend">
+    <li class="red">导游</li>
+    <li class="blue">队友1</li>
+    <li class="purple">队友2</li>
+</ul>
+</body>
+</html>
+

@@ -1,0 +1,1 @@
+/home/openharmony/applications/sample/wifi-iot/app/histreaming_demo

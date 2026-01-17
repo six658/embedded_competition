@@ -1,0 +1,63 @@
+<van-action-sheet 
+  show="{{ nfc_show }}" 
+  title="LED灯控制"
+  bind:close="bind_wifi_nfc_button"
+  bind:select="bind_wifi_nfc_button">
+  <!-- 嵌套弹窗的布局 -->
+  <view class="nfc-root">
+    <view class="nfc-left-wrapper">
+      <view class="nfc-wifi-wrapper">
+        <text>类型:</text> 
+        <input bindinput="bind_set_light_Input" placeholder="请输入类型"/>
+      </view>
+    </view>
+    <view class="nfc-right-wrapper">
+      <button style="width: 120%;" bindtap="bind_set_light_control" >开始配置</button>
+    </view>
+  </view>
+</van-action-sheet>
+
+
+
+
+
+
+
+
+
+
+<view class="root">
+  <view class="body-wrapper">
+    
+
+    <!----------------------------------- 水体模块的设置 （需要改动,水体这一块后面找个水滴的图片补上然后记得调色块以及大小！！！！！！）----------------------------------->
+    <view class="body-timer-wrapper">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">光照强度：{{ sensor.light }}</text>  
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 60px; height: 60px; margin-top: 30px; margin-right: 10px;" src="../image/light.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <view class="body-timer-wrapper" bindtap="bind_wifi_nfc_button">
+      <view class="body-timer-style">
+        <!-- 左侧 -->
+        <view class="body-timer-left">
+          <text style="font-size: 20px;">LED状态：{{sensor.lednum}} </text>
+        </view>
+        <!-- 右侧 -->
+        <view class="body-timer-right">
+          <image style="width: 60px; height: 60px; margin-top: 30px; margin-right: 10px;" src="../image/LED.png"></image>
+        </view>
+      </view>
+    </view> 
+    
+
+    
+  </view>
+</view>

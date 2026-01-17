@@ -1,0 +1,14 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_friends"
+        android:icon="@drawable/logo"
+        android:title="守护"/>
+    <item
+        android:id="@+id/navigation_settings"
+        android:icon="@drawable/settings"
+        android:title="设置" />
+    <item
+        android:id="@+id/navigation_profile"
+        android:icon="@drawable/me"
+        android:title="我的" />
+</menu>

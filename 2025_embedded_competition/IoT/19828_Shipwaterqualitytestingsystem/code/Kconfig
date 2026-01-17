@@ -1,0 +1,20 @@
+#===============================================================================
+# @brief    Kconfig file.
+# Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+#===============================================================================
+
+config ENABLE_COMPREHENSIVE_SHIPSYSTEM_CASE
+    bool
+    prompt "Enable the comprehensive case of Ship System."
+    default n
+    depends on ENABLE_COMPREHENSIVE_SAMPLE
+    help
+        This option means enable the comprehensive case of Ship System.
+
+if ENABLE_COMPREHENSIVE_SHIPSYSTEM_CASE
+menu "Ship System Sample Configuration"
+    osource "application/samples/Comprehensive/ShipSystem/Kconfig"
+endmenu
+endif
+
+

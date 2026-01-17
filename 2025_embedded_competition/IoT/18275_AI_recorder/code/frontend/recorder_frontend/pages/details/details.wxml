@@ -1,0 +1,40 @@
+<view class="page-bg">
+  <view class="record-detail">
+    <view class="record-info">
+      <view class="record-text">
+        <view class="record-title">{{record.name}}</view>
+        <view class="record-duration">{{record.duration}}</view>
+      </view>
+      <view class="audio-controls">
+        <image 
+          class="control-btn" 
+          src="{{isPlaying ? '/image/stop.png' : '/image/start.png'}}" 
+          bindtap="togglePlay"
+        />
+      </view>
+    </view>
+  </view>
+  
+<view class="edit">
+    <button class="zhuan-btn" bindtap="showTranscribe">转文字</button>
+    <button class="ai-btn" bindtap="showAI">AI处理</button>
+  </view>
+
+  <!-- 转文字结果 -->
+  <view class="transcribe-result-container" wx:if="{{showTranscribeResult && transcribeResult}}">
+    <scroll-view scroll-y="true" class="transcribe-scroll">
+      <text>{{transcribeResult}}</text>
+    </scroll-view>
+  </view>
+
+  <!-- AI输入框和结果 -->
+  <view wx:if="{{showAIInput}}" class="ai-input-container">
+    <input class="ai-input" placeholder="请输入您的AI处理要求" value="{{aiInput}}" bindinput="onAIInput"/>
+    <button class="ai-send-btn" bindtap="sendAIRequest" loading="{{isLoading}}">发送</button>
+  </view>
+  <view class="transcribe-result-container" wx:if="{{showAIResult && aiResult}}">
+    <scroll-view scroll-y="true" class="transcribe-scroll">
+      <text>{{aiResult}}</text>
+    </scroll-view>
+  </view>
+</view>

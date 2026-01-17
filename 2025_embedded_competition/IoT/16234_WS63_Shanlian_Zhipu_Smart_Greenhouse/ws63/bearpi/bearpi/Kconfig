@@ -1,0 +1,179 @@
+config BUTTON_PIN
+    int
+    prompt "Choose BUTTON_PIN pin."
+    depends on BEARPI
+    default 0
+
+config BLINKY_PIN
+    int
+    prompt "Choose LED_Pin pin."
+    depends on BEARPI
+    default 2
+
+config BLINKY2_PIN
+    int
+    prompt "Choose LED_Pin pin."
+    depends on BEARPI
+    default 3
+
+config HUM
+    bool
+    prompt "hum Master Sample."
+    default y
+    depends on BEARPI
+    help
+        温湿度
+
+config SCL
+    int
+    prompt "Choose SCL (GPIO) id."
+    depends on HUM
+    default 13
+config SDA
+    int
+    prompt "Choose SDA (GPIO) id."
+    depends on HUM
+    default 14
+
+config RADAR
+    bool
+    prompt "radar Master Sample."
+    default y
+    depends on BEARPI
+    help
+        雷达.
+config UART_BUS_ID
+    int
+    prompt "Choose UART bus id."
+    depends on RADAR
+    default 2
+
+config UART_TXD_PIN
+    int
+    prompt "Choose UART TXD pin."
+    depends on RADAR
+    default 8
+
+config UART_RXD_PIN
+    int
+    prompt "Choose UART RXD pin."
+    depends on RADAR
+    default 7
+    
+config GPS
+    bool
+    prompt "GPS Master Sample."
+    default y
+    depends on BEARPI
+    help
+        GPS.
+config GPS_BUS_ID
+    int
+    prompt "Choose UART bus id."
+    depends on GPS
+    default 1
+config GPS_TXD_PIN
+    int
+    prompt "Choose GPS TXD pin."
+    depends on GPS
+    default 15
+
+config GPS_RXD_PIN
+    int
+    prompt "Choose GPS RXD pin."
+    depends on GPS
+    default 16
+
+config SAMPLE_SUPPORT_I2C_MASTER
+    bool
+    prompt "Support I2C Master Sample."
+    default y
+    depends on BEARPI
+    help
+        OLED屏幕
+
+config I2C_MASTER_BUS_ID
+    int
+    prompt "Choose I2C master bus id."
+    depends on SAMPLE_SUPPORT_I2C_MASTER
+    default 1
+
+config I2C_SCL_MASTER_PIN
+    int
+    prompt "Choose I2C SCL master pin."
+    depends on SAMPLE_SUPPORT_I2C_MASTER
+    default 16
+
+config I2C_SDA_MASTER_PIN
+    int
+    prompt "Choose I2C SDA master pin."
+    depends on SAMPLE_SUPPORT_I2C_MASTER
+    default 15
+
+config SAMPLE_SLE
+    bool
+    prompt "Support SLE Master Sample."
+    default y
+    depends on BEARPI
+    help
+        星闪
+
+config SLE_GATEWAY_BUS
+    int
+    prompt "Set the UART BUS of the currrent sample."
+    default 0
+    depends on SAMPLE_SLE
+    help
+        This option means the UART BUS of the currrent sample.
+
+config SLE_FLAG
+    string
+    prompt "SLE FLAG."
+    depends on SAMPLE_SLE
+    default "Taoyu"
+config WIFI_CONNECT
+    bool
+    prompt "Support WIFI Master Sample."
+    default y
+    depends on BEARPI
+    help
+        WIFI
+
+config WIFI_SSID
+    string
+    prompt "WIFI NAME"
+    depends on WIFI_CONNECT
+    default "11"
+
+config WIFI_PWD
+    string
+    prompt "WIFI PASSWORD"
+    depends on WIFI_CONNECT
+    default "87654321"
+config SERVER_IP
+    string
+    prompt "IP"
+    depends on WIFI_CONNECT
+    default "192.168.237.21"
+config SERVER_PORT
+    int
+    prompt "PORT"
+    depends on WIFI_CONNECT
+    default 8080
+config UART
+    bool
+    prompt "UART OUTPUT NAME."
+    default y
+    depends on BEARPI
+    help
+        串口打印的学号和名字
+config STU_NAME
+    string
+    prompt "NAME"
+    depends on UART
+    default "唐傲宇"
+config STU_NUM
+    string
+    prompt "NUM"
+    depends on UART
+    default "202240700223"

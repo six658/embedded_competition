@@ -1,0 +1,13 @@
+[Unit]
+Description=Run client_qt.py script on startup
+After=network.target
+
+[Service]
+ExecStart=/usr/local/miniconda3/bin/python /root/Desktop/test/client_qt.py
+WorkingDirectory=/root/Desktop/test/
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target

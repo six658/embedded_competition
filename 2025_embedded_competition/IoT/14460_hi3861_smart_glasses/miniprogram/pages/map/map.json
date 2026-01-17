@@ -1,0 +1,7 @@
+{
+  "usingComponents": {"custom-navbar": "/components/custom-navbar/custom-navbar"
+  },
+  "navigationBarTitleText": "实时位置追踪",
+  "navigationBarBackgroundColor": "#6A1B9A",
+  "navigationBarTextStyle": "white"
+}

@@ -1,0 +1,30 @@
+<van-nav-bar
+  title="孝心智能助手"
+  left-text="返回"
+  left-arrow
+  bind:click-left="onClickLeft"
+/>
+<van-dialog id="van-dialog" />
+<view class="container">
+  <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+</view>
+
+<view class="text">
+    <van-cell-group inset>
+        <van-cell title="平均心率" value="{{avg_heartrate}}次/分钟" />
+        <van-cell title="平均血氧" value="{{avg_ox}}%"/>
+        <van-cell title="正常心率" value="60-100次/分钟"/>
+        <van-cell title="正常血氧" value="95%-100%"/>
+        <van-cell title="提醒时间" value="{{remindtime}}" bind:click="showReminderTimePicker"/>
+    </van-cell-group>
+></view>
+
+<van-popup show="{{ showPopup_time }}" position="bottom" bind:close="onCancel">
+    <van-datetime-picker type="time" 
+  bind:confirm="setReminderTime" 
+  bind:cancel="onCancel"
+  value="{{ selectedDateTime }}">
+  </van-datetime-picker>
+</van-popup>
+
+<van-toast id="van-toast"/>

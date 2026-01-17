@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Upload</title>
+</head>
+<body>
+    <!-- 这里原来是上传图片的地方-->
+    <h1>Upload an Image</h1>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <input type="submit" value="Upload">
+    </form>
+
+    <!-- 显示已经上传的图片 -->
+    <h2>Uploaded Images</h2>
+    <!-- 这里可以添加代码来显示已上传的图片列表 -->
+    {% for filename in os.listdir('uploads') %}
+        {% if allowed_file(filename) %}
+            <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="{{ filename }}" width="200">
+        {% endif %}
+    {% endfor %}
+</body>
+</html>

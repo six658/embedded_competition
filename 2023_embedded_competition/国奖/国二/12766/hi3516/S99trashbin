@@ -1,0 +1,4 @@
+#!/bin/sh
+
+cd /userdata
+./smart_trash_bin &

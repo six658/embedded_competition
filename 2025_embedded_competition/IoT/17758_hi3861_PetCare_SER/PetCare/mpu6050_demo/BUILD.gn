@@ -1,0 +1,12 @@
+static_library("mpu6050_demo") {
+    sources = [
+        "mpu6050.c",
+        "mpu6050_demo.c",
+    ]
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//vendor/bearpi/bearpi_hm_nano/common/iot_hardware_hals/include",
+    ]
+}

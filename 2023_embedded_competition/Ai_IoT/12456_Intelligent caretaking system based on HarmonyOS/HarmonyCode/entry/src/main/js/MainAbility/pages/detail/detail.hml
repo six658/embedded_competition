@@ -1,0 +1,5 @@
+<div class="container">
+    <image style="width: {{detail.pic_w}};height: {{detail.pic_h}};" src="{{detail.pic}}"></image>
+    <text>{{detail.title}}</text>
+    <text>{{detail.uname}}@{{detail.uid}}</text>
+</div>

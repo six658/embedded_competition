@@ -1,0 +1,34 @@
+/* pages/enter/index.wxss */
+/* 从左往右渐变 */
+.bt_2{
+  margin-top: 40rpx;
+  background: #e8e9ecd2; 
+  border-radius: 20px;
+  font-size: 160rpx;
+  font-weight: bold;
+  display: flex;
+  color:white;
+}
+.bt_3{
+  margin-top: 40rpx;
+  background: #e8e9ecd2; 
+  border-radius: 20px;
+  font-size: 150rpx;
+  font-weight: bold;
+  display: flex;
+  color:rgb(51, 96, 192);
+}
+.bt_4{
+  margin-top: 40rpx;
+  background: #e8e9ecd2; 
+  border-radius: 20px;
+  font-size: 140rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color:rgb(68, 68, 68);
+}
+.textbattery{
+  font-weight: bold;
+}

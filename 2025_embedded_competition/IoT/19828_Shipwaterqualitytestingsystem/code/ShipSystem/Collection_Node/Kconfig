@@ -1,0 +1,36 @@
+#===============================================================================
+# @brief    Kconfig file.
+# Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+#===============================================================================
+
+config LED1_PIN
+    int
+    prompt "Choose LED1_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+    default 2
+
+config LED2_PIN
+    int
+    prompt "Choose LED2_PIN pin."
+    depends on SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+    default 3
+
+config DHT11_PIN
+    int
+    prompt "Choose DHT11_PIN pin."
+    default 4
+    depends on SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+
+config LDR_ADC_CHANNEL
+    int
+    prompt "Choose LDR_ADC channel."
+    depends on SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+    default 5
+
+config OLED_I2C_BUS
+    int
+    prompt "Select the OLED I2C bus."
+    depends on SAMPLE_SHIPSYSTEM_ENVIRONMENTAL_NODE
+    default 1
+
+

@@ -1,0 +1,25 @@
+config MAX_SAMPLE_SUPPORT_I2C_MASTER
+    bool
+    prompt "Support I2C Master Sample."
+    default y
+    depends on SAMPLE_SUPPORT_MAX
+    help
+        This option means support I2C Master Sample.
+
+config MAX_I2C_MASTER_BUS_ID
+    int
+    prompt "Choose I2C master bus id."
+    depends on MAX_SAMPLE_SUPPORT_I2C_MASTER
+    default 1
+
+config MAX_I2C_SCL_MASTER_PIN
+    int
+    prompt "Choose I2C SCL master pin."
+    depends on MAX_SAMPLE_SUPPORT_I2C_MASTER
+    default 15
+
+config MAX_I2C_SDA_MASTER_PIN
+    int
+    prompt "Choose I2C SDA master pin."
+    depends on MAX_SAMPLE_SUPPORT_I2C_MASTER
+    default 16

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+
+    <TextView android:text="设置循环次数" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <EditText android:id="@+id/loopCountInput" android:inputType="number" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <Button android:id="@+id/editSequenceButton" android:text="编辑连续发球方式" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <Button android:id="@+id/startButton" android:text="开始发球" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

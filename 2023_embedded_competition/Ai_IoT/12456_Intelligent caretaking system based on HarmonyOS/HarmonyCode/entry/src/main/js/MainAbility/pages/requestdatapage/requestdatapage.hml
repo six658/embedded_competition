@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="div-css">
+        <input type="text" placeholder="请输入网址" @change="getUrl" value="{{myUrl}}"></input>
+        <button type="text" value="连接" @click="submit"></button>
+    </div>
+    <textarea class="tarea-css">{{infos}}</textarea>
+<!--    <list>-->
+<!--        <list-item class="item-css" for="{{infos.rows}}" @click="goDetail($idx)">-->
+<!--            <text class="text-css" >{{$item[0]}}</text>-->
+<!--        </list-item>-->
+<!--    </list>-->
+</div>

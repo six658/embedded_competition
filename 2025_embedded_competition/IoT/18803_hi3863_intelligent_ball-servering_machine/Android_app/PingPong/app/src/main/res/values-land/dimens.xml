@@ -1,0 +1,3 @@
+<resources>
+    <dimen name="fab_margin">48dp</dimen><!--定义了一个名字叫 "fab_margin" 的尺寸常量 -->
+</resources>

@@ -1,0 +1,58 @@
+#===============================================================================
+# @brief    Kconfig file.
+# Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+#===============================================================================
+
+config SLE_UART_BUS
+    int
+    prompt "Set the UART BUS of the currrent sample."
+    default 0
+    depends on ENABLE_SLE
+    help
+        This option means the UART BUS of the currrent sample.
+
+config UART_TXD_PIN
+    int
+    prompt "Choose UART TXD pin."
+    depends on ENABLE_SLE
+    default 17
+
+config UART_RXD_PIN
+    int
+    prompt "Choose UART RXD pin."
+    depends on ENABLE_SLE
+    default 18
+
+config UART_BAUDRATE
+    int
+    prompt "set the value of UART_BAUDRATE."
+    default 1382400
+    depends on ENABLE_SLE
+
+#choice
+#    prompt "Select sle uart type"
+#    default SAMPLE_SUPPORT_SLE_UART_SERVER
+#    config SAMPLE_SUPPORT_SLE_UART_SERVER
+#        bool "Enable SLE UART Server sample."
+#    config SAMPLE_SUPPORT_SLE_UART_CLIENT
+#        bool "Enable SLE UART Client sample."
+#endchoice
+
+choice
+    prompt "Select sle uart type"
+    default SAMPLE_SUPPORT_SLE_UART_SERVER_lzj
+    config SAMPLE_SUPPORT_SLE_UART_SERVER_lzj
+        bool "Enable SLE UART Server sample."
+    config SAMPLE_SUPPORT_SLE_UART_CLIENT_lzj
+        bool "Enable SLE UART Client sample."
+endchoice
+
+
+config SUPPORT_SLE_PERIPHERAL
+    bool
+    default y if (SAMPLE_SUPPORT_SLE_UART_SERVER_lzj)
+
+
+config SUPPORT_SLE_CENTRAL
+    bool
+    default y if (SAMPLE_SUPPORT_SLE_UART_CLIENT_lzj)

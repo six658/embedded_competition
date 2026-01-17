@@ -1,0 +1,25 @@
+
+
+config SAMPLE_SUPPORT_HOST
+    bool
+    prompt "Support HOST Sample."
+    default n
+    depends on SAMPLE_SUPPORT_MYDOME
+    help
+        This option means support HOST Sample.
+
+config SAMPLE_SUPPORT_SLAVE1_ANFANG
+    bool
+    prompt "Support SLAVE1 ANFANG Sample."
+    default n
+    depends on SAMPLE_SUPPORT_MYDOME
+    help
+        This option means support SLAVE1 ANFANG Sample.
+
+config SAMPLE_SUPPORT_SLAVE2_SLEEP
+    bool
+    prompt "Support SLAVE2 SLEEP Sample."
+    default n
+    depends on SAMPLE_SUPPORT_MYDOME
+    help
+        This option means support SLAVE2 SLEEP Sample.

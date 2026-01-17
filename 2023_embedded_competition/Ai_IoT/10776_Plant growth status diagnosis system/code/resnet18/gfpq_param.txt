@@ -1,0 +1,218 @@
+layer {
+  name: "conv1"
+  gfpq_param {
+    buf: "F8FBE3FF80FFFFFF5D5E465AA2A1B9A5"
+  }
+}
+layer {
+  name: "conv2"
+  gfpq_param {
+    buf: "2023832C9BFFFFFF858626897A79D976"
+  }
+}
+layer {
+  name: "conv3"
+  gfpq_param {
+    buf: "B8BAE2BAA8FFFFFF1D1F471FE2E0B8E0"
+  }
+}
+layer {
+  name: "add1"
+  gfpq_param {
+    buf: "E8EAA2EBA2FFFFFF4D4F074EB2B0F8B1"
+    buf: "E8EAA2EBA2FFFFFF4D4F074EB2B0F8B1"
+  }
+}
+layer {
+  name: "conv4"
+  gfpq_param {
+    buf: "686AA269B2FFFFFFCDCF07CC3230F833"
+  }
+}
+layer {
+  name: "conv5"
+  gfpq_param {
+    buf: "E8EAA2EBA2FFFFFF4D4F074EB2B0F8B1"
+  }
+}
+layer {
+  name: "add2"
+  gfpq_param {
+    buf: "D8DA62DBA4FFFFFF7D7FC77E82803881"
+    buf: "D8DA62DBA4FFFFFF7D7FC77E82803881"
+  }
+}
+layer {
+  name: "conv6"
+  gfpq_param {
+    buf: "585A6259B4FFFFFFFDFFC7FC02003803"
+  }
+}
+layer {
+  name: "conv7"
+  gfpq_param {
+    buf: "E8EAA2EBA2FFFFFF4D4F074EB2B0F8B1"
+  }
+}
+layer {
+  name: "add3"
+  gfpq_param {
+    buf: "E0E282EBA3FFFFFF4547274EBAB8D8B1"
+    buf: "E0E282EBA3FFFFFF4547274EBAB8D8B1"
+  }
+}
+layer {
+  name: "conv8"
+  gfpq_param {
+    buf: "60628269B3FFFFFFC5C727CC3A38D833"
+  }
+}
+layer {
+  name: "conv9"
+  gfpq_param {
+    buf: "D0D242DBA5FFFFFF7577E77E8A881881"
+  }
+}
+layer {
+  name: "add4"
+  gfpq_param {
+    buf: "D8DA62DBA4FFFFFF7D7FC77E82803881"
+    buf: "D8DA62DBA4FFFFFF7D7FC77E82803881"
+  }
+}
+layer {
+  name: "conv10"
+  gfpq_param {
+    buf: "585A6259B4FFFFFFFDFFC7FC02003803"
+  }
+}
+layer {
+  name: "conv11"
+  gfpq_param {
+    buf: "383BE33C98FFFFFF9D9E46996261B966"
+  }
+}
+layer {
+  name: "add5"
+  gfpq_param {
+    buf: "2023832C9BFFFFFF858626897A79D976"
+    buf: "2023832C9BFFFFFF858626897A79D976"
+  }
+}
+layer {
+  name: "conv12"
+  gfpq_param {
+    buf: "A0A282AAABFFFFFF0507270FFAF8D8F0"
+  }
+}
+layer {
+  name: "conv13"
+  gfpq_param {
+    buf: "3033C33C99FFFFFF959666996A699966"
+  }
+}
+layer {
+  name: "add6"
+  gfpq_param {
+    buf: "2023832C9BFFFFFF858626897A79D976"
+    buf: "2023832C9BFFFFFF858626897A79D976"
+  }
+}
+layer {
+  name: "conv14"
+  gfpq_param {
+    buf: "A0A282AAABFFFFFF0507270FFAF8D8F0"
+  }
+}
+layer {
+  name: "conv15"
+  gfpq_param {
+    buf: "0003030C9FFFFFFFA5A6A6A95A595956"
+  }
+}
+layer {
+  name: "add7"
+  gfpq_param {
+    buf: "080B230C9EFFFFFFADAE86A952517956"
+    buf: "080B230C9EFFFFFFADAE86A952517956"
+  }
+}
+layer {
+  name: "conv16"
+  gfpq_param {
+    buf: "888A228AAEFFFFFF2D2F872FD2D078D0"
+  }
+}
+layer {
+  name: "conv17"
+  gfpq_param {
+    buf: "080B230C9EFFFFFFADAE86A952517956"
+  }
+}
+layer {
+  name: "add8"
+  gfpq_param {
+    buf: "0003030C9FFFFFFFA5A6A6A95A595956"
+    buf: "0003030C9FFFFFFFA5A6A6A95A595956"
+  }
+}
+layer {
+  name: "max_pool1"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool2"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool3"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool4"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool5"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool6"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool7"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool8"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "max_pool9"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}
+layer {
+  name: "fc1"
+  gfpq_param {
+    buf: "8082028AAFFFFFFF2527A72FDAD858D0"
+  }
+}

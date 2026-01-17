@@ -1,0 +1,18 @@
+set(SOURCES_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/sle_uart_client.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sle_uart.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/entry.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/joystick.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/huawei_iot.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/wifi/wifi_connect.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/bsp/bsp.c
+)
+set(PUBLIC_HEADER_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/user_remote.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/sle_uart_client.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/wifi
+    ${CMAKE_CURRENT_SOURCE_DIR}/bsp
+)
+
+set(SOURCES "${SOURCES_LIST}" PARENT_SCOPE)
+set(PUBLIC_HEADER "${PUBLIC_HEADER_LIST}" PARENT_SCOPE)

@@ -1,0 +1,29 @@
+# Copyright (c) 2022 HiSilicon (Shanghai) Technologies CO., LIMITED.
+# Licensed under the Apache License, Version 2.0
+
+static_library("OCDemo") {
+  sources = [
+    "mymqtt_demo2.c",
+    "cjson_init.c",
+    "hal_iot_gpio_ex.c",
+    "iot_main.c",
+    "iot_profile.c",
+    "wifi_connecter.c",
+    "../my_sht31/sht31.c",   ]
+
+  include_dirs = [
+    "./",                # 当前 oc_demo 目录
+    "../my_sht31",       # 引用自定义的 sht31.h
+
+    "//utils/native/lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//device/soc/hisilicon/hi3861v100/sdk_liteos/third_party/lwip_sack/include/lwip",
+    "//third_party/cJSON",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/mbedtls/include/mbedtls",
+    "//foundation/communication/wifi_lite/interfaces/wifiservice",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/paho.mqtt.c/include/mqtt",
+    "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/libcoap/include/coap2",
+    "//applications/sample/wifi-iot/third_party/paho.mqtt.embedded-c/MQTTClient/src",
+  ]
+}

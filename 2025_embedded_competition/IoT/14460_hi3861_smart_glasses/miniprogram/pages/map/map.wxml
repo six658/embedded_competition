@@ -1,0 +1,80 @@
+<view class="page-container">
+  <!-- 使用自定义导航栏 -->
+  <custom-navbar 
+    backgroundColor="#EDE7F6" 
+    initialActive="{{2}}"
+  ></custom-navbar>
+
+  <!-- 地图页面核心内容 -->
+  <view class="container">
+    <!-- 地图显示 -->
+    <map
+      id="map"
+      longitude="{{longitude}}"
+      latitude="{{latitude}}"
+      markers="{{markers}}"
+      class="map-container"
+      show-location
+    ></map>
+
+    <!-- 设备配置和状态 -->
+    <view class="config-box">
+      <view class="input-group">
+        <text class="input-label">设备IP:</text>
+        <input 
+          class="input" 
+          placeholder="192.168.1.100" 
+          value="{{targetIP}}" 
+          bindinput="onIPInput"
+        />
+      </view>
+      <view class="input-group">
+        <text class="input-label">端口号:</text>
+        <input 
+          class="input" 
+          placeholder="8888" 
+          type="number" 
+          value="{{targetPort}}" 
+          bindinput="onPortInput"
+        />
+      </view>
+      <view class="test-buttons">
+          <button bindtap="sendTestPacket">发送测试包</button>
+          <button bindtap="checkConnection">检查连接</button>
+      </view>
+  
+  <text class="test-result">测试结果: {{testResult}}</text>
+      <button class="reconnect-btn" bindtap="reconnect">重新连接</button>
+    </view>
+
+    <!-- 状态指示器 -->
+    <view class="status-indicator">
+      <view class="status-dot {{connected ? 'connected' : 'disconnected'}}"></view>
+      <text class="status-text">{{connected ? '已连接' : '未连接'}}</text>
+    </view>
+
+    <!-- 数据显示 -->
+    <view class="data-box">
+      <view class="data-row">
+        <text class="data-label">原始数据包:</text>
+        <text class="data-value">{{rawData || '等待数据...'}}</text>
+      </view>
+      
+      <view class="data-row">
+        <text class="data-label">解析结果:</text>
+        <text class="data-value">{{displayText || '正在解析...'}}</text>
+      </view>
+      
+      <view class="coordinates-box">
+        <view class="coordinate-item">
+          <text class="coordinate-label">纬度:</text>
+          <text class="coordinate-value">{{latitude.toFixed(6)}}°</text>
+        </view>
+        <view class="coordinate-item">
+          <text class="coordinate-label">经度:</text>
+          <text class="coordinate-value">{{longitude.toFixed(6)}}°</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

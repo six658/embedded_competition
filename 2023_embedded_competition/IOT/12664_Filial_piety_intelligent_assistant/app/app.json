@@ -1,0 +1,39 @@
+{
+    "pages": [
+        "pages/login/login",
+        "pages/index/index",
+        "pages/recorder/recorder",
+        "pages/medicineBox/medicineBox",
+        "pages/oximeter/oximeter",
+        "pages/HealthRecord/HealthRecord",
+        "pages/medicinemanage/medicinemanage",
+        "pages/add/add"
+    ],
+    "window": {
+        "navigationStyle": "custom"
+    },
+    "usingComponents": {
+        "van-button": "@vant/weapp/button/index",
+        "van-tabbar": "@vant/weapp/tabbar/index",
+        "van-tabbar-item": "@vant/weapp/tabbar-item/index",
+        "van-cell": "@vant/weapp/cell/index",
+        "van-cell-group": "@vant/weapp/cell-group/index",
+        "van-datetime-picker": "@vant/weapp/datetime-picker/index",
+        "van-popup": "@vant/weapp/popup/index",
+        "van-field": "@vant/weapp/field/index",
+        "van-stepper": "@vant/weapp/stepper/index",
+        "van-grid": "@vant/weapp/grid/index",
+        "van-grid-item": "@vant/weapp/grid-item/index",
+        "van-dialog": "@vant/weapp/dialog/index",
+        "van-notify": "@vant/weapp/notify/index",
+        "cu-custom": "/colorui/components/cu-custom",
+        "van-nav-bar": "@vant/weapp/nav-bar/index",
+        "van-divider": "@vant/weapp/divider/index",
+        "van-collapse": "@vant/weapp/collapse/index",
+        "van-collapse-item": "@vant/weapp/collapse-item/index",
+        "van-picker": "@vant/weapp/picker/index",
+        "van-toast": "@vant/weapp/toast/index",
+        "van-loading": "@vant/weapp/loading/index"
+    },
+    "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,5 @@
+if(DEFINED CONFIG_SAMPLE_SUPPORT_SLE_WIFI_COEXIST_SERVER)
+    set(SOURCES "${SOURCES}" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Server/src/SLE_WiFi_Coexist_Server_adv.c" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Server/src/SLE_WiFi_Coexist_Server.c" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Server/src/WiFi_SoftAP.c" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Server/inc" PARENT_SCOPE)
+elseif(DEFINED CONFIG_SAMPLE_SUPPORT_SLE_WIFI_COEXIST_CLIENT)
+    set(SOURCES "${SOURCES}" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Client/src/SLE_WiFi_Coexist_Client.c" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Client/src/WiFi_STA.c" "${CMAKE_CURRENT_SOURCE_DIR}/SLE_WiFi_Coexist_Server/inc" PARENT_SCOPE)
+endif()

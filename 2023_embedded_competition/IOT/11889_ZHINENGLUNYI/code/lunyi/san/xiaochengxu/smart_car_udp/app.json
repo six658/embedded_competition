@@ -1,0 +1,23 @@
+{
+  "pages":[
+    "pages/home/home",
+    "pages/control/control",
+    "pages/nfc/nfc"
+  ],
+  "window":{
+    "backgroundTextStyle":"light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarTextStyle":"black"
+  },
+  "usingComponents": {
+    "van-button": "miniprogram/miniprogram_npm/@vant/weapp/button/index",
+    "van-notice-bar": "miniprogram/miniprogram_npm/@vant/weapp/notice-bar/index",
+    "van-progress": "miniprogram/miniprogram_npm/@vant/weapp/progress/index",
+    "van-circle": "miniprogram/miniprogram_npm/@vant/weapp/circle/index",
+    "van-slider": "miniprogram/miniprogram_npm/@vant/weapp/slider/index",
+    "van-field": "miniprogram/miniprogram_npm/@vant/weapp/field/index",
+    "van-steps": "miniprogram/miniprogram_npm/@vant/weapp/steps/index"
+  },
+  "sitemapLocation": "sitemap.json"
+} 

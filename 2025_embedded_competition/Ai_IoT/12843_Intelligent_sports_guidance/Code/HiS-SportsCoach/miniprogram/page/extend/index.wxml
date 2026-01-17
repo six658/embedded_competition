@@ -1,0 +1,66 @@
+<import src="../common/head.wxml" />
+<import src="../common/foot.wxml" />
+
+<view class="page" data-weui-theme="{{theme}}">
+  <view class="page-body">
+    <view class="page-section">
+      <!-- 动态生成选择器 -->
+      <block wx:for="{{pickers}}" wx:key="index">
+        <view class="weui-cells weui-cells_after-title">
+          <view class="weui-cell weui-cell_input">
+            <view class="weui-cell__hd">
+              <view class="weui-label">运动{{index + 1}}</view>
+            </view>
+            <view class="weui-cell__bd">
+              <picker 
+                bindchange="bindPickerChange" 
+                value="{{item.index}}" 
+                range="{{array}}"
+                data-index="{{index}}">  <!-- 添加 data-index 传递索引 -->
+                <view class="weui-input">
+                  {{array[item.index] ? array[item.index] : '请选择'}}
+                </view>
+              </picker>
+            </view>
+          </view>
+        </view>
+        <!-- 滑块控件 - 仅在选择了非"无"选项时显示 -->
+        <view wx:if="{{item.index > 0}}" class="page-section page-section-gap">
+          <view wx:if="{{item.index < 12}}" class="weui-cells__title">个数设置</view>
+          <view wx:if="{{item.index > 11}}" class="weui-cells__title">时间设置</view>
+          <view class="body-view">
+            <slider 
+              value="{{item.sliderValue}}" 
+              bindchange="bindSliderChange" 
+              min="10" 
+              max="99" 
+              show-value
+              data-index="{{index}}"/>
+          </view>
+        </view>
+      </block>
+    </view>
+      
+    <!-- 显示选择结果 -->
+    <view class="page-section">
+      <view class="weui-cells__title" wx:if="{{selectedValues.length}}">您的选择：</view>
+      <view class="weui-cells" wx:if="{{selectedValues.length}}">
+        <block wx:for="{{selectedValues}}" wx:key="index">
+          <view class="weui-cell">
+            <view class="weui-cell__bd">
+              <view>{{item.name}}: {{item.value}}</view>
+              <view class="weui-cells__tips">强度: {{item.sliderValue}}</view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view wx:else class="weui-cells__title">请至少选择一个运动</view>
+    </view>
+  </view>
+  <!-- 底部按钮区域 -->
+  <view class="page__ft">
+    <view class="btn-area" id="buttonContainer">
+      <button type="primary" bindtap="goToNextPage">下一步</button>
+    </view>
+  </view>
+</view>

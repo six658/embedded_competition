@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>登山安全管理系统</title>
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #444;
+            background: #f5f7fa;
+        }
+        #main-title {
+            text-align: center;
+            padding: 20px;
+            font-size: 2.5em;
+            color: #4F4F4F;
+        }
+        #sidebar {
+            position: fixed;
+            width: 200px;
+            height: 100%;
+            background: #2c3e50;
+            left: 0;
+            overflow: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #sidebar a {
+            margin-bottom: 10px;
+            padding: 10px;
+            display: block;
+            color: #bdc3c7;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.2s;
+        }
+        #sidebar a:hover {
+            background-color: #2980b9;
+            color: white;
+        }
+        #content {
+            margin-left: 220px;
+            padding: 20px;
+            background: #ecf0f1;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .add-button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+        .section {
+            border: 1px solid #BDBDBD;
+            padding: 20px;
+            border-radius: 5px;
+            background: white;
+            box-sizing: border-box;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .section-content {
+            /* Replace this with your actual content */
+            min-height: 300px;
+            display: block;
+        }
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        /* Table styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Button styles */
+        .button-container {
+            display: flex;
+            justify-content: space-evenly;
+        }
+        .table-button {
+            border: none;
+            color: white;
+            text-align: center;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 10px;
+        }
+        .table-button:hover {
+            opacity: 0.8;
+        }
+        .table-button.edit {
+            background-color: #4CAF50; /* Green */
+        }
+        .table-button.delete {
+            background-color: #f44336; /* Red */
+        }
+        .table-button.add {
+            background-color: #008CBA; /* Blue */
+        }
+        #team-status-content > div {
+            margin-bottom: auto;
+        }
+
+        #team-status-content > div > div {
+            border: 1px solid #ddd;
+            padding: 10px;
+            overflow: auto;
+            max-height: 0; /* 隐藏内容 */
+            height: 0; /* 隐藏内容 */
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        #team-status-content > div.expanded > div {
+            max-height: 1000px; /* 露出足够的空间来显示内容 */
+            height: 1000px; /* 允许内容决定高度 */
+        }
+    </style>
+</head>
+<body>
+<div id="main-title">登山安全管理系统</div>
+<div id="sidebar">
+    <a href="javascript:showPage('team-status')" class="sidebar-item">队伍登山状态</a>
+    <a href="javascript:showPage('team-info')" class="sidebar-item">队伍信息详情</a>
+</div>
+<div id="content">
+    <div class="section" id="team-info" style="display: none;">
+        <h2>队伍信息详情</h2>
+        <div id="team-info-content" class="section-content">
+            <div class="add-button-container">
+                <button class="table-button add">添加队伍</button>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>队伍名</th>
+                    <th>导游名字</th>
+                    <th>导游电话</th>
+                    <th>登山地址</th>
+                    <th>队友名字</th>
+                    <th>总人数</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Replace this with your actual data -->
+                <tr>
+                    <td>Team 1</td>
+                    <td>Guide 1</td>
+                    <td>123456789</td>
+                    <td>Mountain 1</td>
+                    <td>Member 1</td>
+                    <td>10</td>
+                    <td>
+                        <button class="table-button edit">修改</button>
+                        <button class="table-button delete">删除</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="section" id="team-status">
+        <h2>队伍登山状态</h2>
+        <div id="team-status-content" class="section-content">
+            <!-- Team climbing status goes here -->
+        </div>
+    </div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script type="text/javascript" src="https://api.map.baidu.com/api?type=webgl&v=1.0&ak=C6UVfVUFrjyZIcAnBoj90fdVtOCS7nC7"></script>
+<script>
+    var teamList = [
+        {
+            name: '队伍1',
+            status: '状态1'
+        },
+        {
+            name: '队伍2',
+            status: '状态2'
+        },
+        {
+            name: '队伍3',
+            status: '状态3'
+        }
+    ];
+    // 初始化GPS数据和地图
+    function initGpsAndMap(gpsDataDiv, mapDiv) {
+        // var gpsDataDiv = document.getElementById('gpsData');
+        // var mapDiv = document.getElementById('allmap');
+
+        var socket = new SockJS('http://localhost:8080/ws');
+        var stompClient = Stomp.over(socket);
+
+        // 初始化地图
+        var map = new BMapGL.Map(mapDiv);
+        map.centerAndZoom(new BMapGL.Point(116.280190, 40.049191), 19);
+        map.enableScrollWheelZoom(true);
+
+        stompClient.connect({}, function(frame) {
+            console.log('Connected: ' + frame);
+
+            // 订阅'/topic/iotdata'，当收到消息时更新GPS数据
+            stompClient.subscribe('/topic/iotdata', function(gpsData) {
+                showGpsData(convertGpsData(JSON.parse(gpsData.body)));
+            });
+            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+        });
+
+        // 显示GPS数据
+        function showGpsData(gpsData) {
+            gpsDataDiv.innerHTML = "Longitude: " + gpsData.longitude + ", Latitude: " + gpsData.latitude + ", Altitude: " + gpsData.height;
+
+            // 设置地图中心点和标注
+            var point = new BMapGL.Point(gpsData.longitude, gpsData.latitude);
+            map.centerAndZoom(point, 15);
+            var marker = new BMapGL.Marker(point);
+            map.clearOverlays();
+            map.addOverlay(marker);
+        }
+
+        // 转换GPS数据
+        function convertGpsData(gpsData) {
+            gpsData.longitude = convertDMSToDD(gpsData.longitude);
+            gpsData.latitude = convertDMSToDD(gpsData.latitude);
+            return gpsData;
+        }
+
+        // 转换度分秒数据为度十进制
+        function convertDMSToDD(dms) {
+            var parts = String(dms).split(".");
+            var degrees = parseFloat(parts[0].slice(0, -2));
+            var minutes = parseFloat(parts[0].slice(-2) + "." + parts[1]);
+            return degrees + minutes / 60;
+        }
+    }
+
+    window.onload = function() {
+        var teamStatusContent = document.getElementById('team-status-content');
+        for (var i = 0; i < teamList.length; i++) {
+            var teamItem = document.createElement('div');
+            teamItem.textContent = teamList[i].name;
+            teamItem.style.cursor = 'pointer';
+            teamItem.style.color = 'blue';
+            teamItem.style.textDecoration = 'underline';
+            teamItem.style.marginBottom = 'auto';
+
+            var teamDetail = document.createElement('div');
+            teamDetail.style.maxHeight = '0px'; // 初始时隐藏内容
+            teamDetail.style.height = '0px'; // 初始时隐藏内容
+            teamDetail.style.overflow = 'hidden'; // 添加这一行以防止内容部分被显示
+
+            if (i === 0) { // 针对队伍1做特殊处理
+                var teamStatus = document.createElement('div');  // 创建一个新元素用来显示队伍状态
+                teamStatus.textContent = '队伍' + teamList[i].name + '的状态是：' + teamList[i].status;
+                teamStatus.style.width = '100%'; // 设置宽度为100%
+                teamStatus.style.height = '500px'; // 设置高度自动，也可以设为固定的像素值
+                teamDetail.appendChild(teamStatus);  // 将队伍状态添加到队伍详情部分
+
+                var gpsDataDiv = document.createElement('div');
+                gpsDataDiv.id = 'gpsData';
+                var mapDiv = document.createElement('div');
+                mapDiv.id = 'allmap';
+                mapDiv.style.width = '500px'; // 设置地图宽度
+                mapDiv.style.height = '500px'; // 设置地图高度
+                mapDiv.style.border = '1px solid black';
+
+                teamDetail.appendChild(gpsDataDiv);
+                teamDetail.appendChild(mapDiv);
+
+                initGpsAndMap(gpsDataDiv, mapDiv);
+            }
+            else {
+                teamDetail.textContent = '队伍' + teamList[i].name + '的状态是：' + teamList[i].status;
+            }
+            teamItem.setAttribute('data-index', i);
+
+            teamItem.addEventListener('click', function() {
+                var teamDetail = this.nextSibling; // 使用 nextSibling 来获取 teamDetail
+                if (teamDetail.style.maxHeight === '0px') {
+                    teamDetail.style.maxHeight = '1000px'; // 点击后露出足够的空间来显示内容
+                    teamDetail.style.height = '1000px'; // 点击后允许内容决定高度
+                    this.classList.add('expanded');  // 添加 expanded class
+                } else {
+                    teamDetail.style.maxHeight = '0px'; // 再次点击后隐藏内容
+                    teamDetail.style.height = '0px'; // 再次点击后隐藏内容
+                    this.classList.remove('expanded');  // 移除 expanded class
+                }
+            });
+
+            teamStatusContent.appendChild(teamItem);
+            teamStatusContent.appendChild(teamDetail); // 将 teamDetail 作为独立的元素添加
+        }
+    };
+
+
+
+
+
+    function showPage(pageId) {
+        // Hide all pages
+        var pages = document.getElementsByClassName('section');
+        for (var i = 0; i < pages.length; i++) {
+            pages[i].style.display = 'none';
+        }
+        // Show the selected page
+        document.getElementById(pageId).style.display = 'block';
+    }
+    $(document).ready(function() {
+        $(".add").click(function() {
+            var team = {
+                teamName: "Team 1",
+                guideName: "Guide 1",
+                guidePhone: "123456789",
+                climbingAddress: "Mountain 1"
+            };
+
+            $.ajax({
+                url: "http://localhost:8080/teams",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(team),
+                success: function(data) {
+                    console.log(data);
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+

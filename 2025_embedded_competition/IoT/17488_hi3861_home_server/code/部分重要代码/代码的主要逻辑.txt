@@ -1,0 +1,452 @@
+
+#include <stdio.h>
+#include <unistd.h>
+
+#include "ohos_init.h"
+#include "cmsis_os2.h"
+
+#include "bsp_led.h"
+#include "bsp_wifi.h"
+#include "lwip/netifapi.h"
+#include "lwip/sockets.h"
+#include "lwip/api_shell.h"
+
+#include "bsp_oled.h"
+#include "bsp_sr04.h"
+#include "bsp_beep.h"
+#include "bsp_key.h"
+#include "bsp_ds18b20.h"
+#include "bsp_adc.h"
+#include "bsp_dc_motor.h"
+#include "bsp_relay.h"
+#include "bsp_uart.h"
+
+uint8_t OLED_DISPLAY_BUF[64];//OLED显示缓存
+uint8_t AUTO_HAND_BIT = 0;//手动1自动0模式
+
+
+//温度
+
+#define TEMPERATURE_MAX 99     //温度采集最大值
+#define TEMPERATURE_MIN 0      //温度采集最小值
+
+uint8_t TEMPERATURE_SET_MAX = 40; //温度设置最大值
+uint8_t TEMPERATURE_SET_MIN = 0 ; //温度设置最小值
+
+uint16_t temperature = 0;	   //温度
+//湿度
+
+#define HUMIDITY_MAX 99 	   //湿度采集最大值
+#define HUMIDITY_MIN 0		   //湿度采集最小值
+       
+uint8_t HUMIDITY_SET_MAX = 80; //湿度设置最大值
+uint8_t HUMIDITY_SET_MIN = 0;  //湿度设置最小值
+
+uint8_t humidity = 0;		   //湿度
+
+
+
+//土壤湿度
+
+#define SOIL_MAX 255	//SOIL采集最大值
+#define SOIL_MIN   0  //SOIL采集最小值
+                            
+uint8_t SOIL_SET_MAX = 200;  //SOIL设置最大值
+uint8_t SOIL_SET_MIN = 100  ; //SOIL设置最小值
+uint8_t soil = 0;           //SOIL
+
+//5.光照
+ 
+#define LIGHT_MAX 255		   //光照采集最大值
+#define LIGHT_MIN 0			   //光照采集最小值
+      
+uint8_t LIGHT_SET_MAX = 100;	   //光照设置最大值
+uint8_t LIGHT_SET_MIN = 30	;	   //光照设置最小值
+
+uint8_t light = 0;			   //光照
+#define RAIN_MAX 255           //雨量采集最大值
+#define RAIN_MIN 0               //雨量采集最小值
+      
+uint8_t RAIN_SET_MAX = 100;       //雨量设置最大值
+uint8_t RAIN_SET_MIN = 20 ;       //雨量设置最小值
+
+uint16_t rain = 0;               //雨量
+
+uint8_t ON_MOTOR1_BIT = 1;//窗户
+uint8_t OFF_MOTOR1_BIT = 1;
+
+uint8_t ON_MOTOR2_BIT = 1;
+uint8_t OFF_MOTOR2_BIT = 1;//窗帘
+
+
+uint8_t MOTOR1_STA = 0;//水泵状态
+uint8_t MOTOR2_STA = 0;//窗户状态
+uint8_t MOTOR3_STA = 0;//窗帘状态
+uint8_t LED_STA = 0;//LED状态
+uint8_t UART_BUF = 0;
+void OPEN_MOTOR1()//正传打开
+{
+	
+			if(ON_MOTOR1_BIT)	
+			{
+				ON_MOTOR1_BIT = 0;
+				OFF_MOTOR1_BIT = 1;
+				MOTOR1_FWD();//正传
+				usleep(2000*1000); 
+				MOTOR1_STOP();
+			}
+
+}
+void CLOSE_MOTOR1()//反传关闭
+{
+
+		if(OFF_MOTOR1_BIT)	
+		{
+			OFF_MOTOR1_BIT = 0;
+			ON_MOTOR1_BIT = 1;
+			MOTOR1_RVS();//右旋转
+            usleep(2000*1000); 
+            MOTOR1_STOP();//右旋转
+		}
+}
+void OPEN_MOTOR2()//正传打开
+{
+	
+			if(ON_MOTOR2_BIT)	
+			{
+				ON_MOTOR2_BIT = 0;
+				OFF_MOTOR2_BIT = 1;
+				MOTOR2_FWD();//正传
+				usleep(2000*1000); 
+				MOTOR2_STOP();
+			}
+
+}
+void CLOSE_MOTOR2()//反传关闭
+{
+
+		if(OFF_MOTOR2_BIT)	
+		{
+			OFF_MOTOR2_BIT = 0;
+			ON_MOTOR2_BIT = 1;
+			MOTOR2_RVS();//右旋转
+            usleep(2000*1000); 
+            MOTOR2_STOP();//右旋转
+		}
+}
+ 
+void Display_Init()//显示初始化内容
+{
+  //  智(0) 能(1) 阳(2) 台(3) 系(4) 统(5) 温(6) 湿(7) 度(8) 光(9) 照(10) 雨(11) 滴(12) 状(13) 态(14) 模(15) 式(16)
+ //   智(0) 能(1) 阳(2) 台(3) 系(4) 统(5) 温(6) 湿(7) 度(8) 土(9) 壤(10) 光(11) 照(12)
+/************  *************/
+   //oled_showstring(0, 0,0);	//
+   oled_showfontHZ(16,0,0,16,1);	//
+   oled_showfontHZ(32,0,1,16,1);	//
+   oled_showfontHZ(48,0,2,16,1);	//
+   oled_showfontHZ(64,0,3,16,1);	//
+   oled_showfontHZ(80,0,4,16,1);	//
+   oled_showfontHZ(96,0,5,16,1);	//
+    //oled_showstring(112,6,7);	//
+    /***********温(6) 湿(7) 度(8)*****************/
+    oled_showfontHZ(0,16,6,16,1);	
+    oled_showfontHZ(16,16,8,16,1);
+    oled_showstring(32,16,":000",16);
+    oled_showfontHZ(64,16,7,16,1);	
+    oled_showfontHZ(80,16,8,16,1);
+    oled_showstring(96,16,":000",16);
+    /*********** 光(9) 照(10) 雨(11) 滴(12) ********************/
+    oled_showfontHZ(0,32,9,16,1);	
+    oled_showfontHZ(16,32,10,16,1);
+    oled_showstring(32,32,":000",16);
+    oled_showfontHZ(64,32,11,16,1);	
+    oled_showfontHZ(80,32,12,16,1);
+    oled_showstring(96,32,":N",16);
+    /*********** 状(13) 态(14)*************/
+    oled_showfontHZ(0,48,13,16,1);	// 
+    oled_showfontHZ(16,48,14,16,1);	// 
+    oled_showstring(32,48,":N N N",16); 
+    oled_showstring(96,48,"auto",16); 
+}
+ 
+void ALARM()//异常监测
+{
+		
+		 
+}
+//LED任务
+osThreadId_t LED_Task_ID; //led任务ID
+
+void LED_Task(void)
+{
+    uint8_t recbuf[1];
+    uint8_t len=0;
+    led_init();//LED初始化
+    uart0_init(115200);
+    while (1) 
+    {
+        len=uart0_read_data(recbuf,1);
+        if(len > 0)
+        {
+            printf("len = %d,rec = %c\r\n",len,recbuf[0]);
+            UART_BUF = recbuf[0];
+            recbuf[0] = 0; 
+        }
+        // LED(1);   
+        // MOTOR1_FWD_SET();MOTOR1_RVS_SET(); MOTOR2_FWD_SET();MOTOR2_RVS_SET(); 
+        // usleep(1000*1000); //200ms
+        // LED(0);  
+       // MOTOR1_FWD_CLR();MOTOR1_RVS_CLR();  MOTOR2_FWD_CLR();MOTOR2_RVS_CLR();
+       // usleep(1000*1000); //200ms
+     
+    }
+}
+//LED任务创建
+void led_task_create(void)
+{
+    osThreadAttr_t taskOptions;
+    taskOptions.name = "LEDTask";            // 任务的名字
+    taskOptions.attr_bits = 0;               // 属性位
+    taskOptions.cb_mem = NULL;               // 堆空间地址
+    taskOptions.cb_size = 0;                 // 堆空间大小
+    taskOptions.stack_mem = NULL;            // 栈空间地址
+    taskOptions.stack_size = 1024;           // 栈空间大小 单位:字节
+    taskOptions.priority = osPriorityNormal; // 任务的优先级
+
+    LED_Task_ID = osThreadNew((osThreadFunc_t)LED_Task, NULL, &taskOptions); // 创建任务1
+    if (LED_Task_ID != NULL)
+    {
+        printf("ID = %d, Create LED_Task_ID is OK!\n", LED_Task_ID);
+    }
+}
+
+void Motor_Handle()//电机处理
+{
+		if(MOTOR1_STA)//打开水泵
+		{
+            oled_showstring(72,48,"Y",16); //显示水泵状态
+			RELAY(1);//打开继电器
+		}
+		else
+		{
+            oled_showstring(72,48,"N",16); //显示水泵状态
+			RELAY(0);//关闭继电器
+		}
+		if(MOTOR2_STA)//打开窗户
+		{
+            oled_showstring(32,48,":Y",16); 
+		    OPEN_MOTOR1();//正传打开
+		}
+		else
+		{
+             oled_showstring(32,48,":N",16); 
+			CLOSE_MOTOR1();//反传关闭
+		}
+        if(MOTOR3_STA)//打开窗帘
+		{
+             oled_showstring(56,48,"Y",16); 
+		 OPEN_MOTOR2();//正传打开
+		}
+		else
+		{
+             oled_showstring(56,48,"N",16); 
+			CLOSE_MOTOR2();//反传关闭
+		}
+	 
+}
+void LED_Handle()//LED处理
+{
+	if(LED_STA)//开灯
+	{
+	   LED(1);//开灯
+	}
+	else//关灯
+	{
+	   LED(0);//关灯  
+	}
+}
+
+//控制任务
+osThreadId_t OLED_Task_ID; //任务ID
+
+void OLED_Task(void)
+{
+    static uint8_t i=0;
+    uint16_t adc_value=0;
+ 
+    float adc_vol;
+    float temper;
+    uint8_t key=0;
+    uint8_t key2=0;
+  
+    float dis=0;
+    char buf[32];
+    oled_init();
+    oled_clear();
+	Display_Init();//显示初始化内容
+	oled_refresh_gram();
+    key_init();//按键初始化
+    adc2_init();
+    adc5_init();
+    relay_init();//继电器初始化
+     led_init();//LED初始化
+    while(ds18b20_init())
+	{
+		printf("DS18B20检测失败,请插好!\r\n");
+		usleep(500*1000); //500ms
+	}
+   
+	printf("DS18B20检测成功!\r\n");
+    MOTOR_FWD_RVS_GPIO_CFG();//初始化电机
+    while (1) 
+    {
+        key=key_scan(0);//按键扫描
+        // if(key==KEY1_PRESS)
+        // {
+        //     if(AUTO_HAND_BIT)//手动1自动0模式
+        //     {
+        //         AUTO_HAND_BIT = 0;//自动0
+        //         oled_showstring(96,48,"auto",16); 
+        //     }
+        //     else
+        //     {
+        //         AUTO_HAND_BIT = 1;//手动1
+        //         oled_showstring(96,48,"hand",16); 
+        //     }
+        //     printf("AUTO_HAND_BIT = %d\r\n",AUTO_HAND_BIT);
+        // }
+      
+                 if(soil < SOIL_SET_MIN)
+                {
+                    oled_showstring(72,48,"Y",16); //显示水泵状态
+                    RELAY(1);//继电器吸合
+                     printf("==RELAY 1\r\n"); 
+                }
+                else
+                {
+                    oled_showstring(72,48,"N",16); //显示水泵状态
+                    RELAY(0);//继电器关闭
+                     printf("==RELAY 0\r\n"); 
+                }
+                key2 = key2_get();
+                if(key2 == KEY2_PRESS)//雨滴
+                {
+                    //printf("###key2 = %d\r\n",key2);
+                    CLOSE_MOTOR1();//窗户反传关闭
+                    CLOSE_MOTOR2();//窗帘反传关闭
+                    oled_showstring(96,32,":Y",16);//雨滴状态
+                    oled_showstring(32,48,":N N",16); 
+                }
+                else
+                { 
+                    oled_showstring(96,32,":N",16);//雨滴状态
+                    //printf("==key2 = %d\r\n",key2);
+                    if(light < LIGHT_SET_MIN)
+                    {
+                        printf("==1111= %d\r\n",key2); 
+                        LED(1);//开灯   
+                        CLOSE_MOTOR1();//窗户反传关闭
+                        CLOSE_MOTOR2();//窗帘反传关闭
+                    
+                        oled_showstring(32,48,":N N",16); //窗户窗帘状态
+                    }
+                    else   if(light > LIGHT_SET_MAX)
+                    {
+                        printf("==222 = %d\r\n",key2);
+                        LED(0);//关灯  
+                        OPEN_MOTOR1();//窗户正传打开
+                        OPEN_MOTOR2();//窗帘正传打开
+                    
+                        oled_showstring(32,48,":Y Y",16); //窗户窗帘状态
+                    }
+                    else
+                    {
+                        printf("==333 = %d\r\n",key2);
+                    }
+                
+                }
+     
+       
+      i++;
+      if(i > 5)
+      {
+            i =  0;
+            temper=ds18b20_gettemperture();
+            temperature = (uint16_t)(temper*10.0);
+			if(temper<0)
+			{
+				printf("检测的温度为：-");
+			}
+			else
+			{
+				printf("检测的温度为： ");
+			}
+            printf("%.1f°C\r\n",temper);
+      }
+           
+            adc_value=get_adc5_value() - 120;
+            soil = adc_value / 8 ;
+            adc_value=get_adc2_value() - 120;
+            light = 255 - (adc_value / 8 );
+            //printf("adc_value=%d\r\n",adc_value);
+            //adc_vol=get_adc5_voltage();
+            //printf("adc_vol=%.1f\r\n",adc_vol);
+
+		//printf("温度=%d°C,湿度=%d,light = %d,key = %d,key2 = %d\r\n",temperature,soil,light,key,key2);
+
+        memset(OLED_DISPLAY_BUF, 0, sizeof(OLED_DISPLAY_BUF));  // 先清除整个缓冲
+        OLED_DISPLAY_BUF[0] = temperature / 100 + 0x30;
+        OLED_DISPLAY_BUF[1] = temperature / 10 % 10 + 0x30;
+        OLED_DISPLAY_BUF[2] = 'C';
+        OLED_DISPLAY_BUF[3] = '\0';
+        oled_showstring(40,16,(unsigned char*)OLED_DISPLAY_BUF,16);	
+        memset(OLED_DISPLAY_BUF, 0, sizeof(OLED_DISPLAY_BUF));  // 先清除整个缓冲
+        OLED_DISPLAY_BUF[0] = soil / 100 + 0x30;
+        OLED_DISPLAY_BUF[1] = soil / 10 % 10 + 0x30;
+        OLED_DISPLAY_BUF[2] = soil % 10 + 0x30;
+        OLED_DISPLAY_BUF[3] = '\0';
+        oled_showstring(104,16,(unsigned char*)OLED_DISPLAY_BUF,16);	
+        memset(OLED_DISPLAY_BUF, 0, sizeof(OLED_DISPLAY_BUF));  // 先清除整个缓冲
+        OLED_DISPLAY_BUF[0] = light / 100 + 0x30;
+        OLED_DISPLAY_BUF[1] = light / 10 % 10 + 0x30;
+        OLED_DISPLAY_BUF[2] = light % 10 + 0x30;
+        OLED_DISPLAY_BUF[3] = '\0';
+        oled_showstring(40,32,(unsigned char*)OLED_DISPLAY_BUF,16);	
+
+        oled_refresh_gram();	
+        usleep(2*1000); //2ms
+    }
+}
+//任务创建
+void oled_task_create(void)
+{
+    osThreadAttr_t taskOptions;
+    taskOptions.name = "oledTask";       // 任务的名字
+    taskOptions.attr_bits = 0;               // 属性位
+    taskOptions.cb_mem = NULL;               // 堆空间地址
+    taskOptions.cb_size = 0;                 // 堆空间大小
+    taskOptions.stack_mem = NULL;            // 栈空间地址
+    taskOptions.stack_size = 1024;           // 栈空间大小 单位:字节
+    taskOptions.priority = osPriorityNormal; // 任务的优先级
+
+    OLED_Task_ID = osThreadNew((osThreadFunc_t)OLED_Task, NULL, &taskOptions); // 创建任务
+    if (OLED_Task_ID != NULL)
+    {
+        printf("ID = %d, Task Create OK!\n", OLED_Task_ID);
+    }
+}
+ 
+
+/**
+ * @description: 初始化并创建任务
+ * @param {*}
+ * @return {*}
+ */
+static void template_demo(void)
+{
+    printf("普中-Hi3861开发板--WIFI UDP实验\r\n");
+    // led_task_create();
+    oled_task_create();//任务创建
+
+}
+SYS_RUN(template_demo);

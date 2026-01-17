@@ -1,0 +1,22 @@
+config ENABLE_DRONES
+    bool
+    prompt "Enable the Sample of drone."
+    default n
+    depends on DRONE_ENABLE
+    help
+        This option means enable the sample of drone.
+
+if ENABLE_DRONES
+osource "application/samples/drone/drones/Kconfig"
+endif
+
+config ENABLE_REMOTE
+    bool
+    prompt "Enable the Sample of remote."
+    default n
+    depends on DRONE_ENABLE
+    help
+        This option means enable the sample of remote.
+if ENABLE_REMOTE
+osource "application/samples/drone/remote/Kconfig"
+endif

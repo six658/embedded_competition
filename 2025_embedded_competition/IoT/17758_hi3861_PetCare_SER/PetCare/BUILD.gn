@@ -1,0 +1,28 @@
+static_library("PetCare_demo") {
+    sources = [
+        "main.c",
+    ]
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/include",
+        "//device/hisilicon/hispark_pegasus/hi3861_adapter/kal/cmsis",
+        "//src/applications/sample/wifi-iot/app/30205_demo",
+        "//src/applications/sample/wifi-iot/app/dx_gp10_demo",
+        "//src/applications/sample/wifi-iot/app/environment_demo",
+        "//src/applications/sample/wifi-iot/app/inmp441_demo",
+        "//src/applications/sample/wifi-iot/app/max30102_demo",
+        "//src/applications/sample/wifi-iot/app/mpu6050_demo",
+        "//src/third_party/paho.mqtt.embedded-c/MQTTClient-C/src",
+    ]
+    deps = [
+        "//src/applications/sample/wifi-iot/app/30205_demo:30205_demo",
+        "//src/applications/sample/wifi-iot/app/dx_gp10_demo:dx_gp10_demo",
+        "//src/applications/sample/wifi-iot/app/environment_demo:environment_demo",
+        "//src/applications/sample/wifi-iot/app/inmp441_demo:inmp441_demo",
+        "//src/applications/sample/wifi-iot/app/max30102_demo:max30102_demo",
+        "//src/applications/sample/wifi-iot/app/mpu6050_demo:mpu6050_demo",
+        "//src/third_party/paho.mqtt.embedded-c/MQTTClient-C:MQTTClient",
+    ]
+} 

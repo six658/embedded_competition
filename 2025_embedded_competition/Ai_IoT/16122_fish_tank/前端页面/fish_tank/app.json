@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/water_condition/water_condition",
+    "pages/fish_condition/fish_condition",
+    "pages/light_condition/light_condition"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "星瞳智控缸",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "van-button": "./miniprogram/miniprogram_npm/@vant/weapp/button/index",
+    "van-row": "./miniprogram/miniprogram_npm/@vant/weapp/row/index",
+    "van-action-sheet": "./miniprogram/miniprogram_npm/@vant/weapp/action-sheet/index",
+    "van-col": "./miniprogram/miniprogram_npm/@vant/weapp/col/index",
+    "van-divider": "./miniprogram/miniprogram_npm/@vant/weapp/divider/index",
+    "van-notice-bar": "./miniprogram/miniprogram_npm/@vant/weapp/notice-bar/index",
+    "van-popup": "./miniprogram/miniprogram_npm/@vant/weapp/popup/index",
+    "van-field": "./miniprogram/miniprogram_npm/@vant/weapp/field/index"
+  }
+}

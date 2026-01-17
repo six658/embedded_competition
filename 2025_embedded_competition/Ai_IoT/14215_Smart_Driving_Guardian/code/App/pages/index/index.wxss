@@ -1,0 +1,314 @@
+/* pages/Huawei_IOT.wxss */
+
+/* 全局科技感背景 */
+page {
+  background-color: #0a0e17;
+  color: #e0e0e0;
+  font-family: 'Arial', sans-serif;
+}
+
+/* 容器样式 */
+.tech-container {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tech-image {
+  width: 100%;
+  height: auto;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 150, 255, 0.3);
+  margin-bottom: 30rpx;
+  border: 1rpx solid rgba(0, 150, 255, 0.2);
+}
+
+/* 标题样式 */
+.tech-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  width: 100%;
+}
+
+.tech-title {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #00a8ff;
+  text-shadow: 0 0 10rpx rgba(0, 168, 255, 0.5);
+  letter-spacing: 2rpx;
+  margin-bottom: 20rpx;
+}
+
+.tech-divider {
+  height: 2rpx;
+  width: 80%;
+  background: linear-gradient(90deg, transparent, #00a8ff, transparent);
+  margin: 0 auto;
+  box-shadow: 0 0 10rpx rgba(0, 168, 255, 0.5);
+}
+
+.tech-divider-small {
+  height: 1rpx;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #00a8ff, transparent);
+  margin: 10rpx 0 20rpx;
+}
+
+/* 数据卡片网格 */
+.tech-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+.tech-data-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: rgba(20, 30, 50, 0.6);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(0, 150, 255, 0.2);
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.tech-data-card:active {
+  transform: scale(0.98);
+}
+
+.tech-data-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(0, 168, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.tech-data-icon {
+  font-size: 50rpx;
+  margin-bottom: 15rpx;
+  text-shadow: 0 0 15rpx rgba(0, 168, 255, 0.7);
+}
+
+.tech-data-label {
+  font-size: 28rpx;
+  color: #8e9db5;
+  margin-bottom: 10rpx;
+}
+
+.tech-data-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 10rpx rgba(0, 168, 255, 0.5);
+}
+
+.tech-data-unit {
+  font-size: 28rpx;
+  color: #8e9db5;
+  margin-left: 5rpx;
+}
+
+/* 控制面板 */
+.tech-control-panel {
+  width: 100%;
+  background: rgba(20, 30, 50, 0.6);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  border: 1rpx solid rgba(0, 150, 255, 0.2);
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.tech-section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #00a8ff;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.tech-control-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid rgba(0, 150, 255, 0.1);
+  line-height: 50rpx;
+}
+
+.tech-control-item:last-child {
+  border-bottom: none;
+}
+
+.tech-control-left {
+  display: flex;
+  align-items: center;
+}
+
+.tech-control-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  width: 60rpx;
+  text-align: center;
+  text-shadow: 0 0 10rpx rgba(0, 168, 255, 0.5);
+}
+
+.tech-control-label {
+  font-size: 32rpx;
+  color: #ffffff;
+  margin-right: 15rpx;
+}
+
+.tech-control-status {
+  font-size: 26rpx;
+  color: #8e9db5;
+  display: inline-flex;  
+  align-items: center; 
+  height: 100%;  
+  line-height: normal;
+  padding: 10rpx 0;
+}
+
+/* 开关样式 */
+.tech-switch {
+  transform: scale(1.2);
+  transform-origin: right center;
+}
+
+.tech-switch .wx-switch-input {
+  width: 100rpx !important;
+  height: 50rpx !important;
+}
+
+.tech-switch .wx-switch-input::before {
+  background-color: #2a3a5a !important;
+}
+
+.tech-switch .wx-switch-input::after {
+  width: 46rpx !important;
+  height: 46rpx !important;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 状态区域 */
+.tech-status-area {
+  width: 100%;
+  background: rgba(20, 30, 50, 0.6);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  border: 1rpx solid rgba(0, 150, 255, 0.2);
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-status-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #00a8ff;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.tech-status-text {
+  font-size: 28rpx;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+.tech-pulse {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20rpx;
+  height: 20rpx;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 10rpx #00ff88;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 15rpx rgba(0, 255, 136, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+  }
+}
+
+/* 响应式调整 */
+@media (min-width: 750rpx) {
+  .tech-data-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 警报激活状态 */
+.tech-alarm-active {
+  animation: alarmPulse 1s infinite alternate;
+  border-color: #ff3b30 !important;
+}
+
+@keyframes alarmPulse {
+  from {
+    box-shadow: 0 0 10rpx rgba(255, 59, 48, 0.5);
+  }
+  to {
+    box-shadow: 0 0 30rpx rgba(255, 59, 48, 0.8);
+  }
+}
+
+/* 警报图标动画 */
+.tech-alarm-active .tech-data-icon {
+  animation: alarmShake 0.5s infinite alternate;
+}
+
+@keyframes alarmShake {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+/* 警报开关激活状态 */
+.tech-alarm-switch .wx-switch-input {
+  background-color: #ff3b30 !important;
+  border-color: #ff3b30 !important;
+}
+
+/* 警报状态文本 */
+.tech-alarm-status {
+  color: #ff3b30 !important;
+  font-weight: bold;
+  display: inline-flex; 
+  align-items: center;
+}
+
+/* 禁用状态下的开关样式 */
+.tech-control-item switch[disabled] .wx-switch-input {
+  opacity: 1 !important;
+}
+
+/* 警报开关关闭状态 */
+.tech-control-item switch:not([checked]) .wx-switch-input {
+  background-color: #2a3a5a !important;
+  border-color: #2a3a5a !important;
+}

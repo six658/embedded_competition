@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/look/look"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "车载智能系统",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "color": "black",
+    "selectedColor": "#d43c33",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "position": "bottom",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "img/shouye.png",
+        "selectedIconPath": "img/shouye1.png"
+      },
+      {
+        "pagePath": "pages/look/look",
+        "text": "地图",
+        "iconPath": "img/look.png",
+        "selectedIconPath": "img/look1.png"
+      }
+    ]
+  },
+  "navigateToMiniProgramAppIdList": [],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "需要获取您的位置以提供导航服务"
+    }
+  },
+    "requiredPrivateInfos": ["getLocation"],
+  "plugins": {
+    "amap": {
+      "version": "1.0.0",
+      "provider": "wx5e3ebf9e57378d9d"
+    }
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

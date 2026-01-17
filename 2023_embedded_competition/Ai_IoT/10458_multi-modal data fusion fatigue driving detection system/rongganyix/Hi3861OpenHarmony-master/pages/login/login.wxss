@@ -1,0 +1,95 @@
+/* pages/login/login.wxss */
+page{
+  height:100%;
+}
+.background {
+  width: 100%;
+  height: 100%;
+  position:fixed; 
+  background-size:100% 100%;
+  z-index: -1;
+}
+.logo{
+  margin-top: 0rpx;
+  
+}
+
+.form{
+  top: 300rpx;
+  padding: 40rpx;
+}
+.form .row-group1{
+  padding: 0rpx 0;
+  position: absolute;
+  top:730rpx;
+  width:88%;
+  border-bottom: 2rpx solid rgb(255, 255, 255);
+}
+
+.form .row-group1 text{
+  font-size: 37rpx;
+  padding:10rpx 0;
+}
+
+.form .row-group2{
+  padding: 0rpx 0;
+  position: absolute;
+  top: 880rpx;
+  width:88%;
+  border-bottom: 2rpx solid rgb(255, 255, 255);
+}
+
+.form .row-group1 input{
+  font-size: 30rpx;
+}
+.form .row-group2 input{
+  font-size: 30rpx;
+}
+.form .row-group2.txt{
+  font-size: 40rpx;
+  padding:10rpx 0;
+}
+
+.form .row-group .code{
+  position: absolute;
+  right: 0;
+  bottom: 26rpx;
+  z-index: 2;
+  width: 400rpx;
+  height: 60rpx;
+  border: 2rpx solid #00c8b6;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 400;
+  color: #00c8b6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form .submit{
+  top:500rpx;
+  margin-top: 60rpx;
+  color: #fff;
+  border: 2rpx solid #00c8b6;
+  background-color: #00c8b6;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.parentstyle {
+  margin-left: 38rpx;
+  margin-top: 30rpx;
+  margin-right: 38rpx;
+}
+
+.centerStyle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.imageStyle {
+  width: 41rpx;
+  height: 41rpx;
+  margin-right: 20rpx;
+}

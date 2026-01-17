@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+    <style type="text/css">
+        body, html,#allmap {width: 100%;height: 100%;overflow: hidden;margin:0;font-family:"微软雅黑";}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?type=webgl&v=1.0&ak=C6UVfVUFrjyZIcAnBoj90fdVtOCS7nC7"></script>
+    <title>实时GPS轨迹</title>
+    <style>
+        #allmap {
+            width: 100%;
+            height: 100%;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+<h1>最新GPS数据：</h1>
+<div id="gpsData"></div>
+<div id="allmap"></div> <!-- 创建地图容器 -->
+
+<script>
+    var socket = new SockJS('http://localhost:8080/ws');
+    var stompClient = Stomp.over(socket);
+    var map = new BMapGL.Map("allmap");  // 创建地图对象
+    var polyline = null; // 用于存储轨迹线的变量
+    var newestMarkerIcon = new BMapGL.Icon('https://mapopen.bj.bcebos.com/github/BaiduMap_new/examples/images/marker_red_sprite.png', new BMapGL.Size(25, 35));
+    var newestMarker = null; // 用于存储最新位置标记的变量
+
+    map.centerAndZoom(new BMapGL.Point(116.280190, 40.049191), 19);  // 设置地图中心点和缩放级别
+    map.enableScrollWheelZoom(true);  // 启用滚轮缩放地图
+
+    stompClient.connect({}, function(frame) {
+        console.log('Connected: ' + frame);
+
+        // 订阅'/topic/iotdata'，当收到消息时更新GPS数据和绘制轨迹
+        stompClient.subscribe('/topic/iotdata', function(gpsData) {
+            showGpsData(JSON.parse(gpsData.body));
+        });
+        stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+    });
+
+    // 显示GPS数据和绘制轨迹
+    function showGpsData(gpsData) {
+        var gpsDataDiv = document.getElementById('gpsData');
+        gpsDataDiv.innerHTML = "经度: " + gpsData.longitude + "，纬度: " + gpsData.latitude + "，高度: " + gpsData.height;
+
+        var point = new BMapGL.Point(gpsData.longitude, gpsData.latitude);
+
+        // 如果之前没有绘制过轨迹线，则创建一个新的轨迹线对象
+        if (!polyline) {
+            polyline = new BMapGL.Polyline([point], {
+                strokeColor: "blue",
+                strokeWeight: 3,
+                strokeOpacity: 0.5
+            });
+            map.addOverlay(polyline);
+        } else {
+            polyline.getPath().push(point); // 将点添加到轨迹线对象的路径中
+            map.addOverlay(polyline); // 更新轨迹线
+        }
+
+        // 检查是否存在之前的最新位置标记，将其从地图上移除
+        if (newestMarker) {
+            map.removeOverlay(newestMarker);
+        }
+
+        newestMarker = new BMapGL.Marker(point, { icon: newestMarkerIcon });
+        map.addOverlay(newestMarker);  // 添加最新位置的标记
+
+        map.panTo(point);  // 平移到新的中心点
+    }
+</script>
+</body>
+</html>

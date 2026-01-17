@@ -1,0 +1,50 @@
+<!-- chat.wxml -->
+<view class="chat-container">
+  <!-- 顶部导航 -->
+  <view class="chat-header">
+    <view class="assistant-info">
+      <image src="/images/assistant-avatar.png" class="assistant-avatar"></image>
+      <text class="assistant-title">农田智能管理助手</text>
+    </view>
+  </view>
+
+  <!-- 聊天内容区域 -->
+  <scroll-view 
+    scroll-y 
+    class="chat-messages" 
+    scroll-top="{{scrollTop}}"
+    scroll-with-animation
+  >
+    <view wx:for="{{messages}}" wx:key="index" class="message {{item.sender}}">
+      <view class="message-bubble">
+        <text class="message-text">{{item.text}}</text>
+        <view class="message-time">{{item.time}}</view>
+      </view>
+    </view>
+    
+    <!-- 加载指示器 -->
+    <view wx:if="{{isLoading}}" class="loading-indicator">
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="chat-input-area">
+    <textarea 
+      value="{{userInput}}" 
+      bindinput="onInput" 
+      placeholder="请输入农田管理问题..." 
+      auto-height
+      disabled="{{isLoading}}"
+      class="input-textarea"
+    />
+    <button 
+      bindtap="sendMessage" 
+      class="send-button"
+    >
+      发送
+    </button>
+  </view>
+</view>

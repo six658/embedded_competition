@@ -1,0 +1,32 @@
+<!--pages/map/map.wxml-->
+<view class="pic" style="display:flex; flex-direction:column; align-items:center;">
+  <image style="width:200px; height:60px;" src="../../image/1.png" mode="cover"></image>
+</view>
+<view class="map_container">
+  <map class='map' longitude='{{longitude}}' latitude='{{latitude}}' scale='{{scale}}' markers='{{markers}}' 
+    show-location></map>
+</view>
+
+<view class="weather">
+  <view class="cell1">
+        <!-- <view class="left" style="font-weight: bold;">天气状况</view> -->
+        <button class="submit" bindtap="onClickSubmit">天气状况</button>
+        <view class="right" style="font-weight: bold;">
+          {{now.text}}
+        </view>
+      </view>
+  <view class="cell1">
+        <!-- <view class="left" style="font-weight: bold;">路况记录</view> -->
+        <button class="submit" bindtap="onClickSubmit" >路况记录</button>
+        <view class="right" style="font-weight: bold;">今日报警
+          {{stateReported.humidity}}  次
+        </view>
+  </view>
+  <view class="cell">
+        <!-- <view class="left" style="font-weight: bold;">当前路况</view> -->
+        <button class="submit" bindtap="onClickSubmit">当前路况</button>
+        <!-- <view class="right">{{stateReported.light_intensity}}</view> -->
+        <view class="right" style="font-weight: bold;" style="color:{{textcolor}}">{{statetext}}</view>
+  </view>
+</view>
+<view class="name" style="font-weight: bold">2391-三只小白鼠队</view>

@@ -1,0 +1,28 @@
+<!--pages/predictor/predictor.wxml-->
+<view class="container">
+  <text>pH 值: {{ph}}</text>
+  <text>浊度: {{turbidity}}</text>
+  <text>预测结果: </text>
+  <text style="color:{{status === '异常' ? 'red' : 'green'}}">{{status}}</text>
+  <text wx:if="{{message}}">{{message}}</text>
+
+  <canvas id="chart" canvas-id="chart" type="2d"
+    bindtouchstart="handleTouch" bindtouchmove="handleTouch"
+    style="width:300px; height:300px;"></canvas>
+
+  <canvas id="curveChart" canvas-id="curveChart" type="2d"
+    bindtouchstart="handleTouch" bindtouchmove="handleTouch"
+    style="width:300px; height:300px;"></canvas>
+
+  <canvas id="dualAxisChart" canvas-id="dualAxisChart" type="2d"
+    bindtouchstart="handleTouch" bindtouchmove="handleTouch"
+    style="width:300px; height:300px;"></canvas>
+
+  <canvas id="areaChart" canvas-id="areaChart" type="2d"
+    bindtouchstart="handleTouch" bindtouchmove="handleTouch"
+    style="width:300px; height:300px;"></canvas>
+
+  <view wx:if="{{tooltip.show}}" class="tooltip" style="left:{{tooltip.x}}px; top:{{tooltip.y}}px;">
+    {{tooltip.text}}
+  </view>
+</view>

@@ -1,0 +1,7 @@
+ config SAMPLE_SUPPORT_fire_sle_client_01_TASK
+    bool
+    prompt "Support fire_sle_client_01_TASK Sample."
+    default n
+    depends on ENABLE_fire_sle_client_SAMPLE
+    help
+        This option means support fire_sle_client_01_TASK Sample.

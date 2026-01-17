@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+  <style type="text/css">
+    body, html, #allmap {width: 100%;height: 100%;overflow: hidden;margin:0;font-family:"微软雅黑";}
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+  <script type="text/javascript" src="https://api.map.baidu.com/api?type=webgl&v=1.0&ak=C6UVfVUFrjyZIcAnBoj90fdVtOCS7nC7"></script>
+  <title>GPS Data Viewer</title>
+  <style>
+    #allmap {
+      width: 500px;
+      height: 500px;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+<body>
+<h1>Latest GPS Data:</h1>
+<div id="gpsData"></div>
+<div id="allmap"></div> <!-- 创建地图容器 -->
+
+<button id="btnTrace">追溯</button>
+<button id="btnRealTime">实时追踪</button>
+<script>
+  var marker;
+  var socket = new SockJS('http://localhost:8080/ws');
+  var stompClient = Stomp.over(socket);
+  var btnTrace = document.getElementById("btnTrace");
+
+  // 初始化地图
+  var map = new BMapGL.Map("allmap");
+  map.centerAndZoom(new BMapGL.Point(116.280190, 40.049191), 19);
+  map.enableScrollWheelZoom(true);
+
+  // 用于存储接收到的所有GPS点
+  var polyline;
+  var points = [];
+  var historyPoints = [];
+  var historyPolyline;
+
+  // 历史轨迹按钮监听
+  btnTrace.addEventListener("click", function() {
+    fetch('http://localhost:8080/history')
+            .then(response => {
+              if (!response.ok) {
+                throw new Error("HTTP error " + response.status);
+              }
+              return response.json();
+            })
+            .then(data => {
+              data.forEach(gpsData => {
+                console.log(gpsData.longitude)
+                var point = new BMapGL.Point(gpsData.longitude, gpsData.latitude);
+                historyPoints.push(point);
+              });
+
+              if (!historyPolyline) {
+                historyPolyline = new BMapGL.Polyline(historyPoints, {strokeColor:"red", strokeWeight:2, strokeOpacity:0.5});
+                map.addOverlay(historyPolyline);
+              } else {
+                historyPolyline.setPath(historyPoints);
+              }
+            })
+            .catch(function(error) {
+              console.log("Fetch error: " + error.message);
+            });
+  });
+
+  // 实时追踪按钮
+  var btnRealTime = document.getElementById("btnRealTime");
+  btnRealTime.addEventListener("click", function() {
+    stompClient.connect({}, function(frame) {
+      console.log('Connected: ' + frame);
+      stompClient.subscribe('/topic/iotdata', function(gpsData) {
+        showGpsData(JSON.parse(gpsData.body));
+      });
+      stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+    });
+  });
+
+  function showGpsData(gpsData) {
+    var gpsDataDiv = document.getElementById('gpsData');
+    gpsDataDiv.innerHTML = "Longitude: " + gpsData.longitude + ", Latitude: " + gpsData.latitude + ", Location: " +  gpsData.location+ ", Altitude: " + gpsData.height;
+
+    var point = new BMapGL.Point(gpsData.longitude, gpsData.latitude);
+    points.push(point);
+
+    if (marker) {
+      map.removeOverlay(marker);
+    }
+    map.centerAndZoom(point, 19);
+
+    if (!polyline) {
+      polyline = new BMapGL.Polyline(points, {strokeColor:"blue", strokeWeight:2, strokeOpacity:0.5});
+      map.addOverlay(polyline);
+    } else {
+      polyline.setPath(points);
+    }
+
+    marker = new BMapGL.Marker(point);
+    map.addOverlay(marker);
+  }
+</script>
+</body>
+</html>
+

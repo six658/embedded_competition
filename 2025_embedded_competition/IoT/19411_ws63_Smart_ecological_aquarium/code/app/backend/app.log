@@ -1,0 +1,59 @@
+
+> project@1.0.0 start
+> node index.js
+
+开始连接到 MongoDB...
+✅ MongoDB 连接成功
+开始初始化华为云 IoTDA 客户端...
+[最终版] 华为云客户端创建成功，认证方式：基础认证，使用的最终Endpoint: https://e1a48885e1.st1.iotda-app.cn-north-4.myhuaweicloud.com
+✅ 华为云 IoTDA 客户端初始化成功
+🚀 服务器正在 http://localhost:3000 上运行
+==================================================
+所有服务初始化完成，应用已准备就绪！
+现在可以接收 API 请求了。
+==================================================
+JsonWebTokenError: invalid signature
+    at /home/devbox/project/node_modules/jsonwebtoken/verify.js:171:19
+    at getSecret (/home/devbox/project/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/devbox/project/node_modules/jsonwebtoken/verify.js:101:10)
+    at protect (file:///home/devbox/project/src/middleware/authMiddleware.js:17:27)
+    at Layer.handleRequest (/home/devbox/project/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/devbox/project/node_modules/router/index.js:342:13)
+    at /home/devbox/project/node_modules/router/index.js:297:9
+    at processParams (/home/devbox/project/node_modules/router/index.js:582:12)
+    at next (/home/devbox/project/node_modules/router/index.js:291:5)
+    at jsonParser (/home/devbox/project/node_modules/body-parser/lib/types/json.js:100:7)
+JsonWebTokenError: invalid signature
+    at /home/devbox/project/node_modules/jsonwebtoken/verify.js:171:19
+    at getSecret (/home/devbox/project/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/devbox/project/node_modules/jsonwebtoken/verify.js:101:10)
+    at protect (file:///home/devbox/project/src/middleware/authMiddleware.js:17:27)
+    at Layer.handleRequest (/home/devbox/project/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/devbox/project/node_modules/router/index.js:342:13)
+    at /home/devbox/project/node_modules/router/index.js:297:9
+    at processParams (/home/devbox/project/node_modules/router/index.js:582:12)
+    at next (/home/devbox/project/node_modules/router/index.js:291:5)
+    at jsonParser (/home/devbox/project/node_modules/body-parser/lib/types/json.js:100:7)
+JsonWebTokenError: invalid signature
+    at /home/devbox/project/node_modules/jsonwebtoken/verify.js:171:19
+    at getSecret (/home/devbox/project/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/devbox/project/node_modules/jsonwebtoken/verify.js:101:10)
+    at protect (file:///home/devbox/project/src/middleware/authMiddleware.js:17:27)
+    at Layer.handleRequest (/home/devbox/project/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/devbox/project/node_modules/router/index.js:342:13)
+    at /home/devbox/project/node_modules/router/index.js:297:9
+    at processParams (/home/devbox/project/node_modules/router/index.js:582:12)
+    at next (/home/devbox/project/node_modules/router/index.js:291:5)
+    at jsonParser (/home/devbox/project/node_modules/body-parser/lib/types/json.js:100:7)
+JsonWebTokenError: invalid signature
+    at /home/devbox/project/node_modules/jsonwebtoken/verify.js:171:19
+    at getSecret (/home/devbox/project/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/devbox/project/node_modules/jsonwebtoken/verify.js:101:10)
+    at protect (file:///home/devbox/project/src/middleware/authMiddleware.js:17:27)
+    at Layer.handleRequest (/home/devbox/project/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/devbox/project/node_modules/router/index.js:342:13)
+    at /home/devbox/project/node_modules/router/index.js:297:9
+    at processParams (/home/devbox/project/node_modules/router/index.js:582:12)
+    at next (/home/devbox/project/node_modules/router/index.js:291:5)
+    at jsonParser (/home/devbox/project/node_modules/body-parser/lib/types/json.js:100:7)
+Terminated

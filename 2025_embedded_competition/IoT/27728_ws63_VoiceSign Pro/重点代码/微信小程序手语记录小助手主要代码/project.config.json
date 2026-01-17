@@ -1,0 +1,23 @@
+{
+  "description": "手语记录助手小程序",
+  "cloudfunctionRoot": "cloud/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "condition": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ]
+  },
+  "appid": "wx3e1b39ffab61e59d",
+  "projectname": "sign-language-assistant",
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
+}

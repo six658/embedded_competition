@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text>手语消息</text> 
+  </view>
+  
+  <!-- 消息显示区域 - 30个消息框 -->
+  <scroll-view scroll-y class="message-area">
+    <view 
+      wx:for="{{messageList}}" 
+      wx:key="index" 
+      class="message-item {{item ? 'message-' + item.type : 'empty'}}"
+    >
+      <!-- 消息内容 -->
+      <block wx:if="{{item}}">
+        <view class="message-header">
+          <text class="timestamp">{{item.timestamp}}</text>
+          <text class="type-tag">
+            {{item.type === 'received' ? '接收' : 
+              item.type === 'sent' ? '发送' : '系统'}}
+          </text>
+        </view>
+        <text class="message-content">{{item.content}}</text>
+      </block>
+      
+      <!-- 空消息占位 -->
+      <block wx:else>
+        <text class="empty-text">-- 无消息 --</text>
+      </block>
+    </view>
+  </scroll-view>
+  
+  <!-- 操作按钮 - 添加历史记录按钮 -->
+  <view class="action-buttons">
+    <button class="btn back-btn" bindtap="goToLogin">返回登录</button>
+    <button class="btn history-btn" bindtap="goToHistory">历史记录</button>
+    <button class="btn clear-btn" bindtap="clearMessages">清空消息</button>
+  </view>
+</view>

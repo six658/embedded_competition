@@ -1,0 +1,17 @@
+static_library("DHT11") {
+  sources = [
+    "dht11_example.c",
+    "src/dht11.c",
+    "//vendor/bearpi/bearpi_hm_nano/common/iot_hardware_hals/src/hal_iot_gpio_ex.c",
+  ]
+  include_dirs = [
+    "./",
+    "//utils/native/lite/include",
+    "//kernel/liteos_m/kal/cmsis",
+    "//base/iot_hardware/peripheral/interfaces/kits",
+    "//vendor/bearpi/bearpi_hm_nano/common/iot_hardware_hals/include",
+    "include"
+    
+    
+  ]
+}

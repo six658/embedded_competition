@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text>\n</text>
+    <text>会话详情\n</text>
+    <text class="subtitle">开始时间: {{formattedLoginTime}}</text>
+  </view>
+  
+  <block wx:if="{{loading}}">
+    <view class="loading-container">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <!-- 消息显示区域 - 与index界面完全一致 -->
+  <scroll-view scroll-y class="message-area">
+    <view 
+      wx:for="{{messages}}" 
+      wx:key="index" 
+      class="message-item {{item.type ? 'message-' + item.type : 'empty'}}"
+    >
+      <view class="message-header">
+        <text class="timestamp">{{item.timestamp}}</text>
+        <text class="type-tag">
+          {{item.type === 'received' ? '接收' : 
+            item.type === 'sent' ? '发送' : '系统'}}
+        </text>
+      </view>
+      <text class="message-content">{{item.content}}</text>
+    </view>
+  </scroll-view>
+  
+  <!-- 返回按钮 -->
+  <button class="btn back-btn" bindtap="goBack">返回</button>
+</view>

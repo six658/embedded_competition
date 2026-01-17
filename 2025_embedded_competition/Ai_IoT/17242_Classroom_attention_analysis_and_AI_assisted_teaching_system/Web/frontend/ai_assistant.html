@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI教学助手 - 智能课堂教学系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fb;
+            color: #333;
+            padding-top: 80px; /* 为固定导航栏留出空间 */
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0; /* 统一上下padding */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed; /* 固定导航栏位置 */
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 64px; /* 固定高度 */
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem; /* 统一标题字体大小 */
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem; /* 统一间距 */
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem; /* 统一字体大小 */
+            font-weight: 500; /* 统一字体粗细 */
+            white-space: nowrap; /* 防止换行 */
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem; /* 统一用户信息字体大小 */
+        }
+
+        .user-info button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .user-info button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+        }
+
+        .ai-sections {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .ai-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-content {
+            padding: 2rem;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .analysis-card {
+            background: #f7fafc;
+            border-left: 4px solid #4299e1;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .metric-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .metric-value {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .status-good { color: #48bb78; }
+        .status-warning { color: #ed8936; }
+        .status-danger { color: #f56565; }
+
+        .recommendations {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .recommendation-item {
+            background: #fffbf0;
+            border-left: 4px solid #ed8936;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .recommendation-priority {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ed8936;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .recommendation-text {
+            color: #7b341e;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-implement {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-details {
+            background: #4299e1;
+            color: white;
+        }
+
+        .trend-chart {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+
+        .prediction-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .prediction-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .prediction-metric {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .prediction-label {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .prediction-trend {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .chat-interface {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #f7fafc;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            line-height: 1.5;
+        }
+
+        .message.ai {
+            background: #e6f3ff;
+            color: #2c5282;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .chat-input button {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e2e8f0;
+            border-top: 2px solid #4299e1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 智能课堂教学系统</h1>
+            <nav class="nav-menu">
+                <a href="teacher_dashboard.html" class="nav-link">🏠 总览</a>
+                <a href="course_management.html" class="nav-link">📚 课程管理</a>
+                <a href="student_management.html" class="nav-link">👥 学生管理</a>
+                <a href="environment_monitor.html" class="nav-link">🌡️ 环境监控</a>
+                <a href="material_management.html" class="nav-link">📖 教学资料管理</a>
+                <a href="ai_assistant.html" class="nav-link active">🤖 AI助手</a>
+                <a href="reports.html" class="nav-link">📊 数据报告</a>
+            </nav>
+            <div class="user-info">
+                <span id="teacherName">王老师</span>
+                <button onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">🤖 AI教学助手</h1>
+            <p class="page-subtitle">基于数据驱动的智能教学决策支持系统</p>
+        </div>
+
+        <div class="ai-sections">
+            <!-- 综合教学分析 -->
+            <div class="ai-section">
+                <div class="section-header">
+                    <h2 class="section-title">📊 综合教学分析</h2>
+                    <div style="display: flex; gap: 1rem;">
+                        <select id="courseSelect" style="padding: 0.5rem; border: none; border-radius: 6px;">
+                            <option value="CS101">计算机科学基础</option>
+                            <option value="CS201">数据结构与算法</option>
+                            <option value="CS301">软件工程</option>
+                        </select>
+                        <button class="btn-primary" onclick="refreshAnalysis()" style="padding: 0.5rem 1rem;">
+                            🔄 刷新分析
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <div class="card-title">🎯 注意力分析</div>
+                            <div class="metric-row">
+                                <span class="metric-label">平均注意力</span>
+                                <span class="metric-value status-good">78.5分</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">注意力趋势</span>
+                                <span class="metric-value status-good">📈 上升5.2%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">高注意力比例</span>
+                                <span class="metric-value">65%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">需要关注学生</span>
+                                <span class="metric-value status-warning">3人</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-title">🏫 环境影响分析</div>
+                            <div class="metric-row">
+                                <span class="metric-label">温度适宜度</span>
+                                <span class="metric-value status-good">良好 (22°C)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">湿度适宜度</span>
+                                <span class="metric-value status-warning">偏高 (68%)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">空气质量</span>
+                                <span class="metric-value status-good">优秀</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">环境评分</span>
+                                <span class="metric-value">85分</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-title">📚 教学效果评估</div>
+                            <div class="metric-row">
+                                <span class="metric-label">知识点掌握度</span>
+                                <span class="metric-value status-good">82%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">互动参与度</span>
+                                <span class="metric-value status-warning">72%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">困惑度</span>
+                                <span class="metric-value status-warning">35%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">教学节奏</span>
+                                <span class="metric-value status-good">适中</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-title">👥 学生表现分析</div>
+                            <div class="metric-row">
+                                <span class="metric-label">出勤率</span>
+                                <span class="metric-value status-good">94%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">活跃学生比例</span>
+                                <span class="metric-value">68%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">学习进度差异</span>
+                                <span class="metric-value status-warning">较大</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">整体满意度</span>
+                                <span class="metric-value status-good">4.3/5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI智能建议 -->
+            <div class="ai-section">
+                <div class="section-header">
+                    <h2 class="section-title">💡 AI智能建议</h2>
+                    <button class="btn-primary" onclick="generateRecommendations()" style="padding: 0.5rem 1rem;">
+                        🧠 生成新建议
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="recommendations" id="recommendationsContainer">
+                        <div class="recommendation-item">
+                            <div class="recommendation-priority">🔴 高优先级</div>
+                            <div class="recommendation-text">
+                                <strong>注意力分散问题：</strong>检测到李四、王五等3名学生注意力显著下降，建议立即采取针对性干预措施。
+                            </div>
+                            <div class="recommendation-actions">
+                                <button class="btn-small btn-implement">立即实施</button>
+                                <button class="btn-small btn-details">查看详情</button>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-item">
+                            <div class="recommendation-priority">🟡 中优先级</div>
+                            <div class="recommendation-text">
+                                <strong>环境优化建议：</strong>当前湿度偏高(68%)，建议开启除湿设备或增加通风，预期可提升整体注意力5-8%。
+                            </div>
+                            <div class="recommendation-actions">
+                                <button class="btn-small btn-implement">立即实施</button>
+                                <button class="btn-small btn-details">查看详情</button>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-item">
+                            <div class="recommendation-priority">🟢 低优先级</div>
+                            <div class="recommendation-text">
+                                <strong>教学策略优化：</strong>建议在下节课引入更多互动环节，特别是小组讨论，以提升学生参与度。
+                            </div>
+                            <div class="recommendation-actions">
+                                <button class="btn-small btn-implement">加入计划</button>
+                                <button class="btn-small btn-details">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 趋势预测与报告 -->
+            <div class="ai-section">
+                <div class="section-header">
+                    <h2 class="section-title">📈 趋势预测与报告</h2>
+                    <div style="display: flex; gap: 1rem;">
+                        <select style="padding: 0.5rem; border: none; border-radius: 6px;">
+                            <option>本周预测</option>
+                            <option>本月预测</option>
+                            <option>学期预测</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="trend-chart">
+                        <h4 style="margin-bottom: 1rem;">注意力趋势预测</h4>
+                        <div class="chart-container" style="height: 300px; position: relative;">
+                            <canvas id="aiTrendChart"></canvas>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #718096; text-align: center;">
+                            基于历史数据和环境因素的AI预测分析
+                        </div>
+                    </div>
+
+                    <div class="prediction-cards">
+                        <div class="prediction-card">
+                            <div class="prediction-metric status-good">82分</div>
+                            <div class="prediction-label">预测平均注意力</div>
+                            <div class="prediction-trend status-good">↗ 预期上升3.5分</div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-metric status-warning">15%</div>
+                            <div class="prediction-label">预测困惑度</div>
+                            <div class="prediction-trend status-good">↘ 预期下降5%</div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-metric status-good">78%</div>
+                            <div class="prediction-label">预测参与度</div>
+                            <div class="prediction-trend status-good">↗ 预期上升6%</div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-metric">96%</div>
+                            <div class="prediction-label">预测出勤率</div>
+                            <div class="prediction-trend status-good">→ 保持稳定</div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="generateReport()">
+                            📄 生成详细报告
+                        </button>
+                        <button class="btn-secondary" onclick="exportData()">
+                            📊 导出数据
+                        </button>
+                        <button class="btn-secondary" onclick="scheduleReport()">
+                            ⏰ 定期报告设置
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI对话助手 -->
+            <div class="ai-section">
+                <div class="section-header">
+                    <h2 class="section-title">💬 AI对话助手</h2>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">
+                        与AI助手对话，获取个性化教学建议
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="chat-interface">
+                        <div class="chat-header">
+                            <strong>🤖 智能教学顾问</strong>
+                            <span style="font-size: 0.8rem; color: #718096; margin-left: 1rem;">
+                                在线 • 随时为您提供专业建议
+                            </span>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai">
+                                你好！我是你的AI教学助手。我可以帮你分析课堂数据、提供教学建议、回答教学相关问题。有什么我可以帮助你的吗？
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="输入你的问题..." 
+                                   onkeypress="if(event.key==='Enter') sendMessage()">
+                            <button onclick="sendMessage()">发送</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            initializeAIAssistant();
+        });
+
+        function checkAuth() {
+            const sessionId = sessionStorage.getItem('sessionId');
+            const userInfoStr = sessionStorage.getItem('userInfo');
+            
+            if (!sessionId || !userInfoStr) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            try {
+                const userInfo = JSON.parse(userInfoStr);
+                if (userInfo.role !== 'teacher') {
+                    window.location.href = '/student_dashboard.html';
+                    return;
+                }
+                document.getElementById('teacherName').textContent = userInfo.real_name || '老师';
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        let aiTrendChart = null;
+
+        function initializeAIAssistant() {
+            console.log('🤖 AI教学助手初始化完成');
+            // 延迟初始化图表，确保DOM元素已加载
+            setTimeout(() => {
+                loadAITrendChart();
+            }, 500);
+        }
+
+        async function loadAITrendChart() {
+            try {
+                console.log('🔄 开始加载AI趋势图表数据...');
+                
+                let chartData;
+                let isFromAPI = false;
+                
+                // 尝试从API获取数据
+                try {
+                    const response = await fetch(`${window.location.origin}/api/test/chart-data?hours=2`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        console.log('📊 API响应数据:', data);
+                        
+                        if (data.status === 'success' && data.data && data.data.students) {
+                            chartData = data.data;
+                            isFromAPI = true;
+                            console.log('✅ 成功从API获取数据');
+                        } else {
+                            console.log('⚠️ API返回警告，使用模拟数据:', data.message);
+                            chartData = generateMockChartData();
+                        }
+                    } else {
+                        console.log('❌ API调用失败，状态码:', response.status);
+                        throw new Error(`API调用失败: ${response.status}`);
+                    }
+                } catch (apiError) {
+                    console.log('❌ API调用出错，使用模拟数据:', apiError.message);
+                    chartData = generateMockChartData();
+                }
+                
+                // 渲染图表
+                renderAITrendChart(chartData, isFromAPI);
+                
+            } catch (error) {
+                console.error('❌ 加载AI趋势图表数据失败:', error);
+                // 确保即使出错也显示图表
+                const mockData = generateMockChartData();
+                renderAITrendChart(mockData, false);
+            }
+        }
+
+        function generateMockChartData() {
+            console.log('🔄 生成模拟图表数据...');
+            
+            const students = {
+                '20224001': {
+                    name: '张三',
+                    data: []
+                },
+                '20224002': {
+                    name: '李四', 
+                    data: []
+                },
+                '20224003': {
+                    name: '王五',
+                    data: []
+                }
+            };
+
+            // 生成过去2小时的数据点
+            const now = new Date();
+            const studentIds = Object.keys(students);
+            
+            for (let i = 0; i < 120; i += 5) { // 每5分钟一个数据点
+                const time = new Date(now.getTime() - (120 - i) * 60000);
+                const timeStr = time.toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'});
+                
+                studentIds.forEach((id, index) => {
+                    // 为每个学生生成不同的基础注意力水平
+                    const baseScores = [85, 72, 79]; // 张三、李四、王五的基础分数
+                    let score = baseScores[index];
+                    
+                    // 添加时间波动
+                    score += Math.sin(i / 20) * 8;
+                    // 添加随机波动
+                    score += (Math.random() - 0.5) * 12;
+                    // 确保分数在合理范围内
+                    score = Math.max(40, Math.min(100, score));
+                    
+                    students[id].data.push({
+                        time: timeStr,
+                        score: Math.round(score)
+                    });
+                });
+            }
+            
+            console.log('✅ 模拟数据生成完成');
+            return { students: students };
+        }
+
+        function renderAITrendChart(chartData, isFromAPI = false) {
+            const ctx = document.getElementById('aiTrendChart').getContext('2d');
+            
+            if (aiTrendChart) {
+                aiTrendChart.destroy();
+            }
+
+            console.log('🎨 开始渲染AI趋势图表...');
+            
+            const students = Object.keys(chartData.students);
+            const colors = ['#4299e1', '#48bb78', '#ed8936', '#f56565', '#9f7aea'];
+            const datasets = [];
+
+            students.forEach((studentId, index) => {
+                const studentData = chartData.students[studentId];
+                const color = colors[index % colors.length];
+                
+                datasets.push({
+                    label: studentData.name,
+                    data: studentData.data.map(point => point.score),
+                    borderColor: color,
+                    backgroundColor: color + '20',
+                    fill: false,
+                    tension: 0.1
+                });
+
+                // 添加预测数据线
+                const predictionData = studentData.data.map(point => 
+                    Math.min(100, point.score + Math.random() * 10 - 5)
+                );
+
+                datasets.push({
+                    label: `${studentData.name} (预测)`,
+                    data: predictionData,
+                    borderColor: color,
+                    backgroundColor: color + '10',
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0.1
+                });
+            });
+
+            // 创建图表
+            aiTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: { 
+                    labels: chartData.students[Object.keys(chartData.students)[0]].data.map(point => point.time),
+                    datasets 
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'category',
+                            title: {
+                                display: true,
+                                text: '时间'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '注意力分数'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: `AI注意力趋势预测 ${isFromAPI ? '(真实数据)' : '(模拟数据)'}`
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+            
+            console.log('✅ AI趋势图表渲染完成');
+        }
+
+        function refreshAnalysis() {
+            // 模拟数据刷新
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<div class="loading"></div> 分析中...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // 模拟更新一些数值
+                const metrics = document.querySelectorAll('.metric-value');
+                metrics.forEach(metric => {
+                    if (metric.textContent.includes('分')) {
+                        const currentValue = parseFloat(metric.textContent);
+                        const newValue = currentValue + (Math.random() - 0.5) * 2;
+                        metric.textContent = newValue.toFixed(1) + '分';
+                    }
+                });
+                
+                alert('✅ 分析已更新！\n\n• 注意力数据已刷新\n• 环境数据已更新\n• 教学效果重新评估');
+            }, 2000);
+        }
+
+        function generateRecommendations() {
+            const container = document.getElementById('recommendationsContainer');
+            const button = event.target;
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<div class="loading"></div> 生成中...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // 添加新的建议
+                const newRecommendation = document.createElement('div');
+                newRecommendation.className = 'recommendation-item';
+                newRecommendation.style.animation = 'slideIn 0.5s ease';
+                newRecommendation.innerHTML = `
+                    <div class="recommendation-priority">🟡 新生成建议</div>
+                    <div class="recommendation-text">
+                        <strong>个性化学习路径：</strong>基于最新数据分析，建议为张三制定进阶学习计划，为李四提供基础巩固训练。
+                    </div>
+                    <div class="recommendation-actions">
+                        <button class="btn-small btn-implement">立即实施</button>
+                        <button class="btn-small btn-details">查看详情</button>
+                    </div>
+                `;
+                
+                container.insertBefore(newRecommendation, container.firstChild);
+                alert('✅ 新的AI建议已生成！');
+            }, 1500);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // 添加用户消息
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = message;
+            messagesContainer.appendChild(userMessage);
+            
+            input.value = '';
+            
+            // 模拟AI回复
+            setTimeout(() => {
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai';
+                aiMessage.innerHTML = generateAIResponse(message);
+                messagesContainer.appendChild(aiMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const responses = {
+                '注意力': '根据当前数据分析，班级整体注意力水平良好(78.5分)。建议重点关注李四等3名学生，可以通过增加互动、调整座位位置或提供个性化指导来改善他们的注意力状况。',
+                '环境': '当前教室环境总体适宜，但湿度偏高(68%)。建议开启除湿设备或增加通风，这可能会提升整体学习效果5-8%。温度控制在21-23°C最为理想。',
+                '建议': '基于AI分析，我建议：1)增加课堂互动频率至每15分钟一次；2)调整教学节奏，在学生注意力低谷期安排轻松内容；3)使用多媒体辅助教学提升参与度。',
+                '学生': '从学生表现数据看，出勤率94%很好，但参与度有提升空间(72%)。建议采用小组讨论、随机提问、游戏化学习等方式激发学生主动参与。',
+                '默认': '我理解您的问题。基于当前的课堂数据和教学分析，我建议您可以查看详细的分析报告，或者告诉我您具体想了解哪个方面的情况，我会为您提供更准确的建议。'
+            };
+            
+            for (const keyword in responses) {
+                if (userMessage.includes(keyword)) {
+                    return responses[keyword];
+                }
+            }
+            
+            return responses['默认'];
+        }
+
+        function generateReport() {
+            alert('📄 正在生成教学效果分析报告...\n\n报告将包含:\n• 综合教学数据分析\n• 学生表现评估\n• 环境影响分析\n• 改进建议清单\n• 趋势预测图表\n\n预计生成时间: 2-3分钟');
+        }
+
+        function exportData() {
+            alert('📊 数据导出功能\n\n支持导出格式:\n• Excel (.xlsx)\n• PDF报告\n• CSV数据文件\n• JSON格式\n\n请选择需要的数据范围和格式...');
+        }
+
+        function scheduleReport() {
+            alert('⏰ 定期报告设置\n\n可设置:\n• 每日简报 (注意力摘要)\n• 每周报告 (详细分析)\n• 每月总结 (趋势分析)\n• 学期报告 (全面评估)\n\n邮件自动发送到您的邮箱');
+        }
+
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                sessionStorage.removeItem('sessionId');
+                sessionStorage.removeItem('userInfo');
+                window.location.href = '/login.html';
+            }
+        }
+
+        // 为建议按钮添加事件处理
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-implement')) {
+                alert('✅ 建议已添加到实施计划中！\n\n系统将提醒您在合适的时机执行此建议。');
+            } else if (e.target.classList.contains('btn-details')) {
+                alert('📋 建议详情\n\n这里将显示该建议的详细信息:\n• 实施步骤\n• 预期效果\n• 成功案例\n• 注意事项');
+            }
+        });
+    </script>
+</body>
+</html> 

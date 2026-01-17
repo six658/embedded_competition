@@ -1,0 +1,51 @@
+<view style="display:flex; flex-direction:column; align-items:center;">
+  <image style="width:200px; height:60px;" src="../../image/HiSpark.png" mode="cover"></image>
+</view>
+
+<view class="body">
+  <view style="font-weight: bold;">
+    设备选择
+  </view>
+
+  <text>\n</text>
+
+  <form bindsubmit="">
+    <view style="display:flex; flex-direction:row; justify-content: space-between;">
+      <view style="font-weight: bold;">
+        获取云端数据
+      </view>
+      <view>
+        <button type="primary" size="mini" bindtap="update">刷新</button>
+      </view>
+    </view>
+    <view class="box">
+      <view class="cell">
+        <view class="left">设备1</view>
+        <view hidden="{{DHT11T === 0}}" class="red-exclamation">!</view>
+        <view>
+          <button type="primary" size="mini" bindtap="bindViewTap1">跳转</button>
+        </view>
+      </view>
+
+      <view class="cell">
+        <view class="left">设备2</view>
+        <view>
+          <button type="primary" size="mini" bindtap="bindViewTap2">跳转</button>
+        </view>
+      </view>
+
+      <view class="cell">
+        <view class="left">设备3</view>
+        <view>
+          <button type="primary" size="mini" bindtap="bindViewTap3">跳转</button>
+        </view>
+      </view>
+      <view class="cell">
+        <view class="left">设备4</view>
+        <view>
+          <button type="primary" size="mini" bindtap="bindViewTap4">跳转</button>
+        </view>
+      </view>
+    </view>
+  </form>
+</view>

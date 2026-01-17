@@ -1,0 +1,34 @@
+<view class="page-container">
+  <view class="header">
+    <image class="device-image" src="/assets/icons/cloud.png" mode="aspectFit"></image>
+    <text class="device-text">连接设备</text>
+  </view>
+
+  <view class="form-section">
+    <view class="input-group">
+      <text class="input-label">通信机IP</text>
+      <input class="input-field" value="{{ ipAddress }}" bindinput="onIpInput" placeholder="请输入IP地址" />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">通信机端口</text>
+      <input class="input-field" value="{{ port }}" type="number" bindinput="onPortInput" placeholder="请输入端口号" />
+    </view>
+  </view>
+
+  <view class="button-section">
+    <button class="connect-button" bindtap="onConnectTap" loading="{{connecting}}">{{ connectButtonText }}</button>
+  </view>
+
+  <view class="tips-section" wx:if="{{connected}}">
+    <text class="tips-text">✓ 连接成功！即将自动进入控制系统...</text>
+  </view>
+
+  <!-- 通信日志区域 -->
+  <view class="log-section" wx:if="{{log.length > 0}}">
+    <text class="log-title">通信日志</text>
+    <scroll-view class="log-scroll" scroll-y="true">
+      <view wx:for="{{log}}" wx:key="*this" class="log-item">{{item}}</view>
+    </scroll-view>
+  </view>
+</view>

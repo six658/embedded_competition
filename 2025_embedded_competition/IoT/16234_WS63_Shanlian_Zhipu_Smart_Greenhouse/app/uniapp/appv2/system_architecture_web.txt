@@ -1,0 +1,272 @@
+<svg width="1200" height="900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#357ABD;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="webGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5CB85C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#449D44;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="appGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0AD4E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EC971F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dataGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D9534F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C9302C;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="iotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5BC0DE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#31B0D5;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1200" height="900" fill="#f8f9fa" stroke="none"/>
+  
+  <!-- 标题 -->
+  <text x="600" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2c3e50">智能IoT管理系统架构图</text>
+  
+  <!-- 用户层 (User Layer) -->
+  <g id="user-layer">
+    <rect x="50" y="70" width="1100" height="80" rx="10" fill="url(#userGrad)" filter="url(#shadow)"/>
+    <text x="600" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">用户层 (User Layer)</text>
+    
+    <!-- 用户类型 -->
+    <rect x="80" y="105" width="150" height="35" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="155" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">系统管理员</text>
+    
+    <rect x="250" y="105" width="150" height="35" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="325" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">设备操作员</text>
+    
+    <rect x="420" y="105" width="150" height="35" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="495" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">数据分析师</text>
+    
+    <rect x="590" y="105" width="150" height="35" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="665" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">AI助手用户</text>
+    
+    <rect x="760" y="105" width="150" height="35" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="835" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">维护人员</text>
+    
+    <rect x="930" y="105" width="150" height="35" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="1005" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">外部API用户</text>
+  </g>
+  
+  <!-- 表示层 (Presentation Layer) -->
+  <g id="presentation-layer">
+    <rect x="50" y="170" width="1100" height="100" rx="10" fill="url(#webGrad)" filter="url(#shadow)"/>
+    <text x="600" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">表示层 (Presentation Layer)</text>
+    
+    <!-- Web界面模块 -->
+    <rect x="80" y="210" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="170" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">IoT监控面板</text>
+    <text x="170" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">(iot_dashboard.html)</text>
+    
+    <rect x="280" y="210" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="370" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">设备控制界面</text>
+    <text x="370" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">(cost.html)</text>
+    
+    <rect x="480" y="210" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="570" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">数据分析界面</text>
+    <text x="570" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">(index.html)</text>
+    
+    <rect x="680" y="210" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="770" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">任务调度界面</text>
+    <text x="770" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">(job.html)</text>
+    
+    <rect x="880" y="210" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="970" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">维护支持界面</text>
+    <text x="970" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">(wh.html)</text>
+  </g>
+  
+  <!-- 应用层 (Application Layer) -->
+  <g id="application-layer">
+    <rect x="50" y="290" width="1100" height="140" rx="10" fill="url(#appGrad)" filter="url(#shadow)"/>
+    <text x="600" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">应用层 (Application Layer) - Flask框架</text>
+    
+    <!-- 路由模块 -->
+    <rect x="80" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="145" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">路由模块</text>
+    <text x="145" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">auth.py</text>
+    <text x="145" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">iot.py</text>
+    <text x="145" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">control.py</text>
+    <text x="145" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">job.py</text>
+    
+    <rect x="230" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="295" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">业务逻辑</text>
+    <text x="295" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">用户认证</text>
+    <text x="295" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">设备管理</text>
+    <text x="295" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">数据处理</text>
+    <text x="295" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">任务调度</text>
+    
+    <rect x="380" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="445" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">AI分析模块</text>
+    <text x="445" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">ai_function.py</text>
+    <text x="445" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">数据分析</text>
+    <text x="445" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">智能决策</text>
+    <text x="445" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">报告生成</text>
+    
+    <rect x="530" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="595" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">任务管理</text>
+    <text x="595" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">tasks.py</text>
+    <text x="595" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">定时任务</text>
+    <text x="595" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">后台处理</text>
+    <text x="595" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">APScheduler</text>
+    
+    <rect x="680" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="745" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">工具函数</text>
+    <text x="745" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">function.py</text>
+    <text x="745" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">utils.py</text>
+    <text x="745" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">邮件发送</text>
+    <text x="745" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">天气API</text>
+    
+    <rect x="830" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="895" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">IoT通信</text>
+    <text x="895" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">iot_mqtt/</text>
+    <text x="895" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">MQTT客户端</text>
+    <text x="895" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">设备控制</text>
+    <text x="895" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">数据采集</text>
+    
+    <rect x="980" y="330" width="130" height="90" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="1045" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">错误处理</text>
+    <text x="1045" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">errors.py</text>
+    <text x="1045" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">异常捕获</text>
+    <text x="1045" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">日志记录</text>
+    <text x="1045" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">状态监控</text>
+  </g>
+  
+  <!-- 数据层 (Data Layer) -->
+  <g id="data-layer">
+    <rect x="50" y="450" width="1100" height="120" rx="10" fill="url(#dataGrad)" filter="url(#shadow)"/>
+    <text x="600" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">数据层 (Data Layer)</text>
+    
+    <!-- 数据模型 -->
+    <rect x="80" y="490" width="150" height="70" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="155" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">数据模型</text>
+    <text x="155" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">models.py</text>
+    <text x="155" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">SQLAlchemy ORM</text>
+    <text x="155" y="551" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">数据库迁移</text>
+    
+    <rect x="250" y="490" width="150" height="70" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="325" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">用户数据</text>
+    <text x="325" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">User表</text>
+    <text x="325" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Role表</text>
+    <text x="325" y="551" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">UserSettings表</text>
+    
+    <rect x="420" y="490" width="150" height="70" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="495" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">设备数据</text>
+    <text x="495" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Device表</text>
+    <text x="495" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">DeviceShadowData表</text>
+    <text x="495" y="551" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">DeviceCommand表</text>
+    
+    <rect x="590" y="490" width="150" height="70" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="665" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">对话数据</text>
+    <text x="665" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Conversation表</text>
+    <text x="665" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Message表</text>
+    <text x="665" y="551" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">SystemRoles表</text>
+    
+    <rect x="760" y="490" width="150" height="70" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="835" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">MySQL数据库</text>
+    <text x="835" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">连接池管理</text>
+    <text x="835" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">事务处理</text>
+    <text x="835" y="551" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">数据持久化</text>
+    
+    <rect x="930" y="490" width="150" height="70" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="1005" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">文件存储</text>
+    <text x="1005" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">CSV数据文件</text>
+    <text x="1005" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">配置文件</text>
+    <text x="1005" y="551" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">日志文件</text>
+  </g>
+  
+  <!-- 通信层 (Communication Layer) -->
+  <g id="communication-layer">
+    <rect x="50" y="590" width="1100" height="100" rx="10" fill="url(#iotGrad)" filter="url(#shadow)"/>
+    <text x="600" y="615" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">通信层 (Communication Layer)</text>
+    
+    <rect x="80" y="630" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="170" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">MQTT协议</text>
+    <text x="170" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">paho-mqtt客户端</text>
+    
+    <rect x="280" y="630" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="370" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">华为云IoT平台</text>
+    <text x="370" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">设备接入管理</text>
+    
+    <rect x="480" y="630" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="570" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">HTTP/HTTPS API</text>
+    <text x="570" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">RESTful接口</text>
+    
+    <rect x="680" y="630" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="770" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">WebSocket</text>
+    <text x="770" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">实时数据推送</text>
+    
+    <rect x="880" y="630" width="180" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="970" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">外部API集成</text>
+    <text x="970" y="665" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">天气API、邮件服务</text>
+  </g>
+  
+  <!-- 设备层 (Device Layer) -->
+  <g id="device-layer">
+    <rect x="50" y="710" width="1100" height="100" rx="10" fill="#6c757d" filter="url(#shadow)"/>
+    <text x="600" y="735" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">设备层 (Device Layer)</text>
+    
+    <rect x="80" y="750" width="150" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="155" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">传感器设备</text>
+    <text x="155" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">温湿度、光照、土壤</text>
+    
+    <rect x="250" y="750" width="150" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="325" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">执行器设备</text>
+    <text x="325" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">LED、风扇、水泵</text>
+    
+    <rect x="420" y="750" width="150" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="495" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">智能网关</text>
+    <text x="495" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">数据汇聚、协议转换</text>
+    
+    <rect x="590" y="750" width="150" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="665" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">环境监测站</text>
+    <text x="665" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">pH值、紫外线、降雨</text>
+    
+    <rect x="760" y="750" width="150" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="835" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">智能控制器</text>
+    <text x="835" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">自动化控制逻辑</text>
+    
+    <rect x="930" y="750" width="150" height="50" rx="5" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+    <text x="1005" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">第三方设备</text>
+    <text x="1005" y="785" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">兼容设备接入</text>
+  </g>
+  
+  <!-- 数据流箭头 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+  
+  <!-- 垂直数据流 -->
+  <line x1="600" y1="150" x2="600" y2="170" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="270" x2="600" y2="290" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="430" x2="600" y2="450" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="570" x2="600" y2="590" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="690" x2="600" y2="710" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- 关键数据流标注 -->
+  <text x="620" y="160" font-family="Arial, sans-serif" font-size="10" fill="#666">用户请求</text>
+  <text x="620" y="280" font-family="Arial, sans-serif" font-size="10" fill="#666">业务处理</text>
+  <text x="620" y="440" font-family="Arial, sans-serif" font-size="10" fill="#666">数据存储</text>
+  <text x="620" y="580" font-family="Arial, sans-serif" font-size="10" fill="#666">通信协议</text>
+  <text x="620" y="700" font-family="Arial, sans-serif" font-size="10" fill="#666">设备控制</text>
+  
+  <!-- 系统特性说明 -->
+  <g id="features">
+    <rect x="50" y="830" width="1100" height="60" rx="10" fill="#e9ecef" stroke="#dee2e6" stroke-width="1"/>
+    <text x="600" y="850" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#495057">系统核心特性</text>
+    
+    <text x="100" y="870" font-family="Arial, sans-serif" font-size="11" fill="#6c757d">• 模块化架构设计，支持水平扩展</text>
+    <text x="350" y="870" font-family="Arial, sans-serif" font-size="11" fill="#6c757d">• 实时数据采集与智能分析</text>
+    <text x="600" y="870" font-family="Arial, sans-serif" font-size="11" fill="#6c757d">• 多协议设备接入支持</text>
+    <text x="850" y="870" font-family="Arial, sans-serif" font-size="11" fill="#6c757d">• 自动化任务调度与告警</text>
+  </g>
+</svg>

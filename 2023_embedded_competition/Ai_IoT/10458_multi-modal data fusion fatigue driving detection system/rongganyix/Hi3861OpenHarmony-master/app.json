@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/type/type",
+    "pages/msgSendRead/msgSendRead",
+    "pages/TencentCloud/TencentCloud",
+    "pages/logs/logs",
+    "pages/charts/wxcharts"
+  ],
+  "tabBar": {
+    "list": [{
+      "pagePath": "pages/msgSendRead/msgSendRead",
+      "text": "AI督行"
+    },{
+      "pagePath": "pages/TencentCloud/TencentCloud",
+      "text": "AI督行"
+    }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "设备互联",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "wifi列表需要获取您的授权信息"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,11 @@
+<div class="container">
+    <div>
+        <input placeholder="请输入网址" @change="getUrl" value="{{myUrl}}"></input>
+        <button value="确定" type="text" @click="submit"></button>
+    </div>
+    <list>
+        <list-item class="item-css" for="{{webUrls}}" @click="goWeb($idx)">
+            <text class="txt-css" >{{$item.name}}</text>
+        </list-item>
+    </list>
+</div>

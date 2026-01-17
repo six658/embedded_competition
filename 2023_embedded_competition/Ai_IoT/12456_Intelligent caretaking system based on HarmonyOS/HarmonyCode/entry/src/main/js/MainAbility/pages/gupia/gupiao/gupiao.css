@@ -1,0 +1,26 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+}
+.row1-css{
+    border-radius: 0fp;
+    width: 33%;
+}
+.toggle-css{
+    font-size: 20fp;
+    flex-wrap:wrap;
+    width: 33%;
+
+}
+.title {
+    font-size: 38px;
+    text-align: center;
+    width: 100%;
+    height: 40%;
+    margin: 10px;
+}

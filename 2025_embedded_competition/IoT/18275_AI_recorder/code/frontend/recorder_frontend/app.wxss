@@ -1,0 +1,5 @@
+/* app.wxss 或页面的 wxss 文件 */
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #6ec6ff 0%, #b3e5fc 100%);
+}

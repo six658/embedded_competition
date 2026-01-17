@@ -1,0 +1,51 @@
+<!-- pages/index/index.wxml -->
+<view class="page-container" style="background: var(--background);">
+  <!-- 自定义导航栏 -->
+  <custom-navbar 
+    backgroundColor="#EDE7F6" 
+    initialActive="{{0}}"
+  ></custom-navbar>
+
+  <!-- 页面内容容器 -->
+  <view class="content">
+    <!-- 头部状态栏 -->
+    <view class="header">
+      <view class="connection-status {{connected ? 'connected' : ''}}">
+        <text class="iconfont icon-bluetooth"></text>
+        <text>{{connected ? '已连接' : '未连接'}}</text>
+      </view>
+      <view class="notification">
+        <text class="iconfont icon-notification"></text>
+        <text class="badge" wx:if="{{hasNotification}}"></text>
+      </view>
+    </view>
+
+    <!-- 状态卡片 -->
+    <view class="status-card obstacle-card">
+      <view class="card-header">
+        <text class="iconfont icon-warning"></text>
+        <text class="card-title">避障系统</text>
+      </view>
+      <text class="distance-text">
+        {{obstacleDistance ? '前方' + obstacleDistance + '有障碍' : '道路通畅'}}
+      </text>
+      <progress 
+        percent="{{obstacleLevel}}" 
+        activeColor="var(--primary-dark)" 
+        backgroundColor="#EDE7F6"
+      />
+    </view>
+
+    <!-- 快速操作按钮 -->
+    <view class="quick-actions">
+      <button class="emergency-btn purple-btn" bindtap="handleEmergency">
+        <text class="iconfont icon-alarm"></text>
+        <text>紧急报警</text>
+      </button>
+      <button class="purple-btn" bindtap="navigateToOCR">
+        <text class="iconfont icon-scan"></text>
+        <text>文字识别</text>
+      </button>
+    </view>
+  </view> 
+</view> 

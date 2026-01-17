@@ -1,0 +1,26 @@
+<!--pages/Huawei_IOT.wxml-->
+
+<!-- 连接开关 -->
+<view class="center-info">
+  <text class="blue-text">连接</text>
+  <switch checked="{{connected}}" bindchange="onConnectSwitchChange" color="#5dade2" style="margin-left: 32rpx;" />
+</view>
+
+<view class="center-info">
+  <text class="blue-text">距离：{{distance}}cm</text>
+</view>
+
+<view class="center-info">
+  <text class="blue-text">灯光手动控制</text>
+  <switch checked="{{led === '开'}}" bindchange="onLedSwitchChange" color="#5dade2" style="margin-left: 32rpx;" />
+</view>
+<!-- 灯光亮度滑块，仅在自动控制为开时显示 -->
+<view class="center-info" wx:if="{{led === '开'}}">
+  <text class="blue-text">亮度</text>
+  <slider min="1" max="99" step="1" value="{{brightness}}" show-value bindchange="onBrightnessChange" style="margin-left: 32rpx; width: 60vw;" />
+  <text style="margin-left: 16rpx;">{{brightness}}%</text>
+</view>
+
+<view class="center-btns">
+
+</view>

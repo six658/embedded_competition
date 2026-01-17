@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/mode1/mode1",
+    "pages/mode2/mode2",
+    "pages/mode3/mode3",
+    "pages/mode4/mode4"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0066cc",
+    "navigationBarTitleText": "华为云物联网控制台",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#0066cc",
+    "backgroundColor": "#fff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "控制台",
+        "iconPath": "images/console.jpg",
+        "selectedIconPath": "images/console-active.jpg"
+      },
+      {
+        "pagePath": "pages/mode1/mode1",
+        "text": "蓝翼先锋",
+        "iconPath": "images/mode1.jpg",
+        "selectedIconPath": "images/mode1-active.jpg"
+      },
+      {
+        "pagePath": "pages/mode2/mode2",
+        "text": "白光守护者",
+        "iconPath": "images/mode2.jpg",
+        "selectedIconPath": "images/mode2-active.jpg"
+      },
+      {
+        "pagePath": "pages/mode3/mode3",
+        "text": "白翼卫士",
+        "iconPath": "images/mode3.jpg",
+        "selectedIconPath": "images/mode3-active.jpg"
+      },
+      {
+        "pagePath": "pages/mode4/mode4",
+        "text": "遥控",
+        "iconPath": "images/mode3.jpg",
+        "selectedIconPath": "images/mode3-active.jpg"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

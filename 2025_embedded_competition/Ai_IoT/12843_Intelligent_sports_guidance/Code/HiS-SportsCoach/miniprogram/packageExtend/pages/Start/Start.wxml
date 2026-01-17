@@ -1,0 +1,60 @@
+<!-- packageExtend/pages/Start/Start.wxml -->
+<view class="page" data-weui-theme="{{theme}}">
+  <!-- 当前运动显示区域 -->
+  <view class="weui-cells__title" wx:if="{{isTraining && !trainingCompleted}}">
+    当前运动 ({{currentSportIndex + 1}}/{{selectedValues.length}})
+  </view>
+  <view class="weui-cells" wx:if="{{isTraining && !trainingCompleted}}">
+    <view class="weui-cell">
+      <view class="weui-cell__bd">
+        <view>{{selectedValues[currentSportIndex].name}}: {{selectedValues[currentSportIndex].value}}</view>
+        <view class="weui-cells__tips">强度: {{selectedValues[currentSportIndex].sliderValue}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 训练完成提示 -->
+  <view class="weui-cells__title" wx:if="{{trainingCompleted}}">
+    <view class="weui-icon-success"></view>
+    所有训练已完成!
+  </view>
+  
+  <!-- 进度显示区域 -->
+  <view class="progress-box" wx:if="{{isTraining}}">
+    <progress percent="{{percentage * 100}}" stroke-width="10"/>
+  </view>
+  
+  <!-- 计数显示 -->
+  <view class="page-section page-section-spacing" wx:if="{{isTraining}}">
+    <view class="number-box">
+      <text>计数: {{count}} / {{countNum}}</text>
+    </view>
+  </view>
+  
+  <!-- 消息日志 -->
+  <view class="page-section page-section-spacing">
+    <view class="text-box">
+      <text>{{message}}</text>
+    </view>
+  </view>
+  
+  <!-- 控制按钮 -->
+  <view class="weui-btn-area" style="margin-top: 30rpx;">
+    <button 
+      type="primary" 
+      class="weui-btn" 
+      bindtap="startTraining"
+      disabled="{{isTraining || selectedValues.length === 0}}"
+      wx:if="{{!trainingCompleted}}">
+      {{isTraining ? '训练中...' : '开始训练'}}
+    </button>
+    
+    <button 
+      type="default" 
+      class="weui-btn" 
+      bindtap="startTraining"
+      wx:if="{{trainingCompleted}}">
+      重新开始
+    </button>
+  </view>
+</view>

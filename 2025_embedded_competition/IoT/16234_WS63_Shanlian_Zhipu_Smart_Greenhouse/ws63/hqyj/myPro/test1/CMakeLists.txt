@@ -1,0 +1,21 @@
+set(SOURCES_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/wifi/wifi_connect.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/my_device/my_device.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gh_main_3.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/oled/oled.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/su03t/su03t.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sle_uart_client/sle_uart_client.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/json/json.c
+)
+set(HEADER_LIST 
+    ${CMAKE_CURRENT_SOURCE_DIR}/wifi
+    ${CMAKE_CURRENT_SOURCE_DIR}/oled
+    ${CMAKE_CURRENT_SOURCE_DIR}/my_device
+    ${CMAKE_CURRENT_SOURCE_DIR}/su03t
+    ${CMAKE_CURRENT_SOURCE_DIR}/json
+    ${CMAKE_CURRENT_SOURCE_DIR}/sle_uart_client
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+set(SOURCES "${SOURCES}" ${SOURCES_LIST} PARENT_SCOPE)
+set(PUBLIC_HEADER "${PUBLIC_HEADER}" ${HEADER_LIST} PARENT_SCOPE)

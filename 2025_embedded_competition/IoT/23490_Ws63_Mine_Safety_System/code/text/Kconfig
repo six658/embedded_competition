@@ -1,0 +1,17 @@
+config SAMPLE_SUPPORT_KERNEL_01_TASK
+    bool
+    prompt "Support KERNEL_01_TASK Sample."
+    default n
+    depends on ENABLE_USER_SAMPLE
+    help
+        This option means support KERNEL_01_TASK Sample.
+
+config SAMPLE_SUPPORT_server_01_TASK
+    bool
+    prompt "Support server_01_TASK Sample."
+    default n
+    depends on ENABLE_USER_SAMPLE
+    help
+        This option means support server_01_TASK Sample.
+
+

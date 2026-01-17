@@ -1,0 +1,54 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\chendi\\.ohos\\config\\default_HOS_LED_bFA2giRp1u_JsR4cJwn_-brsqQ8h8rgwDMYDHBfhwWQ=.cer",
+          "storePassword": "0000001A25094ADAA25C01882FD70271EFDF1F29DF97FD04B89F240FAC7879E4F4A18BBCB1D37034CCC1",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001AC6BC2181CD8EFC1AB4FF1EECA595EB3E15746C878DBA4C615A733A8F5A453DB0EEF9AD2099FE",
+          "profile": "C:\\Users\\chendi\\.ohos\\config\\default_HOS_LED_bFA2giRp1u_JsR4cJwn_-brsqQ8h8rgwDMYDHBfhwWQ=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\chendi\\.ohos\\config\\default_HOS_LED_bFA2giRp1u_JsR4cJwn_-brsqQ8h8rgwDMYDHBfhwWQ=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "4.0.0(10)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

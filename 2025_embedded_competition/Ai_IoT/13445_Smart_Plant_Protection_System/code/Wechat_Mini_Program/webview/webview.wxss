@@ -1,0 +1,4 @@
+/* 可选样式 */
+page {
+  background-color: #ffffff;
+}

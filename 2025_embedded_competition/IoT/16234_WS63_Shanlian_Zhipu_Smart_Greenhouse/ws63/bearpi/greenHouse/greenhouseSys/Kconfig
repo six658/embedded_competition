@@ -1,0 +1,132 @@
+config HUM
+    bool
+    prompt "HUM CONFIG."
+    default y
+    depends on GREENHOUSE_SYS
+    help
+        HUM&TEM
+config VOC_BUS
+    int
+    prompt "Set the UART BUS of the currrent sample."
+    default 2
+    depends on HUM
+
+config VOC_TXD_PIN
+    int
+    prompt "Choose HUM TXD pin."
+    depends on HUM
+    default 8
+
+config VOC_RXD_PIN
+    int
+    prompt "Choose HUM RXD pin."
+    depends on HUM
+    default 7
+
+
+config LORA
+    bool
+    prompt "LORA CONFIG."
+    default y
+    depends on GREENHOUSE_SYS
+    help
+        LORA
+config LORA_BUS
+    int
+    prompt "Set the UART BUS of the currrent sample."
+    default 2
+    depends on LORA
+
+config LORA_TXD_PIN
+    int
+    prompt "Choose LORA TXD pin."
+    depends on LORA
+    default 8
+
+config LORA_RXD_PIN
+    int
+    prompt "Choose LORA RXD pin."
+    depends on LORA
+    default 7
+
+
+config RGB
+    bool
+    prompt "RGB CONFIG."
+    default y
+    depends on GREENHOUSE_SYS
+    help
+        RGB CONFIG
+config GPIO_R
+    int
+    prompt "Choose the GPIO RED."
+    default 0
+    depends on RGB
+config GPIO_R_CHANNEL
+    int
+    prompt "Choose the GPIO RED CHANNEL."
+    default 0
+    depends on RGB
+config GPIO_G
+    int
+    prompt "Choose GPIO GREEN."
+    depends on RGB
+    default 1
+config GPIO_G_CHANNEL
+    int
+    prompt "Choose the GPIO GREEN CHANNEL."
+    depends on RGB
+    default 1
+config GPIO_B
+    int
+    prompt "Choose GPIO BLUE."
+    depends on RGB
+    default 2
+config GPIO_B_CHANNEL
+    int
+    prompt "Choose the GPIO BLUE CHANNEL"
+    depends on RGB
+    default 2
+
+
+config FAN
+    bool
+    prompt "RGB CONFIG."
+    default y
+    depends on GREENHOUSE_SYS
+    help
+        FAN CONFIG
+config FAN_A
+    int
+    prompt "Choose the GPIO FAN_A."
+    default 3
+    depends on FAN
+config FAN_B
+    int
+    prompt "Choose the GPIO FAN_B."
+    default 4
+    depends on FAN
+config WATER
+    int
+    prompt "Choose the GPIO WATER."
+    default 5
+    depends on GREENHOUSE_SYS
+choice
+    prompt "Select sle uart type"
+    default OTHER_BEARPI
+    config OTHER_BEARPI
+        bool "Enable THE 8"
+    config ONE_BEARPI
+        bool "Enable THE 1."
+endchoice
+
+
+config SUPPORT_SLE_PERIPHERAL
+    bool
+    default y if (OTHER_BEARPI)
+
+
+config SUPPORT_SLE_CENTRAL
+    bool
+    default y if (ONE_BEARPI)
+

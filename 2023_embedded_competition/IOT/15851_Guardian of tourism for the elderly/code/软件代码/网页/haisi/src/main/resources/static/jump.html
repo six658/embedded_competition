@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heartbeat Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+<div id="main" style="width: 100%;height:100vh;"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("DOM fully loaded and parsed"); //添加一个console.log来检查DOM是否已经加载完成
+
+        // 初始化echarts
+        let myChart = echarts.init(document.getElementById('main'));
+        console.log("Echarts Initialized"); //添加一个console.log来检查Echarts是否初始化成功
+
+        let heartbeatData = []; // 这个数组将用于存储收到的心跳数据
+
+        // chart options...
+        let option = {
+            title: {
+                left: 'center',
+                text: 'Heartbeat Data - Current: N/A' // 初始标题文本
+            },
+            tooltip: {
+                trigger: 'axis'
+            },
+            xAxis: {
+                type: 'time',
+                splitLine: {
+                    show: false
+                },
+                axisLabel: {
+                    formatter: function (value, index) {
+                        // 使用 echarts 提供的时间格式化函数
+                        var date = echarts.format.formatTime('hh:mm', value);
+                        date=date+'点';
+                        return date;
+                    }
+                },
+            },
+
+            yAxis: {
+                type: 'value',
+                splitLine: {
+                    show: false
+                },
+                markLine: {
+                    data: [],
+                    label: {
+                        show: true,
+                        formatter: '当前心率: {c}',
+                        position: 'middle'
+                    }
+                },
+            },
+            series: [
+                {
+                    name: 'Heartbeat',
+                    type: 'line',
+                    smooth: true,
+                    itemStyle: {
+                        color: '#FF0000' // 红色线条
+                    },
+                    areaStyle: { // 红色的线条下方阴影
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            {
+                                offset: 0,
+                                color: 'rgba(255,0,0,0.8)' // 深红色
+                            },
+                            {
+                                offset: 1,
+                                color: 'rgba(255,0,0,0.3)' // 浅红色
+                            }
+                        ])
+                    },
+                    data: heartbeatData
+                }
+            ]
+
+        };
+
+        myChart.setOption(option);
+        console.log("Echarts options set"); //添加一个console.log来检查Echarts选项是否设置成功
+
+        // 连接到WebSocket
+        var socket = new SockJS('http://localhost:8080/ws');
+        console.log("Socket initialized"); //添加一个console.log来检查Socket是否初始化成功
+
+        var stompClient = Stomp.over(socket);
+        console.log("Stomp client created"); //添加一个console.log来检查Stomp客户端是否创建成功
+
+        stompClient.connect({}, function (frame) {
+            console.log('Connected: ' + frame);
+
+            stompClient.subscribe('/topic/iotdata', function (gpsData) {
+                console.log("=============================================");
+                console.log("Received raw data: ", gpsData.body);
+
+                try {
+                    gpsData = JSON.parse(gpsData.body);
+                    console.log(typeof gpsData.body);
+                    console.log("!=============================================");
+                    console.log("Parsed data: ", gpsData);
+                } catch (e) {
+                    console.log("Error parsing JSON: ", e); // 添加一个console.log来检查JSON解析是否出错
+                }
+
+                if (gpsData.hasOwnProperty('heartbeat')) {
+                    console.log("!!=============================================");
+                    var heartbeat = parseFloat(gpsData.heartbeat);
+                    console.log("Heartbeat: ", heartbeat); //添加一个console.log来检查heartbeat是否解析成功
+
+                    // 当收到新的心跳数据时，添加到heartbeatData数组中
+                    var timestamp = new Date().toISOString(); // 使用当前时间作为时间戳
+
+                    // 如果是第一条心跳数据，添加一个初始值
+                    // if (heartbeatData.length === 0) {
+                    //     var initialTimestamp = new Date();
+                    //     initialTimestamp.setSeconds(initialTimestamp.getSeconds() - 1); // 回溯一秒
+                    //     heartbeatData.push([initialTimestamp.toISOString(), 0]); // 初始值为0
+                    // }
+
+                    heartbeatData.push([timestamp, heartbeat]);
+                    console.log("Heartbeat data: ", heartbeatData); //添加一个console.log来检查heartbeatData是否更新成功
+
+                    // 如果数据过多，可以移除旧的数据
+                    if (heartbeatData.length > 1000) {
+                        heartbeatData.shift();
+                    }
+
+                    // 使用新的心跳数据更新图表
+                    myChart.setOption({
+                        series: [{
+                            data: heartbeatData,
+                            markLine: {
+                                data: [
+                                    { yAxis: heartbeat }
+                                ]
+                            },
+
+                        }],
+                        title: {
+                            text: `当前心率值: ${heartbeat}` // 更新标题文本
+                        }
+                    });
+                    console.log("Chart updated"); //添加一个console.log来检查图表是否更新成功
+                }
+            });
+            stompClient.send("/app/iotdata", {}, JSON.stringify({ 'test': 'test' }));
+        });
+    });
+</script>
+
+
+</body>
+</html>

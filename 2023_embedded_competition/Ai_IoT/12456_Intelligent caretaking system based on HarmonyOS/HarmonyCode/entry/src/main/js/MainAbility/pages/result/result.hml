@@ -1,0 +1,4 @@
+<div class="container">
+    <text>{{result}}</text>
+    <button type="capsule" @click="onClick">确定</button>
+</div>

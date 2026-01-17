@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.PingPongApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+<!--    <style name="Theme.PingPongApp" parent="Base.Theme.PingPongApp"> &lt;!&ndash;继承&ndash;&gt;-->
+<!--        &lt;!&ndash; Transparent system bars for edge-to-edge. &ndash;&gt;-->
+<!--        <item name="android:navigationBarColor">@android:color/transparent</item>&lt;!&ndash;设置 Android 导航栏背景为透明。&ndash;&gt;-->
+<!--        <item name="android:statusBarColor">@android:color/transparent</item>&lt;!&ndash;设置系统状态栏（屏幕顶部，电量/信号处）为透明。&ndash;&gt;-->
+<!--        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>&lt;!&ndash;控制状态栏图标颜色&ndash;&gt;-->
+<!--        <item name="windowActionBar">false</item>&lt;!&ndash;禁用默认的 ActionBar（旧版标题栏）&ndash;&gt;-->
+<!--        <item name="windowNoTitle">true</item>&lt;!&ndash;禁用窗口标题（与 windowActionBar 类似，确保无标题样式）。&ndash;&gt;-->
+<!--    </style>-->
+</resources>

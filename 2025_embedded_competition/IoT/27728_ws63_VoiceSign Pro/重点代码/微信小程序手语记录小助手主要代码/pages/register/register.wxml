@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card">
+    <view class="title">创建账号</view>
+    
+    <view class="input-group">
+      <text class="input-icon">👤</text>
+      <input 
+        placeholder="设置用户名" 
+        placeholder-class="placeholder"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+    
+    <view class="input-group">
+      <text class="input-icon">🔒</text>
+      <input 
+        placeholder="设置密码" 
+        password 
+        placeholder-class="placeholder"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+    
+    <view class="input-group">
+      <text class="input-icon">🔒</text>
+      <input 
+        placeholder="确认密码" 
+        password 
+        placeholder-class="placeholder"
+        value="{{confirmPassword}}"
+        bindinput="onConfirmPasswordInput"
+      />
+    </view>
+    
+    <button class="btn-primary" bindtap="onRegister">注 册</button>
+    
+    <view class="link-group">
+      已有账号？<text class="link" bindtap="goToLogin">返回登录</text>
+    </view>
+  </view>
+</view>

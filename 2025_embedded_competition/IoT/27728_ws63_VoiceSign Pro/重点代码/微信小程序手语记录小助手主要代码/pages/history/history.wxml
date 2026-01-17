@@ -1,0 +1,59 @@
+<!-- history.wxml -->
+<view class="container">
+  <view class="header">
+    <text wx:if="{{!managingMode}}">历史记录</text>
+    <text wx:else>已选择 {{selectedSessions.length}} 个会话</text>
+  </view>
+  
+  <!-- 加载提示 -->
+  <block wx:if="{{loading}}">
+    <view class="loading-container">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <!-- 会话列表 -->
+  <scroll-view scroll-y class="session-list">
+    <block wx:for="{{sessions}}" wx:key="sessionId">
+      <view 
+        class="session-item {{selectedSessions.includes(item.sessionId) ? 'session-selected' : ''}}"
+        data-id="{{item.sessionId}}"
+        bindtap="{{!managingMode ? 'viewSession' : ''}}"
+      >
+        <!-- 使用原生checkbox组件 -->
+        <view class="selection-checkbox" wx:if="{{managingMode}}">
+           
+            <checkbox 
+            data-id="{{item.sessionId}}"
+    checked="{{selectedSessions.includes(item.sessionId)}}"
+    bindtap="toggleSessionSelection"
+            class="custom-checkbox"
+/>  
+        </view>
+        
+        <text class="session-summary">
+          {{item.messages.length}}条消息 · {{item.formattedLoginTime}}
+        </text>
+      </view>
+    </block>
+    
+    <block wx:if="{{!loading && sessions.length === 0}}">
+      <view class="empty-sessions">
+        <text>暂无历史记录</text>
+      </view>
+    </block>
+  </scroll-view>
+  
+  <!-- 底部按钮 - 根据编辑模式切换 -->
+  <view class="footer-buttons">
+    <block wx:if="{{!managingMode}}">
+      <button class="btn manage-btn" bindtap="toggleManageMode">管理</button>
+      <button class="btn back-btn" bindtap="goBack">返回</button>
+    </block>
+    
+    <block wx:else>
+      <button class="btn delete-btn" bindtap="deleteSessions">删除所选</button>
+      <button class="btn cancel-btn" bindtap="toggleManageMode">取消</button>
+    </block>
+  </view>
+</view>

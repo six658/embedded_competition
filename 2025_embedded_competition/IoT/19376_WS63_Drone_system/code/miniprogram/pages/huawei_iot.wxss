@@ -1,0 +1,87 @@
+/* pages/huawei_iot.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  width: 100%;
+  height: 100vh;
+  background-color: #0a0f18; /* 深蓝色背景 */
+  color: #fff;
+  font-family: 'Arial', sans-serif;
+}
+
+.header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.mode-section {
+  margin-bottom: 20px;
+}
+
+.mode-title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.command-section {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.command-input {
+  margin: 5px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 80%;
+  margin-bottom: 10px;
+}
+
+.command-button {
+  margin: 5px 0;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: #00ff80;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.command-button:active {
+  background-color: #00e676;
+}
+
+.mode-data-section {
+  margin-bottom: 20px;
+  border: 1px solid #fff;
+  padding: 10px;
+  border-radius: 10px;
+  width: 80%;
+}
+
+.data-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.data-item {
+  font-size: 16px;
+  margin-bottom: 5px;
+}

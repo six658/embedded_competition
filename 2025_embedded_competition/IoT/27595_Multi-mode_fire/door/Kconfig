@@ -1,0 +1,7 @@
+ config SAMPLE_SUPPORT_door_01_TASK
+    bool
+    prompt "Support door_01_TASK Sample."
+    default n
+    depends on ENABLE_door_SAMPLE
+    help
+        This option means support door_01_TASK Sample.

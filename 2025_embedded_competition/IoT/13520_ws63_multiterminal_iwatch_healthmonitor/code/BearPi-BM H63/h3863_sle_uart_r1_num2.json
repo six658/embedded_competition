@@ -1,0 +1,1 @@
+{"uart_config":{"bus_id":0,"baud_rate":115200,"data_bits":8,"stop_bits":1,"parity":0},"phy_config":{"format":0,"phy":2},"bt_txpower":{"Fhhfm2obvlvjacc":7},"connect_config":{"name":"num2","product_type":1,"mutli_connect":1},"basic_config":{"led_mode":1,"status_mode":1}}

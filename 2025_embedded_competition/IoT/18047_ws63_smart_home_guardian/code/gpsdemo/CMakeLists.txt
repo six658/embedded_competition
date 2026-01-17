@@ -1,0 +1,5 @@
+set(SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/gps_demo.c"
+)
+
+set(SOURCES "${SOURCES}" PARENT_SCOPE) 

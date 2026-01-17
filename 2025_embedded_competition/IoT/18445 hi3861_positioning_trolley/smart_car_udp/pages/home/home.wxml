@@ -1,0 +1,43 @@
+<!--pages/home/home.wxml-->
+<van-notice-bar left-icon="volume-o" scrollable text="注意：手机与设备端必须处于同一个WiFi下！！！ 如果设备显示连接WiFi失败，请点击NFC配网界面进行设备配网。" />
+<view class="title-button" bindtap="onbutton_goto_nfc">
+  <text style="font-size: 24px; margin: auto;">NFC配网界面</text>
+</view>
+
+<view class="title-button" bindtap="onbutton_goto_control">
+  <text style="font-size: 24px; margin: auto;">小车控制界面</text>
+</view>
+<view class="title-button" bindtap="onbutton_goto_visual">
+  <text style="font-size: 24px; margin: auto;">小车信息可视化</text>
+</view>
+<view class="title-button" bindtap="onbutton_goto_machanical">
+  <text style="font-size: 24px; margin: auto;">物流货物装卸</text>
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,29 @@
+static_library("Model") {
+    sources = [
+        "Model_main.c",
+        "src/measure.c"
+        
+    ]
+    
+    cflags = [ "-Wno-unused-variable" ]
+    cflags += [ "-Wno-unused-but-set-variable" ]
+    
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//base/iot_hardware/interfaces/kits/wifiiot_lite",
+        "//foundation/communication/interfaces/kits/wifi_lite/wifiservice",
+        "//vendor/hisi/hi3861/hi3861/third_party/lwip_sack/include/",
+        "//vendor/hisi/hi3861/hi3861/third_party/paho_mqtt",
+        "//third_party/cJSON",
+        "//third_party/paho_mqtt/MQTTPacket/src",
+        "//third_party/paho_mqtt/MQTTClient-C/src",
+        "//third_party/paho_mqtt/MQTTClient-C/src/liteOS",
+        "//third_party/paho_mqtt/MQTTPacket/samples",
+        "include"
+    ]
+    deps = [ 
+             "//third_party/paho_mqtt:pahomqtt_static",
+    ]
+
+}

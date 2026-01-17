@@ -1,0 +1,22 @@
+<view class="page-container">
+  <view class="container">
+  <map
+    id="deviceMap"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    controls="{{controls}}"
+    show-location
+    bindcontroltap="onControlTap"
+    style="width: 100%; height: 100%;"
+  ></map>
+</view>
+<view class="nav-btn-container" wx:if="{{!showRoute}}">
+    <button bindtap="onControlTap" class="nav-btn">
+      <image src="/img/navigation.png" class="nav-icon"></image>
+      <text>开始导航</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+static_library("Oxygen"){
+    cflags = [
+    "-Wno-sign-compare",                      # 有符号数和无符号数对比
+    "-Wno-unused-parameter",                  # 未使用的参数
+  ]
+    sources=[
+        "oxygen.c",
+        "entry.c",
+    ]
+    include_dirs=[
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+
+    ]
+
+}

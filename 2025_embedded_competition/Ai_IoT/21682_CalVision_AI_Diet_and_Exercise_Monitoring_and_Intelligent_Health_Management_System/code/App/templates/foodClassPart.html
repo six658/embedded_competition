@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF - 8">
+    <title>Files Content</title>
+    <style>
+        pre{
+            font-size: 24px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>Files Content</h1>
+    {% for content in contents %}
+        <h2>{{ filename }}</h2>
+        <pre class="content-pre">{{ content }}</pre>
+        <!--给pre加个标识，方便JS找，或者直接遍历处理 -->
+    {% endfor %}
+    <script>
+        //获取所有pre标签
+        const preElements = document.querySelectorAll('.content-pre');
+        preElements.forEach((pre) => {
+            let text = pre.textContent;
+            console.log('原始文本：',text);
+            console.log('字符编码：',text.split('').map(c =>c.charCodeAt(0)))
+            text = text.replace(/\\n/g,'<br>');//把\n换成<br>，让HTML解析换行
+
+            pre.innerHTML = text;//替换成带<br>的HTML内容实现换行
+        });
+    </script>
+</body>
+</html>
